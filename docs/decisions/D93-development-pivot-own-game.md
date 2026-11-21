@@ -2,7 +2,7 @@
 
 **Дата:** 2026-11-17
 **Решение продюсера:** да — прекращён active target полного переноса Cube World Alpha 2013; CubeGame разрабатывается как самостоятельная игра.
-**Источник:** [ROADMAP_DRAFT.md](../planning/ROADMAP_DRAFT.md), коммит `4e36f1539d787e6a03f85d1f9fc92efcb1b64a79`; задача G0 (`docs/ACTIVE_STAGE.md`).
+**Источник:** [ROADMAP_DRAFT.md](../planning/ROADMAP_DRAFT.md), коммит `4e36f1539d787e6a03f85d1f9fc92efcb1b64a79`; задача G0 (`../ACTIVE_STAGE.md`).
 **Статус направления:** `APPROVED`
 **Статус записи в реестре решений:** `PROPOSED CHANGE_REQUEST` — см. §5.
 
@@ -44,4 +44,5 @@ D92 (2026-11-11) объявлял целью M0 полный перенос Alph
 
 - Активные инструкции агентов (`AGENTS.md`, `ACTIVE_STAGE.md`, `PROJECT_MEMORY.md`, `docs/planning/README.md`) приведены в соответствие с этим решением в рамках G0.
 - Исторические документы M0 получают пометку `LEGACY — superseded as active development target by 2026-11-17 development pivot` и не переписываются.
-- Текущий этап — G0, затем G1 по [G1_TECHNICAL_FOUNDATION_STAGE.md](../stages/G1_TECHNICAL_FOUNDATION_STAGE.md).
+- Текущий этап — G0, затем G1 по [ROADMAP.md](../ROADMAP.md).
+- Уточнение 2026-11-21: название G3 в действующей [Roadmap](../ROADMAP.md) — Characters and Character Editor; прежнее название «Character & Creature Factory» относилось к направлению, отменённому [D95](D95-single-repository-close-model-pipeline.md). Продуктовые решения D93 не изменяются.

@@ -1,10 +1,10 @@
-> Историческая запись. Актуальная работа — [текущая задача](../ACTIVE_STAGE.md). Старые условия запуска этапов и parity относятся к указанным историческим версиям.
+> **HISTORICAL.** Историческая дорожная карта, заменена действующей [Roadmap](../ROADMAP.md); автоматизированный конвейер производства моделей закрыт [D95](../decisions/D95-single-repository-close-model-pipeline.md) 2026-11-21. Не является действующим ТЗ: прежние предложения о производственной фабрике моделей, автоматических ригах, генеративных пайплайнах и производственных манекенах сняты владельцем. Стадии M0/M1/Alpha и условия запуска этапов относятся к истории. Актуальная работа — [текущая задача](../ACTIVE_STAGE.md).
 
-# CubeGame — дорожная карта разработки собственной игры
+# CubeGame — историческая дорожная карта разработки собственной игры
 
 **Наименование:** CubeGame — рабочее название проекта; окончательное название игры не утверждено.
 
-**Статус:** активная дорожная карта разработки собственной игры.  
+**Статус:** `HISTORICAL` — исторический черновик, не действующее обязательство; действующая дорожная карта — [ROADMAP.md](../ROADMAP.md).\
 **Решение продюсера:** 2026-11-17 — прекращается цель полного переноса Cube World Alpha 2013. Уже выполненные исследования, код, тесты и перенесённые механики сохраняются как техническая база и библиотека референсов.  
 **Источник игровых требований:** `DECISIONS_001-036.md` и действующие утверждённые проектные решения.  
 **GDD:** не пересобирается этим изменением; идея игры и утверждённые игровые решения сохраняются.  
@@ -72,6 +72,8 @@ Alpha parity не является критерием PASS, если конкр�
 - декомпиляция, отчёты, таблицы функций, RNG и state исследования;
 - Character/Creature Factory исследования;
 - модельный, rig/animation и ComfyUI pipelines.
+
+Эти материалы сохраняются как история исследований. Конвейер производства моделей закрыт по [D95](../decisions/D95-single-repository-close-model-pipeline.md): он не является действующей технологией, этапом или обязательством.
 
 Больше не требуется:
 
@@ -190,9 +192,11 @@ M0-F2/F3/F4, существующие gameplay contracts, save/load, тесты 
 
 ## G3 — CHARACTER & CREATURE FACTORY
 
+**Статус:** `HISTORICAL` / отменено по [D95](../decisions/D95-single-repository-close-model-pipeline.md). Производственный конвейер, описанный ниже, не действует; способ создания первой оригинальной модели — `UNDECIDED` и решается отдельным заданием владельца. В действующей [Roadmap](../ROADMAP.md) этап называется G3 — Characters and Character Editor.
+
 **Фаза:** production technology R&D.
 
-**Технический референс:** [M1 — эволюция моделей, ригов и анимаций](../stages/M1_MODEL_ANIMATION_EVOLUTION_STAGE.md).
+**Технический референс:** [M1 — эволюция моделей, ригов и анимаций](../stages/M1_MODEL_ANIMATION_EVOLUTION_STAGE.md) — `HISTORICAL`, не действующее обязательство.
 
 ### Цель
 
@@ -431,6 +435,8 @@ Vertical Slice можно дать человеку без объяснений 
 
 ## G10 — CHARACTER, CREATURE & ANIMATION PRODUCTION
 
+**Статус:** `HISTORICAL`. Массовое производство по прежнему конвейеру закрыто [D95](../decisions/D95-single-repository-close-model-pipeline.md); технология производства и объём контента не утверждены. В действующей [Roadmap](../ROADMAP.md) этап называется G10 — Characters & Animation Content.
+
 ### Объём
 
 - массовое производство humanoids/creatures;
@@ -590,7 +596,7 @@ Release Candidate не содержит известных blocker/critical пр
 - **World** — generation, streaming, environment.
 - **Gameplay** — combat, progression, economy.
 - **AI/Simulation** — NPC, creatures, city life.
-- **Character/Creature Factory** — models, rigs, animations.
+- **Character/Creature Factory** — models, rigs, animations (направление закрыто по [D95](../decisions/D95-single-repository-close-model-pipeline.md), см. статус G3).
 - **Art/Rendering** — materials, lighting, weather, VFX.
 - **Content** — quests, dungeons, encounters, cities.
 - **UI/UX**.
@@ -630,7 +636,7 @@ Release Candidate не содержит известных blocker/critical пр
 1. **G0** — зафиксировать pivot и reuse map существующего M0.
 2. **G1** — стабилизировать технический foundation на текущем Unity-коде.
 3. **G2** — принять существующую генерацию как CubeGame World Foundation и исследовать только реальные пробелы.
-4. Параллельно открыть **G3 Character/Creature Factory**, поскольку pipeline уже исследуется и нужен Vertical Slice.
+4. Параллельно открыть **G3 Character/Creature Factory**, поскольку pipeline уже исследуется и нужен Vertical Slice. — *историческое предложение: производственный метод не утверждён, конвейер закрыт по [D95](../decisions/D95-single-repository-close-model-pipeline.md).*
 5. Довести **G4 Combat**, **G5 NPC/Living World** и **G6 RPG** до интегрируемых собственных систем.
 6. Собрать **G7 Core Gameplay Prototype**.
 7. После принятия core loop сделать **G8 Vertical Slice**.

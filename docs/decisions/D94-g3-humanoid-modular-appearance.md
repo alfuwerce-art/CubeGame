@@ -1,7 +1,10 @@
 # D94 — G3 humanoid modular appearance and NPC generation
 
+> **HISTORICAL — SUPERSEDED BY [D95](D95-single-repository-close-model-pipeline.md) (2026-11-21).**
+> Файл сохранён как история решений. Прежняя стратегия производства (Character/Creature Factory, модульные манекены, автоматизированные риги) не является действующей архитектурой, разрешённой работой или принятым результатом. Требования к разнообразию внешности персонажей остаются требованиями к игре в [GDD](../GDD.md); способ производства — `UNDECIDED`.
+
 **Date:** 2026-11-17
-**Status:** APPROVED
+**Status:** SUPERSEDED BY D95 (исходный статус на момент принятия — APPROVED)
 **Scope:** G3 Character / Creature Factory production strategy
 
 ## Decision

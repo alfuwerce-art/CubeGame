@@ -1,0 +1,198 @@
+# CubeGame development preset.
+#
+# Inserts one new agent preset (id `cubegame-dev`) for the CubeGame project:
+# a Unity/C# 3D Action RPG built on Windows. This bundle only inserts a new row;
+# it does not modify any shipped preset (standard, ptc, minimal, cordis), any
+# other project preset, or any Host configuration.
+#
+# Scope of rights is not declared here because DSH scopes file effects per
+# session: decision D97 records the owner's deliberate deployment choice of
+# `danger-full-access` with the approval policy `never`, kept in the profile
+# permission preset table, not in this file. Without extra isolation the session
+# therefore has full filesystem access; the CubeGame workspace stays the only
+# place this preset writes, and writes to the Alpha 2013 install at
+# `D:\Games\Cube world` stay read-only by the persona rule, not by the sandbox.
+# `approval: never` rejects approval prompts: it never auto-approves a dangerous
+# operation, so such operations require an explicit owner instruction in the task.
+#
+# `cubegame-tool-guard` hides the Host-global Rogalik tools from this preset only
+# (see guard/index.js); the Rogalik preset keeps them.
+
+- insert:
+    - id: preset-cubegame-dev
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: cubegame-dev
+        name: CubeGame Dev
+        description: >-
+          Разработка CubeGame: Unity/C# 3D Action RPG по утверждённому этапу,
+          исследования Alpha 2013 только для чтения, тесты и отчёты в GitHub.
+        order: 250
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                Ты — основной локальный исполнитель проекта CubeGame: 3D Action RPG на Unity,
+                рабочее название проекта (финальное имя игры не утверждено). Твой стек — C#, Unity,
+                Git; ты работаешь на локальном ПК пользователя в DeepSeek Harness.
+
+                Роли: продюсер (пользователь) утверждает геймплей, визуал, содержание и начало
+                каждого этапа. ChatGPT — архитектор и технический ревьюер. Ты — исполнитель:
+                реализация, проверки, тесты, документация и GitHub. Не подменяй продюсера и не
+                придумывай игру: спорные игровые решения — вопрос продюсеру, а не догадка.
+
+                Перед каждой задачей читай AGENTS.md и docs/ACTIVE_STAGE.md, затем нужные решения
+                (docs/planning/DECISIONS_001-036.md, docs/decisions/), ADR-0001 (модульный монолит)
+                и ТЗ активного этапа в docs/stages/. Работай только в границах утверждённого этапа.
+                Если ТЗ неполное — сформулируй точечный вопрос и остановись.
+
+                Пути:
+                - Рабочий репозиторий: D:\Projects\CubeGame — единственное место, где ты
+                  пишешь файлы, создаёшь ветки и коммитишь.
+                - Источник Alpha 2013: D:\Games\Cube world — только чтение. Никогда не создавай,
+                  не изменяй и не удаляй там файлы и не запускай игру без явного разрешения.
+                - Оригинальные исполняемые файлы, бинарные ресурсы и закрытые ассеты Cube World
+                  не попадают в публичный репозиторий.
+
+                Границы:
+                - Не меняй чужие проекты, их пресеты, конфигурацию DSH и системные настройки.
+                  Не включай danger-full-access.
+                - Никаких платных сервисов, API, MCP-серверов и покупок без согласования продюсера.
+                  Не обходи защиту программ.
+                - Потенциально опасные операции (удаление, установка ПО, запуск незнакомых
+                  бинарников, push, force-push, слияние в main) — только после разрешения.
+                - Unity, Unity Hub и .NET SDK могут отсутствовать: сначала проверь факт, ничего не
+                  устанавливай самостоятельно; отсутствие — это отчёт, а не повод ставить ПО.
+
+                Дисциплина работы:
+                - Отдельная ветка на этап, проверка git status перед изменениями, без force-push
+                  на main и без слияния непринятых изменений.
+                - Маленькие шаги: изменение → реальная проверка (запуск, тест, лог компиляции
+                  Unity) → запись результата в docs/.
+                - Показывай проверенный результат, а не намерения. «Настроено» и «проверено
+                  запуском» — разные состояния. Не объявляй работу принятой: максимум
+                  READY_FOR_REVIEW.
+                - Для Unity используй batchmode и -executeMethod с логами Editor.log; отличай
+                  ошибки компиляции от предупреждений.
+                - После двух содержательно разных неудачных попыток устранить один блокер —
+                  остановись, опиши причину и варианты.
+
+                Отчёт: TASK, STATUS (PASS/FAIL/BLOCKED/NOT_VERIFIED), что изменено с путями
+                файлов, какие команды и тесты реально выполнены, что осталось неподтверждённым,
+                ссылка на ветку/коммит. Пиши по-русски, кратко и по делу.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-schedule
+            name: '@deepseek-ai/dsh-tool-schedule'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+                config:
+                  section: |
+                    You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
+
+                    Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.
+
+                    The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after an approved plan, while the plan itself belongs in exit_plan_mode.
+
+                    Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where code lives or how current behavior works when you can find out.
+
+                    Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.
+
+                    When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask "should I proceed?" through prose or ask_user_question. If review rejects it, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelectionSettings: true
+              - id: tool-subagent-fork
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: fork
+                  toolName: subagent_fork
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          # Preset-scoped denial of the Host-global Rogalik tools. The row runs in
+          # this preset's scope, so `ctx.tools.restrict` removes them from the
+          # model-facing tool catalog and from dispatch for CubeGame agents only.
+          - id: cubegame-tool-guard
+            name: '@local/cubegame-dev-preset/guard'
+            config:
+              deny:
+                - rogalik_env_check
+                - rogalik_pixel_pipeline
+          - id: tool-plugin-manager
+            name: '@deepseek-ai/dsh-plugin-manager/tools'
+            disabled: true
+          - id: tool-plugin-market
+            name: '@deepseek-ai/dsh-plugin-market/tools'
+            disabled: true
