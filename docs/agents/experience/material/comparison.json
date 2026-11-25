@@ -1,0 +1,23 @@
+{
+ "generatedAt": "2026-11-25T21:57:42.534Z",
+ "status": "INCOMPLETE",
+ "missing": [
+  "B-texture-graph",
+  "C-geometry-bake"
+ ],
+ "criticPresent": false,
+ "routes": [
+  {
+   "route": "A-python",
+   "source": "surface/textures.json",
+   "maps": 16,
+   "mapSizePx": 256,
+   "uvRepeatCm": 100,
+   "texelDensity": 2.56,
+   "repeatVisible": true,
+   "materialInstructions": 188,
+   "notes": "процедурные карты 256², рисунок повторяется на каждой грани вокселя"
+  }
+ ],
+ "rule": "вердикт не выносится по числу треугольников; нужны соответствие референсу и независимая оценка"
+}

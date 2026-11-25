@@ -16,14 +16,25 @@ description: Inspect and author Texture Graph assets in Unreal Engine 5.9 throug
 
 ## Инструменты (реальные имена MCP-инструментов)
 
+Проверено в MATERIAL-01: набор зарегистрирован, 18 инструментов.
+
 | Инструмент | Назначение |
 |---|---|
 | `TextureGraphToolset.TextureGraphTools.CreateTextureGraph` | создать ассет графа |
 | `...ListNodeTypes` | все доступные типы узлов (для проверки, что узел существует) |
 | `...AddNode`, `...AddInputParam`, `...AddOutput` | наполнить граф |
-| `...ConnectPins`, `...SetPinValue` | связи и значения |
-| `...GetGraph`, `...GetGraphIssues` | проверка топологии и ошибок валидации |
+| `...ConnectPins`, `...SetPinValue`, `...SetNodeAlias` | связи, значения, имена |
+| `...SetOutputSettings` | имя выхода, папка, пресет текстуры (компрессия/LODGroup/sRGB) |
+| `...GetGraph`, `...GetGraphIssues` | чтение структуры и валидация графа |
 | `...ExportTextureGraph` | выгрузка выходов в Texture2D |
+| `...RemoveNode`, `...RemoveOutput`, `...RemoveInputParam`, `...DisconnectPins`, `...ListOutputs`, `...ListInputParams` | правка графа |
+
+**Порядок, проверенный по инфраструктуре (прогон в редакторе — в `cg material resume`):**
+`ListNodeTypes` → `CreateTextureGraph` → `AddInputParam` → `AddNode` → `ConnectPins` → `SetPinValue`
+→ `AddOutput` + `SetOutputSettings` → `GetGraphIssues` (ноль ошибок) → `ExportTextureGraph`.
+Перед первой постройкой полезно вызвать `get_symbol('TextureGraphToolset.TextureGraphTools.AddNode')`
+и посмотреть фактическую сигнатуру: параметры у инструментов этой сборки не совпадают с примерами
+из документации автоматически.
 
 Инструментарий требует GUI-контекста ассета только для открытия графа; операции доступны из
 MCP. `CreateTextureGraph` по описанию инструмента требует явного разрешения владельца.

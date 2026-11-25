@@ -78,3 +78,47 @@ test('missing texel density is a warning, not a silent pass', () => {
   const result = compareRoutes({ metrics, critic: { improvementScore: 4 } });
   assert.ok(result.findings.some((finding) => finding.id === 'texel:A-python'));
 });
+
+// ── comparison harness and resume plan (offline, editor-free) ────────────────
+import { buildComparison, buildCriticBrief, resumePlan, texelDensity } from './compare.mjs';
+
+test('texel density is derived from map size and UV repeat', () => {
+  assert.equal(texelDensity({ mapSizePx: 256, uvRepeatCm: 100 }), 2.56);
+  assert.equal(texelDensity({ mapSizePx: 0, uvRepeatCm: 100 }), 0);
+});
+
+test('comparison reports only routes with recorded measurements', () => {
+  const comparison = buildComparison();
+  assert.equal(comparison.status, 'INCOMPLETE');
+  const ids = comparison.routes.map((route) => route.route);
+  assert.ok(ids.includes('A-python'), 'the old Python route is measured and must be listed');
+  assert.ok(comparison.missing.includes('B-texture-graph'));
+  assert.ok(comparison.missing.includes('C-geometry-bake'));
+});
+
+test('a critic brief without images is refused, not silently accepted', () => {
+  const brief = buildCriticBrief({ reference: 'missing-a.png', result: 'missing-b.png' });
+  assert.equal(brief.ready, false);
+  assert.ok(brief.missing.length >= 2);
+});
+
+test('a critic brief for real files asks for crops and a verdict, not acceptance', () => {
+  const brief = buildCriticBrief({
+    reference: 'LocalArchives/references/vegetation/REF-STONE-01.png',
+    result: 'docs/reports/media/dsh_vision_01/step1_stepped_clusters_grey.png',
+  });
+  assert.equal(brief.ready, true);
+  const text = brief.lines.join('\n');
+  assert.match(text, /severity/);
+  assert.match(text, /Вердикт «принято» не выноси/);
+});
+
+test('resume plan lists every mandatory step and the current blocker', () => {
+  const plan = resumePlan();
+  assert.ok(plan.steps.length >= 6);
+  assert.match(plan.blockedNow, /редактор основного проекта не запущен/);
+  const ids = plan.steps.map((step) => step.id).join(' ');
+  for (const id of ['T01-T03', 'T04-T08', 'T10-T11', 'T13-T17', 'T18', 'T20-T21']) {
+    assert.ok(ids.includes(id), `resume plan misses ${id}`);
+  }
+});

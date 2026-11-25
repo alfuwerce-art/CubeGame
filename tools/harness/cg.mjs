@@ -126,8 +126,47 @@ async function main() {
   if (group === 'verify' && action === 'protected') return cmdVerifyProtected(config, arg('record') === true);
   if (group === 'surface') return cmdSurface(action);
   if (group === 'visual') return cmdVisual(action);
+  if (group === 'material') return cmdMaterial(action);
   if (group === 'report') return cmdReport();
   return fail('неизвестная команда. См. заголовок файла tools/harness/cg.mjs');
+}
+
+// ── material tooling (CUBEGAME-DSH-MATERIAL-01) ──────────────────────────────
+async function cmdMaterial(action) {
+  const dir = path.join(repoRoot, 'tools', 'harness', 'material');
+  const toolsModule = await import(pathToFileURL(path.join(dir, 'tools.mjs')).href);
+  const compareModule = await import(pathToFileURL(path.join(dir, 'compare.mjs')).href);
+  const ueState = readState().ue;
+  const editorRunning = ueState?.matchesPinned === true;
+  if (action === 'tools') {
+    const inventory = toolsModule.buildInventory({ editorRunning });
+    out({ editorRunning, counts: inventory.counts, textureGraphNodeTypes: inventory.textureGraphNodeTypes,
+      rows: inventory.rows.map((row) => ({ id: row.id, status: row.status, blockedBy: row.blockedBy })) });
+    return;
+  }
+  if (action === 'compare') {
+    out(compareModule.buildComparison());
+    return;
+  }
+  if (action === 'resume') {
+    out(compareModule.resumePlan());
+    return;
+  }
+  if (action === 'brief') {
+    const brief = compareModule.buildCriticBrief({
+      reference: String(arg('reference', '')),
+      result: String(arg('result', '')),
+      previous: arg('previous') && arg('previous') !== true ? String(arg('previous')) : undefined,
+      crops: fs.existsSync(path.join(repoRoot, '.scratch', 'material', 'crops'))
+        ? fs.readdirSync(path.join(repoRoot, '.scratch', 'material', 'crops')).map((file) =>
+          path.join('.scratch', 'material', 'crops', file))
+        : [],
+    });
+    out(brief);
+    if (!brief.ready) process.exitCode = 7;
+    return;
+  }
+  return fail('использование: cg material tools|compare|resume|brief');
 }
 
 // ── visual infrastructure (CUBEGAME-DSH-VISION-01) ───────────────────────────
