@@ -174,5 +174,5 @@ CUBE_COLLISION_TRACE hit=1 actor=CubeChunkActor_6 location_z=17400.0
 ## 8. Git
 
 - Ветка: `deepseek/ue59-procedural-world`
-- Коммит: см. `git log -1 --format=%H` в этой ветке (SHA указан в финальном сообщении исполнителя)
-- Merge в `main` не выполнялся.
+- Коммит: `52b8af1a92cb2dc7b804f399ea15666f9080f593` (плюс follow-up коммит с этим SHA в отчёте)
+- Merge в `main` не выполнялся, push не выполнялся.
