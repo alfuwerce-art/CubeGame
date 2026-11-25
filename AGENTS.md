@@ -1,6 +1,6 @@
 # CubeGame — правила для ИИ-агентов
 
-**Единственный рабочий репозиторий проекта:** `alfuwerce-art/CubeGame`. Действующая цель — собственная игра на Unity. Автоматический конвейер создания моделей закрыт решением [D95](docs/decisions/D95-single-repository-close-model-pipeline.md); отдельный производственный репозиторий Factoria остаётся только историей.
+**Единственный рабочий репозиторий проекта:** `alfuwerce-art/CubeGame`. **Целевой движок игры — Unreal Engine 5.9** по прямому поручению владельца [D98](docs/decisions/D98-ue59-target-engine-and-procedural-world.md); Unity-проект в корне репозитория сохраняется как источник проверенных наработок и не удаляется. Автоматический конвейер создания моделей закрыт решением [D95](docs/decisions/D95-single-repository-close-model-pipeline.md); отдельный производственный репозиторий Factoria остаётся только историей.
 
 ## Перед работой — короткий обязательный контекст
 
@@ -46,7 +46,7 @@
 - Для реальных имён кода искать определения и использования, затем сверять с [NAME_REGISTRY](docs/architecture/NAME_REGISTRY.md) и [DEPENDENCY_MAP](docs/architecture/DEPENDENCY_MAP.md); реестр имён пока пустой шаблон, не выдумывать API.
 - Профильный навык брать из [SKILLS_INDEX](docs/agents/SKILLS_INDEX.md), один под реальную задачу. Не исполнять все workflows автоматически; скилл не разрешает установку Blender, Unreal или изменение GDD.
 - Действующие инструменты и варианты подключения — [DSH_PLUGIN_EVALUATION](docs/agents/DSH_PLUGIN_EVALUATION.md). Никакого изменения пользовательского профиля DSH без локального разрешения и проверки.
-- [D96](docs/decisions/D96-ai-harness-unreal-research.md) разрешает подготовить исследовательскую документацию и навыки. Unreal — отдельный эксперимент; **Unity остаётся движком игры**.
+- [D96](docs/decisions/D96-ai-harness-unreal-research.md) разрешает подготовить исследовательскую документацию и навыки; UE-исследование из D96 стало основой действующего поручения [D98](docs/decisions/D98-ue59-target-engine-and-procedural-world.md): **целевой движок — UE 5.9**, Unity-проект сохраняется как источник наработок.
 
 ## Статусы персонажей
 

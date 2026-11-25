@@ -1,9 +1,17 @@
 # CubeGame — PROJECT MEMORY
 
-- **Дата обновления:** 2026-11-21
+- **Дата обновления:** 2026-11-25
 - **Единственный рабочий репозиторий:** `alfuwerce-art/CubeGame`
-- **Действующее решение:** [D95 — закрытие производственного конвейера](docs/decisions/D95-single-repository-close-model-pipeline.md)
-- **Активная задача:** [CUBEGAME-DSH-LOCAL-SETUP-03](docs/agents/DSH_LOCAL_SETUP_03.md) — локальная настройка DeepSeek Harness в ветке `local/dsh-setup-20261121`, **ещё не принята владельцем** (`READY_FOR_OWNER_REVIEW`)
+- **Целевой движок игры:** Unreal Engine 5.9 — прямое поручение владельца [D98](docs/decisions/D98-ue59-target-engine-and-procedural-world.md); Unity-проект в корне репозитория сохраняется как источник проверенных наработок и не удаляется.
+- **Действующее решение по производству:** [D95 — закрытие производственного конвейера](docs/decisions/D95-single-repository-close-model-pipeline.md)
+- **Активная задача:** [UE59_WORLD_01](docs/stages/UE59_WORLD_01_STAGE.md) — первый процедурный мир в UE 5.9, ветка `deepseek/ue59-procedural-world`, `READY_FOR_OWNER_REVIEW`; отчёт [UE59_WORLD_01_REPORT](docs/reports/UE59_WORLD_01_REPORT.md).
+
+## UE 5.9 — процедурный мир (25.11.2026)
+
+- В репозитории появился UE-проект `Unreal/CubeGame/` (модуль `CubeGame`, C++): детерминированное ядро генерации перенесено из проверенного Unity-кода CubeGame (seed-таблица, CRT-рандом, value-noise, климатическая сетка регионов, поле высот, воксельный формат `uint32` и палитра), добавлены чанковый стриминг, асинхронная сборка мешей, коллизии, временный Pawn-камера, HUD, консольная диагностика, автотесты и тур скриншотов. Архитектура — [UE59_WORLD_RUNTIME](docs/architecture/UE59_WORLD_RUNTIME.md).
+- Проверено фактически: сборка UBT `CubeGameEditor Win64 Development` (`Result: Succeeded`), 4 автотеста `CubeGame.World.*` (все `Success`), рантайм-проверка детерминизма `CUBE_REPRO_RESULT PASS`, трассировка коллизии в чанк, 6 скриншотов из движка, замеры FPS/кадр/RAM/VRAM.
+- Не реализовано и не принято: биомы, растительность, структуры, ресурсы, существа/NPC, сохранение мира, LOD/greedy-меши, перемещение персонажем по земле. Визуальное качество не принято владельцем.
+- Параллельная работа по персонажам/манекенам/ригам/анимациям и сторонний UE-проект `D:\CubeGame` не затрагивались.
 
 ## Назначение и источник истины
 
