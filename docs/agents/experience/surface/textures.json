@@ -1,0 +1,293 @@
+{
+ "imported": [
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceFoliage_H",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 26472
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceFoliage_N",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 43674
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceFoliage_BC",
+   "applied": {
+    "srgb": "True",
+    "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "True",
+   "compressionNow": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 27357
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceFoliage_R",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 18982
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceBark_H",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 52990
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceBark_N",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 112420
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceBark_BC",
+   "applied": {
+    "srgb": "True",
+    "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "True",
+   "compressionNow": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 54841
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceBark_R",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 30291
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceStone_H",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 29892
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceStone_N",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 40261
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceStone_BC",
+   "applied": {
+    "srgb": "True",
+    "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "True",
+   "compressionNow": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 30816
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceStone_R",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 21466
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceMoss_H",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 33699
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceMoss_N",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 55144
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceMoss_BC",
+   "applied": {
+    "srgb": "True",
+    "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "True",
+   "compressionNow": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 38365
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceMoss_R",
+   "applied": {
+    "srgb": "False",
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "filter": "<TextureFilter.TF_BILINEAR: 1>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>"
+   },
+   "srgbNow": "False",
+   "compressionNow": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+   "filterNow": "<TextureFilter.TF_BILINEAR: 1>",
+   "mipGenNow": "<TextureMipGenSettings.TMGS_SIMPLE_AVERAGE: 1>",
+   "sourceSize": [
+    256,
+    256
+   ],
+   "bytes": 22619
+  }
+ ],
+ "errors": []
+}

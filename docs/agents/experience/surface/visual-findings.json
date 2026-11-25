@@ -1,0 +1,77 @@
+{
+ "$comment": "Наблюдения по визуальным доказательствам DSH-HARDENING-02 (25.11.2026). Записаны агентом по трём кадрам из Static Mesh Editor: docs/reports/media/dsh_hardening_02/. Это не приёмка владельца и не художественная оценка вместо него: это известные дефекты, которые обязаны блокировать статус готовности.",
+ "captures": [
+  {
+   "state": "A",
+   "file": "docs/reports/media/dsh_hardening_02/A_state_base_geometry_checker.png",
+   "asset": "SM_SurfaceFoliage_Base",
+   "observation": "Крупная воксельная форма читается: два блока в основании и один сверху, грани ровные, силуэт ступенчатый."
+  },
+  {
+   "state": "B",
+   "file": "docs/reports/media/dsh_hardening_02/B_state_detailed_geometry_grey.png",
+   "asset": "SM_SurfaceFoliage_A_Gray",
+   "observation": "На гранях видны реальные объёмные элементы: тонкие пластины выступают из поверхности. Рельеф геометрический, но группы листьев выглядят как редкие плоские «щепки», а не как объёмные листовые группы."
+  },
+  {
+   "state": "C",
+   "file": "docs/reports/media/dsh_hardening_02/C_state_detailed_geometry_material.png",
+   "asset": "SM_SurfaceFoliage_A",
+   "observation": "Материал даёт крупные зелёные пятна с высоким контрастом: читается как камуфляж, а не как листва. Граница листа не совпадает с геометрией, масштаб рисунка слишком крупный для дистанции."
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1-leaf-groups-read-as-flakes",
+   "status": "OPEN",
+   "severity": "major",
+   "detail": "Группы листьев слишком тонкие и разнесённые: при однотонном материале они читаются как плоские пластины, силуэт кроны не становится лиственным.",
+   "evidence": "B_state_detailed_geometry_grey.png",
+   "rootCauseGuess": "масштаб детализации: толщина 7 см при размере 34 см и глубине до 16 см; поворот вокруг нормали до 22°"
+  },
+  {
+   "id": "D2-leaf-texture-reads-as-camouflage",
+   "status": "OPEN",
+   "severity": "major",
+   "detail": "Процедурная карта базового цвета даёт крупные контрастные пятна; на игровой дистанции это шум, а не фактура листа.",
+   "evidence": "C_state_detailed_geometry_material.png",
+   "rootCauseGuess": "палитра и плотность рисунка: разброс яркости в карте слишком велик, масштаб пятна около 30 см"
+  },
+  {
+   "id": "D3-no-per-leaf-silhouette",
+   "status": "OPEN",
+   "severity": "minor",
+   "detail": "Отдельный лист не имеет собственного силуэта: край листа задаётся текстурой, а не геометрией.",
+   "evidence": "B_state_detailed_geometry_grey.png",
+   "rootCauseGuess": "экономия треугольников: 13–19 треугольников на группу недостаточно для читаемого края листа"
+  }
+ ],
+ "visualEvidence": [
+  {
+   "state": "A",
+   "exists": true,
+   "file": "docs/reports/media/dsh_hardening_02/A_state_base_geometry_checker.png"
+  },
+  {
+   "state": "B",
+   "exists": true,
+   "file": "docs/reports/media/dsh_hardening_02/B_state_detailed_geometry_grey.png"
+  },
+  {
+   "state": "C",
+   "exists": true,
+   "file": "docs/reports/media/dsh_hardening_02/C_state_detailed_geometry_material.png"
+  },
+  {
+   "state": "D",
+   "exists": false,
+   "file": "",
+   "reason": "кадр с игровой дистанции не снят: захват из уровня давал чёрный кадр (см. отчёт, §визуальные доказательства)"
+  }
+ ],
+ "limitations": [
+  "Состояние D (игровая дистанция) не подтверждено кадром: offscreen Capture из уровня отдавал чёрное изображение, SceneCapture2D с render target — тоже.",
+  "Диагностические режимы Unlit / Lighting Only / Roughness / SceneDepth / Shader Complexity сняты не были: режимы в редакторе зарегистрированы (ListModes), но кадры не получены.",
+  "Оценка сделана по трём кадрам из Static Mesh Editor с нейтральным окружением; полноценное сравнение должно повторяться владельцем в игровом контексте."
+ ]
+}

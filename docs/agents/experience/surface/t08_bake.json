@@ -1,0 +1,92 @@
+{
+ "steps": {
+  "simplify": {
+   "source": {
+    "label": "source (detailed)",
+    "triangles": 2159,
+    "vertices": 1305,
+    "vertexCount": 1305,
+    "closed": false,
+    "openBorderEdges": 263,
+    "components": 68,
+    "surfaceArea": 290608.22,
+    "volume": 5790505,
+    "boundsCm": {
+     "center": [
+      49.95,
+      49.67,
+      45.85
+     ],
+     "size": [
+      216.58,
+      216.03,
+      208.29
+     ]
+    }
+   },
+   "target": {
+    "label": "target (optimised)",
+    "triangles": 751,
+    "vertices": 543,
+    "vertexCount": 543,
+    "closed": false,
+    "openBorderEdges": 155,
+    "components": 64,
+    "surfaceArea": 275177.97,
+    "volume": 5525732,
+    "boundsCm": {
+     "center": [
+      49.95,
+      49.67,
+      45.85
+     ],
+     "size": [
+      216.58,
+      216.03,
+      208.29
+     ]
+    }
+   },
+   "triangleReductionPercent": 65.2,
+   "ok": true
+  },
+  "save optimised mesh": {
+   "asset": {
+    "asset": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_Optimized",
+    "exists": true,
+    "class": "StaticMesh",
+    "lods": 1,
+    "nanite": false,
+    "assetFileBytes": 52994
+   },
+   "ok": true
+  },
+  "bake_texture": {
+   "count": 4,
+   "textures": [
+    {
+     "asset": "/Game/CubeGame/Tests/Surface/Baked/T_SurfaceFoliageBake_Normal",
+     "bytes": 37491,
+     "outcome": "<GeometryScriptOutcomePins.SUCCESS: 1>"
+    },
+    {
+     "asset": "/Game/CubeGame/Tests/Surface/Baked/T_SurfaceFoliageBake_Height",
+     "bytes": 21502,
+     "outcome": "<GeometryScriptOutcomePins.SUCCESS: 1>"
+    },
+    {
+     "asset": "/Game/CubeGame/Tests/Surface/Baked/T_SurfaceFoliageBake_AO",
+     "bytes": 61396,
+     "outcome": "<GeometryScriptOutcomePins.SUCCESS: 1>"
+    },
+    {
+     "asset": "/Game/CubeGame/Tests/Surface/Baked/T_SurfaceFoliageBake_Curvature",
+     "bytes": 12197,
+     "outcome": "<GeometryScriptOutcomePins.SUCCESS: 1>"
+    }
+   ],
+   "ok": true
+  }
+ },
+ "errors": []
+}

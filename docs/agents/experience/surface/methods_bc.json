@@ -1,0 +1,152 @@
+{
+ "ok": true,
+ "methods": {
+  "B_displacement": {
+   "label": "B displacement",
+   "stats": {
+    "label": "B displacement",
+    "triangles": 8918,
+    "vertices": 4461,
+    "vertexCount": 4461,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 1,
+    "surfaceArea": 198967.09,
+    "volume": 4926892.5,
+    "boundsCm": {
+     "center": [
+      50.44,
+      48.54,
+      51.14
+     ],
+     "size": [
+      218.22,
+      211.5,
+      206.43
+     ]
+    }
+   },
+   "relief": {
+    "vertices": 26754,
+    "protrusionMax": 9.549,
+    "protrusionMean": 0.842,
+    "protrusionFraction": 0.109
+   },
+   "surface": {
+    "distinctFaceNormals": 7998,
+    "materialIds": [
+     "ERROR: int() argument must be a string, a bytes-like object or a real number, not 'tuple'"
+    ],
+    "uvSets": 1,
+    "hasTriangleNormals": true
+   },
+   "silhouette": {
+    "front": 32788.28,
+    "side": 31650.98,
+    "top": 42162.03
+   },
+   "triangles": [],
+   "trianglesOmitted": true,
+   "triangleSampleComplete": false,
+   "tessellation": {
+    "errorTolerance": 1,
+    "featureSensitivity": 0.6,
+    "magnitude": 6
+   },
+   "beforeDisplacement": {
+    "label": "B before displacement",
+    "triangles": 40,
+    "vertices": 22,
+    "vertexCount": 22,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 1,
+    "surfaceArea": 200000,
+    "volume": 5000000,
+    "boundsCm": {
+     "center": [
+      50,
+      50,
+      50
+     ],
+     "size": [
+      200,
+      200,
+      200
+     ]
+    }
+   },
+   "asset": {
+    "asset": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_B",
+    "exists": true,
+    "class": "StaticMesh",
+    "lods": 1,
+    "nanite": false,
+    "assetFileBytes": 542428
+   }
+  },
+  "C_combined": {
+   "label": "C combined",
+   "stats": {
+    "label": "C combined",
+    "triangles": 854,
+    "vertices": 507,
+    "vertexCount": 507,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 40,
+    "surfaceArea": 355812.88,
+    "volume": 5333125.5,
+    "boundsCm": {
+     "center": [
+      49.25,
+      49.98,
+      51.82
+     ],
+     "size": [
+      209.52,
+      214.63,
+      203.65
+     ]
+    }
+   },
+   "relief": {
+    "vertices": 2562,
+    "protrusionMax": 7.335,
+    "protrusionMean": 4.193,
+    "protrusionFraction": 0.0757
+   },
+   "surface": {
+    "distinctFaceNormals": 193,
+    "materialIds": [
+     "ERROR: int() argument must be a string, a bytes-like object or a real number, not 'tuple'"
+    ],
+    "uvSets": 1,
+    "hasTriangleNormals": true
+   },
+   "silhouette": {
+    "front": 29922.82,
+    "side": 31026.75,
+    "top": 40792.18
+   },
+   "triangles": [],
+   "trianglesOmitted": true,
+   "triangleSampleComplete": true,
+   "leafGroups": 45,
+   "asset": {
+    "asset": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_C",
+    "exists": true,
+    "class": "StaticMesh",
+    "lods": 1,
+    "nanite": false,
+    "assetFileBytes": 42704
+   },
+   "bakedDetail": [
+    "T_SurfaceFoliageBake_Normal",
+    "T_SurfaceFoliageBake_Height",
+    "T_SurfaceFoliageBake_AO",
+    "T_SurfaceFoliageBake_Curvature"
+   ]
+  }
+ }
+}

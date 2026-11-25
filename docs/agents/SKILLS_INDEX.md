@@ -24,6 +24,14 @@ frontmatter. Провайдер `dsh-skill-filesystem` сканирует `<proj
 | план до кодинга | [`cubegame-feature-planning`](cubegame-feature-planning/SKILL.md) |
 | риг/анимация одного персонажа | [`cubegame-rig-animation`](cubegame-rig-animation/SKILL.md) |
 | одноразовый Unity Editor/CLI скрипт | [`cubegame-unity-editor-automation`](cubegame-unity-editor-automation/SKILL.md) |
+| программная геометрия, рельеф, фаски, упрощение | [`cubegame-ue-geometry-scripting`](../skills/cubegame-ue-geometry-scripting/SKILL.md) |
+| детализация поверхности (кора, камень, мох) | [`cubegame-ue-surface-modeling`](../skills/cubegame-ue-surface-modeling/SKILL.md) |
+| объёмная листва на воксельной кроне | [`cubegame-ue-vegetation`](../skills/cubegame-ue-vegetation/SKILL.md) |
+| запекание деталей в карты | [`cubegame-ue-texture-baking`](../skills/cubegame-ue-texture-baking/SKILL.md) |
+| Texture Graph | [`cubegame-ue-texture-graph`](../skills/cubegame-ue-texture-graph/SKILL.md) |
+| материалы, карты, цветовое пространство | [`cubegame-ue-material-authoring`](../skills/cubegame-ue-material-authoring/SKILL.md) |
+| визуальные доказательства A–D, диагностика | [`cubegame-ue-visual-diagnostics`](../skills/cubegame-ue-visual-diagnostics/SKILL.md) |
+| сравнение стоимости, упрощение, Nanite | [`cubegame-ue-asset-optimization`](../skills/cubegame-ue-asset-optimization/SKILL.md) |
 
 Правило: один-три навыка на задачу, не весь каталог. Документацию открывать по ссылкам из
 навыка, а не целиком. Unity-навыки сохранены как источник наработок (D98) и не описывают
@@ -40,10 +48,27 @@ frontmatter. Провайдер `dsh-skill-filesystem` сканирует `<proj
 | `cubegame-ue-asset-review` | показ ассета в уже открытом редакторе, триаж чёрного кадра |
 | `cubegame-safe-asset-edit` | контрольные точки, узкая правка, локальный откат, защита пакетов |
 
+## Навыки поверхности UE 5.9 (добавлены HARDENING-02)
+
+| Навык | Что делает проверяемым |
+|---|---|
+| `cubegame-ue-geometry-scripting` | реальные имена `GeometryScript_*` 5.9, рабочий вызов, ограничения bake/steps/Rotator |
+| `cubegame-ue-surface-modeling` | модуль локального рельефа: внешние грани, шаблоны, врезы, стоимость в треугольниках |
+| `cubegame-ue-vegetation` | листва на воксельной основе, мох слоем, сравнение A/B/C, известные дефекты |
+| `cubegame-ue-texture-baking` | рабочие настройки `bake_texture` и режимы отказа (0 текстур) |
+| `cubegame-ue-texture-graph` | что плагин реально умеет в этой сборке и что не проверено |
+| `cubegame-ue-material-authoring` | подключение входов чтением, sRGB/сжатие/фильтр/мипы по типу карты |
+| `cubegame-ue-visual-diagnostics` | состояния A–D, рабочий путь съёмки, чёрный кадр — дефект съёмки |
+| `cubegame-ue-asset-optimization` | измеренная стоимость методов, границы Nanite-статуса |
+
 ## Инструменты, на которые ссылаются навыки
 
 - `node tools/harness/cg.mjs …` — контролируемый интерфейс операций (см.
   [UE_GUARD](UE_GUARD.md)).
+- `node tools/harness/cg.mjs surface registry|route|validate|material|perf|gate` —
+  инфраструктура поверхности: реестр инструментов, выбор метода, валидаторы, гейт качества.
+- `node --test tools/harness/surface/surface.test.mjs` — 22 проверки, включая отрицательные
+  контроли (нарисованный рельеф, схлопнутый силуэт, неверный sRGB, разорванный материал).
 - `node tools/harness/geometry/validate-mesh.mjs <obj> --json` — валидатор меша.
 - `node tools/harness/policy.test.mjs`-набор — `node --test tools/harness/policy.test.mjs`.
 - `node tools/harness/guard-activation-probe.mjs` — проверка, что слой контроля реально

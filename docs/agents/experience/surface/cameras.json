@@ -1,0 +1,222 @@
+{
+ "cameras": [
+  {
+   "label": "Lab_StateA",
+   "name": "StaticMeshActor_1",
+   "stateCentre": [
+    18.3,
+    50,
+    68.3
+   ],
+   "radiusCm": 136.6,
+   "camera": {
+    "location": {
+     "x": 285.23,
+     "y": -216.93,
+     "z": 188.42
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   },
+   "farCamera": {
+    "location": {
+     "x": 938.75,
+     "y": -870.45,
+     "z": 482.5
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  },
+  {
+   "label": "Lab_StateA",
+   "name": "StaticMeshActor_3",
+   "stateCentre": [
+    18.3,
+    50,
+    68.3
+   ],
+   "radiusCm": 136.6,
+   "camera": {
+    "location": {
+     "x": 285.23,
+     "y": -216.93,
+     "z": 188.42
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   },
+   "farCamera": {
+    "location": {
+     "x": 938.75,
+     "y": -870.45,
+     "z": 482.5
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  },
+  {
+   "label": "Lab_StateB",
+   "name": "StaticMeshActor_4",
+   "stateCentre": [
+    420.3,
+    49.7,
+    64.7
+   ],
+   "radiusCm": 145.9,
+   "camera": {
+    "location": {
+     "x": 705.34,
+     "y": -235.35,
+     "z": 192.94
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   },
+   "farCamera": {
+    "location": {
+     "x": 1403.13,
+     "y": -933.13,
+     "z": 506.95
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  },
+  {
+   "label": "Lab_StateC",
+   "name": "StaticMeshActor_5",
+   "stateCentre": [
+    853.5,
+    49.7,
+    64.7
+   ],
+   "radiusCm": 145.9,
+   "camera": {
+    "location": {
+     "x": 1138.51,
+     "y": -235.35,
+     "z": 192.94
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   },
+   "farCamera": {
+    "location": {
+     "x": 1836.3,
+     "y": -933.13,
+     "z": 506.95
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  },
+  {
+   "label": "Lab_StateC2",
+   "name": "StaticMeshActor_6",
+   "stateCentre": [
+    1286.7,
+    49.7,
+    64.7
+   ],
+   "radiusCm": 145.9,
+   "camera": {
+    "location": {
+     "x": 1571.67,
+     "y": -235.35,
+     "z": 192.94
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   },
+   "farCamera": {
+    "location": {
+     "x": 2269.46,
+     "y": -933.13,
+     "z": 506.95
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  },
+  {
+   "label": "Lab_StateD",
+   "name": "StaticMeshActor_7",
+   "stateCentre": [
+    1719.8,
+    49.7,
+    64.7
+   ],
+   "radiusCm": 145.9,
+   "camera": {
+    "location": {
+     "x": 2004.83,
+     "y": -235.35,
+     "z": 192.94
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   },
+   "farCamera": {
+    "location": {
+     "x": 2702.62,
+     "y": -933.13,
+     "z": 506.95
+    },
+    "rotation": {
+     "pitch": -17.65,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  }
+ ],
+ "errors": [],
+ "world": "/Game/CubeGame/Tests/Surface/L_SurfaceLab.L_SurfaceLab"
+}

@@ -1,0 +1,17 @@
+{
+ "actions": [
+  "spawned Lab_SkyAtmosphere",
+  "directional light is now the atmosphere sun (intensity 4)",
+  "sky light recaptured against the new atmosphere",
+  "grey material brightened (1 constant changed)"
+ ],
+ "errors": [],
+ "world": "/Game/CubeGame/Tests/Surface/L_SurfaceLab.L_SurfaceLab",
+ "inventory": {
+  "StaticMeshActor": 609,
+  "DirectionalLight": 1,
+  "SkyLight": 1,
+  "PostProcessVolume": 1,
+  "SkyAtmosphere": 1
+ }
+}

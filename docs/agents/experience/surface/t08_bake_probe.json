@@ -1,0 +1,68 @@
+{
+ "attempts": [
+  {
+   "label": "H1 single type, distance 0",
+   "bakeTypes": 1,
+   "projectionDistance": 0,
+   "returned": 1,
+   "names": [
+    "Texture2D_6"
+   ],
+   "sizes": [
+    [
+     256,
+     256
+    ]
+   ]
+  },
+  {
+   "label": "H1b single type, distance 8cm",
+   "bakeTypes": 1,
+   "projectionDistance": 8,
+   "returned": 1,
+   "names": [
+    "Texture2D_7"
+   ],
+   "sizes": [
+    [
+     256,
+     256
+    ]
+   ]
+  },
+  {
+   "label": "H2 four types, distance 8cm",
+   "bakeTypes": 4,
+   "projectionDistance": 8,
+   "returned": 4,
+   "names": [
+    "Texture2D_8",
+    "Texture2D_9",
+    "Texture2D_10",
+    "Texture2D_11"
+   ],
+   "sizes": [
+    [
+     256,
+     256
+    ],
+    [
+     256,
+     256
+    ],
+    [
+     256,
+     256
+    ],
+    [
+     256,
+     256
+    ]
+   ]
+  }
+ ],
+ "sourceTris": 2159,
+ "targetTris": 751,
+ "targetUvSets": 1,
+ "sourceUvSets": 1
+}

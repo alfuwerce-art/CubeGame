@@ -1,0 +1,213 @@
+{
+ "materials": [
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceGray",
+   "class": "Material",
+   "bytes": 9735,
+   "expressions": 2,
+   "inputs": [
+    {
+     "input": "MP_BASE_COLOR",
+     "connected": "MaterialExpressionConstant3Vector_0",
+     "output": ""
+    },
+    {
+     "input": "MP_ROUGHNESS",
+     "connected": "MaterialExpressionConstant_0",
+     "output": ""
+    }
+   ],
+   "shaderStatistics": {
+    "num_interpolator_scalars": 0,
+    "num_pixel_shader_instructions": 188,
+    "num_pixel_texture_samples": 3,
+    "num_samplers": 1,
+    "num_uv_scalars": 0,
+    "num_vertex_shader_instructions": 147,
+    "num_vertex_texture_samples": 0,
+    "num_virtual_texture_samples": 0
+   },
+   "usedTextures": []
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceFoliage",
+   "class": "Material",
+   "bytes": 13597,
+   "expressions": 3,
+   "inputs": [
+    {
+     "input": "MP_BASE_COLOR",
+     "connected": "MaterialExpressionTextureSampleParameter2D_0",
+     "output": "RGB"
+    },
+    {
+     "input": "MP_NORMAL",
+     "connected": "MaterialExpressionTextureSampleParameter2D_1",
+     "output": "RGB"
+    },
+    {
+     "input": "MP_ROUGHNESS",
+     "connected": "MaterialExpressionTextureSampleParameter2D_2",
+     "output": "R"
+    }
+   ],
+   "shaderStatistics": {
+    "num_interpolator_scalars": 0,
+    "num_pixel_shader_instructions": 203,
+    "num_pixel_texture_samples": 3,
+    "num_samplers": 4,
+    "num_uv_scalars": 2,
+    "num_vertex_shader_instructions": 153,
+    "num_vertex_texture_samples": 3,
+    "num_virtual_texture_samples": 0
+   },
+   "usedTextures": [
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceFoliage_N.T_SurfaceFoliage_N",
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceFoliage_BC.T_SurfaceFoliage_BC",
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceFoliage_R.T_SurfaceFoliage_R"
+   ]
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceBark",
+   "class": "Material",
+   "bytes": 12840,
+   "expressions": 3,
+   "inputs": [
+    {
+     "input": "MP_BASE_COLOR",
+     "connected": "MaterialExpressionTextureSampleParameter2D_0",
+     "output": "RGB"
+    },
+    {
+     "input": "MP_NORMAL",
+     "connected": "MaterialExpressionTextureSampleParameter2D_1",
+     "output": "RGB"
+    },
+    {
+     "input": "MP_ROUGHNESS",
+     "connected": "MaterialExpressionTextureSampleParameter2D_2",
+     "output": "R"
+    }
+   ],
+   "shaderStatistics": {
+    "num_interpolator_scalars": 0,
+    "num_pixel_shader_instructions": 203,
+    "num_pixel_texture_samples": 3,
+    "num_samplers": 4,
+    "num_uv_scalars": 2,
+    "num_vertex_shader_instructions": 153,
+    "num_vertex_texture_samples": 3,
+    "num_virtual_texture_samples": 0
+   },
+   "usedTextures": [
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceBark_N.T_SurfaceBark_N",
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceBark_BC.T_SurfaceBark_BC",
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceBark_R.T_SurfaceBark_R"
+   ]
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceStone",
+   "class": "Material",
+   "bytes": 12097,
+   "expressions": 3,
+   "inputs": [
+    {
+     "input": "MP_BASE_COLOR",
+     "connected": "MaterialExpressionTextureSampleParameter2D_0",
+     "output": "RGB"
+    },
+    {
+     "input": "MP_NORMAL",
+     "connected": "MaterialExpressionTextureSampleParameter2D_1",
+     "output": "RGB"
+    },
+    {
+     "input": "MP_ROUGHNESS",
+     "connected": "MaterialExpressionTextureSampleParameter2D_2",
+     "output": "R"
+    }
+   ],
+   "shaderStatistics": {
+    "num_interpolator_scalars": 0,
+    "num_pixel_shader_instructions": 203,
+    "num_pixel_texture_samples": 3,
+    "num_samplers": 4,
+    "num_uv_scalars": 2,
+    "num_vertex_shader_instructions": 153,
+    "num_vertex_texture_samples": 3,
+    "num_virtual_texture_samples": 0
+   },
+   "usedTextures": [
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceStone_N.T_SurfaceStone_N",
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceStone_BC.T_SurfaceStone_BC",
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceStone_R.T_SurfaceStone_R"
+   ]
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceMoss",
+   "class": "Material",
+   "bytes": 12403,
+   "expressions": 3,
+   "inputs": [
+    {
+     "input": "MP_BASE_COLOR",
+     "connected": "MaterialExpressionTextureSampleParameter2D_0",
+     "output": "RGB"
+    },
+    {
+     "input": "MP_NORMAL",
+     "connected": "MaterialExpressionTextureSampleParameter2D_1",
+     "output": "RGB"
+    },
+    {
+     "input": "MP_ROUGHNESS",
+     "connected": "MaterialExpressionTextureSampleParameter2D_2",
+     "output": "R"
+    }
+   ],
+   "shaderStatistics": {
+    "num_interpolator_scalars": 0,
+    "num_pixel_shader_instructions": 203,
+    "num_pixel_texture_samples": 3,
+    "num_samplers": 4,
+    "num_uv_scalars": 2,
+    "num_vertex_shader_instructions": 153,
+    "num_vertex_texture_samples": 3,
+    "num_virtual_texture_samples": 0
+   },
+   "usedTextures": [
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceMoss_N.T_SurfaceMoss_N",
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceMoss_BC.T_SurfaceMoss_BC",
+    "/Game/CubeGame/Tests/Surface/Textures/T_SurfaceMoss_R.T_SurfaceMoss_R"
+   ]
+  }
+ ],
+ "errors": [],
+ "assignments": [
+  {
+   "mesh": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_A",
+   "slots": [
+    "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceFoliage.M_SurfaceFoliage"
+   ]
+  },
+  {
+   "mesh": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceBark_A",
+   "slots": [
+    "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceBark.M_SurfaceBark"
+   ]
+  },
+  {
+   "mesh": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceStone_A",
+   "slots": [
+    "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceStone.M_SurfaceStone"
+   ]
+  },
+  {
+   "mesh": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceMoss_A",
+   "slots": [
+    "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceStone.M_SurfaceStone",
+    "/Game/CubeGame/Tests/Surface/Materials/M_SurfaceMoss.M_SurfaceMoss"
+   ]
+  }
+ ]
+}

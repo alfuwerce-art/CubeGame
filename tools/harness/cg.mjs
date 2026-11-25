@@ -23,6 +23,12 @@
  *   cg snapshot asset --path <p> [--note <text>]
  *   cg restore --checkpoint <id>
  *   cg verify protected --record | --check
+ *   cg surface registry              tool capability registry from measured evidence
+ *   cg surface route --task <id>     surface method selector (foliage|bark|stone|moss)
+ *   cg surface validate --sample <id> geometry detail validator on one sample
+ *   cg surface material              texture + material validator
+ *   cg surface perf                  method cost comparison + instance groups
+ *   cg surface gate                  visual quality gate (never assigns ACCEPTED)
  *   cg report                     counters, denials, checkpoints
  */
 import crypto from 'node:crypto';
@@ -35,6 +41,12 @@ import { evaluate, recordOutcome, retryKey } from './lib/policy.mjs';
 import { makeContract, saveContractFile, validateContract } from './lib/task-contract.mjs';
 import { probeUe } from './lib/ue-process.mjs';
 import { createMcpClient } from './lib/mcp-client.mjs';
+import { buildRegistry, loadEvidence } from './surface/registry.mjs';
+import { route, routeAll } from './surface/route.mjs';
+import { validateGeometry } from './surface/validate-geometry.mjs';
+import { validateMaterials, validateTextures } from './surface/validate-material.mjs';
+import { compareMethods, instanceScaling } from './surface/performance.mjs';
+import { qualityGate } from './surface/quality-gate.mjs';
 
 const out = (value) => console.log(typeof value === 'string' ? value : JSON.stringify(value, null, 1));
 const fail = (message, code = 1) => {
@@ -110,8 +122,77 @@ async function main() {
   if (group === 'snapshot' && action === 'asset') return cmdSnapshot();
   if (group === 'restore') return cmdRestore();
   if (group === 'verify' && action === 'protected') return cmdVerifyProtected(config, arg('record') === true);
+  if (group === 'surface') return cmdSurface(action);
   if (group === 'report') return cmdReport();
   return fail('неизвестная команда. См. заголовок файла tools/harness/cg.mjs');
+}
+
+// ── surface infrastructure (CUBEGAME-DSH-HARDENING-02) ───────────────────────
+function cmdSurface(action) {
+  const evidence = loadEvidence();
+  if (action === 'registry') {
+    const registry = buildRegistry(evidence);
+    out({ engine: registry.engine, counts: registry.counts, rows: registry.rows });
+    return;
+  }
+  if (action === 'route') {
+    const task = String(arg('task', ''));
+    const registry = buildRegistry(evidence);
+    if (!task) {
+      out({ routes: routeAll(registry) });
+      return;
+    }
+    const plan = route(task, registry);
+    out(plan);
+    if (plan.status === 'BLOCKED') process.exitCode = 7;
+    return;
+  }
+  if (action === 'validate') {
+    const sampleId = String(arg('sample', 'foliage'));
+    const sample = evidence[`sample_${sampleId}`];
+    if (!sample) return fail(`нет снимка sample_${sampleId}.json`);
+    const result = validateGeometry(sample.base, sample);
+    const instanceReport = instanceScaling(evidence);
+    out({ sample: sampleId, status: result.status, kind: result.kind, relief: result.relief,
+      volumeChange: result.volumeChange, areaChange: result.areaChange,
+      silhouette: result.silhouette, baseSilhouette: result.baseSilhouette,
+      failed: result.findings.filter((finding) => !finding.ok).map((finding) => finding.id),
+      facts: result.findings.map((finding) => `${finding.ok ? 'OK ' : 'FAIL'} ${finding.id}: ${finding.detail}`),
+      instanceScaling: instanceReport.rows });
+    if (result.status !== 'PASS') process.exitCode = 7;
+    return;
+  }
+  if (action === 'material') {
+    const textures = validateTextures(evidence.textures);
+    const materials = validateMaterials(evidence.materials);
+    out({
+      textures: { status: textures.status, count: textures.textures.length,
+        failed: textures.findings.filter((finding) => !finding.ok).map((finding) => finding.id) },
+      materials: { status: materials.status, count: materials.materials.length,
+        failed: materials.findings.filter((finding) => !finding.ok).map((finding) => finding.id) },
+      facts: [...textures.findings, ...materials.findings]
+        .map((finding) => `${finding.ok ? 'OK ' : finding.weight.toUpperCase()} ${finding.id}: ${finding.detail}`),
+    });
+    if (textures.status !== 'PASS' || materials.status !== 'PASS') process.exitCode = 7;
+    return;
+  }
+  if (action === 'perf') {
+    const comparison = compareMethods(evidence);
+    const scaling = instanceScaling(evidence);
+    out({ methods: comparison.methods, cheapest: comparison.cheapest, findings: comparison.findings,
+      instances: scaling });
+    return;
+  }
+  if (action === 'gate') {
+    const findingsFile = JSON.parse(
+      fs.readFileSync(path.join(repoRoot, 'docs', 'agents', 'experience', 'surface', 'visual-findings.json'), 'utf8'),
+    );
+    const gate = qualityGate({ evidence, findingsFile });
+    out(gate);
+    if (gate.status === 'BLOCKED') process.exitCode = 7;
+    return;
+  }
+  return fail('использование: cg surface registry|route|validate|material|perf|gate');
 }
 
 // ── state ─────────────────────────────────────────────────────────────────────

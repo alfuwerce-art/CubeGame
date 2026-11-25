@@ -1,0 +1,103 @@
+{
+  "taskId": "CUBEGAME-DSH-HARDENING-02",
+  "goal": "Modernise the CubeGame Harness for UE 5.9 surface modelling: verified Geometry Script / Modeling Tools pipelines for foliage, bark, stone and moss control samples, texture baking, materials, diagnostics and performance comparison, without touching game assets",
+  "createdAt": "2026-11-25T18:38:37.271Z",
+  "branch": "deepseek/dsh-hardening-02",
+  "allowedPaths": [
+    "Unreal/CubeGame/Tools/surface/",
+    "Unreal/CubeGame/Content/CubeGame/Tests/Surface/",
+    "Unreal/CubeGame/Saved/SurfaceWork/",
+    "tools/harness/",
+    "docs/agents/",
+    "docs/reports/",
+    "docs/stages/",
+    ".dsh/skills/",
+    ".scratch/surface/",
+    "LocalArchives/"
+  ],
+  "forbiddenPaths": [
+    "Unreal/CubeGame/Content/CubeGame/Maps/",
+    "Unreal/CubeGame/Content/CubeGame/World/",
+    "Unreal/CubeGame/Content/CubeGame/Lighting/",
+    "Unreal/CubeGame/Content/CubeGame/Vegetation/",
+    "Unreal/CubeGame/Content/CubeGame/Characters/",
+    "Unreal/CubeGame/Content/Characters/",
+    "Unreal/CubeGame/Content/CubeGame/Materials/",
+    "Assets/",
+    "Unreal/CubeGame/Source/"
+  ],
+  "allowedTools": [],
+  "ue": {
+    "allowedToolsets": [
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools",
+      "SceneCaptureToolset.SceneCaptureToolset",
+      "PerfToolset.StatsToolset",
+      "PerfToolset.GpuProfilerToolset",
+      "EditorToolset.StaticMeshToolset",
+      "EditorToolset.TextureToolset",
+      "EditorToolset.MaterialToolset",
+      "EditorToolset.MaterialInstanceToolset",
+      "EditorToolset.AssetToolset",
+      "TextureGraphToolset.TextureGraphTools",
+      "ConsoleToolset.ConsoleToolset",
+      "ConsoleToolset.LogsToolset"
+    ],
+    "allowedTools": [
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols",
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools.get_symbol",
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools.read_me",
+      "SceneCaptureToolset.SceneCaptureToolset.Capture",
+      "SceneCaptureToolset.SceneCaptureToolset.ListModes",
+      "SceneCaptureToolset.SceneCaptureToolset.DescribeMode",
+      "SceneCaptureToolset.SceneCaptureToolset.ListWorlds",
+      "SceneCaptureToolset.SceneCaptureToolset.CaptureEditorViewport",
+      "PerfToolset.StatsToolset.*",
+      "PerfToolset.GpuProfilerToolset.*",
+      "TextureGraphToolset.TextureGraphTools.ListNodeTypes",
+      "TextureGraphToolset.TextureGraphTools.CreateTextureGraph",
+      "TextureGraphToolset.TextureGraphTools.AddNode",
+      "TextureGraphToolset.TextureGraphTools.AddInputParam",
+      "TextureGraphToolset.TextureGraphTools.AddOutput",
+      "TextureGraphToolset.TextureGraphTools.ConnectPins",
+      "TextureGraphToolset.TextureGraphTools.SetPinValue",
+      "TextureGraphToolset.TextureGraphTools.SetOutputSettings",
+      "TextureGraphToolset.TextureGraphTools.GetGraph",
+      "TextureGraphToolset.TextureGraphTools.GetGraphIssues",
+      "TextureGraphToolset.TextureGraphTools.ExportTextureGraph",
+      "ConsoleToolset.ConsoleToolset.GetConsoleVariable",
+      "ConsoleToolset.ConsoleToolset.SetConsoleVariable",
+      "ConsoleToolset.ConsoleToolset.ExecConsoleCommand",
+      "ConsoleToolset.LogsToolset.*",
+      "EditorToolset.StaticMeshToolset.GetStaticMeshInfo",
+      "EditorToolset.TextureToolset.GetTextureInfo",
+      "EditorToolset.AssetToolset.FindAssets",
+      "EditorToolset.AssetToolset.GetAssetInfo"
+    ],
+    "allowedPackages": [
+      "/Game/CubeGame/Tests/Surface/"
+    ],
+    "allowedLevels": [],
+    "allowLighting": false,
+    "allowForeignProject": false
+  },
+  "protected": {
+    "packagePrefixes": [],
+    "actorClasses": []
+  },
+  "checks": [
+    "node --test tools/harness/surface/surface.test.mjs",
+    "node --test tools/harness/policy.test.mjs",
+    "node tools/harness/guard-activation-probe.mjs",
+    "node tools/harness/validate-project-knowledge.mjs",
+    "cg verify protected --check"
+  ],
+  "stopConditions": [
+    "редактор открыт на чужом проекте",
+    "требуется изменение .uproject или глобальных настроек проекта",
+    "требуется изменение игровых ассетов вне /Game/CubeGame/Tests/Surface/",
+    "нужен платный плагин или установка ПО"
+  ],
+  "visualReview": false,
+  "notes": "Isolated control samples only. Existing tree, textures, maps, lighting, world generator and Unity content stay untouched. No merge, no push without owner permission."
+}

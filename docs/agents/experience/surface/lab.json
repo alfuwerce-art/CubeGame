@@ -1,0 +1,218 @@
+{
+ "states": [
+  {
+   "id": "A",
+   "actor": "Lab_StateA",
+   "actorName": "StaticMeshActor_3",
+   "mesh": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_Base",
+   "material": "gray",
+   "note": "original geometry, single-tone grey",
+   "bounds": {
+    "center": [
+     50,
+     50,
+     50
+    ],
+    "extent": [
+     100,
+     100,
+     100
+    ]
+   },
+   "camera": {
+    "location": {
+     "x": 310,
+     "y": -210,
+     "z": 120
+    },
+    "rotation": {
+     "pitch": -14,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  },
+  {
+   "id": "B",
+   "actor": "Lab_StateB",
+   "actorName": "StaticMeshActor_4",
+   "mesh": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_A",
+   "material": "gray",
+   "note": "detailed geometry, single-tone grey, no normal map",
+   "bounds": {
+    "center": [
+     49.9505615234375,
+     49.666969299316406,
+     45.85331153869629
+    ],
+    "extent": [
+     108.29072570800781,
+     108.01734161376953,
+     104.14668846130371
+    ]
+   },
+   "camera": {
+    "location": {
+     "x": 331.50644836425784,
+     "y": -231.88891754150393,
+     "z": 121.65681953430175
+    },
+    "rotation": {
+     "pitch": -14,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  },
+  {
+   "id": "C",
+   "actor": "Lab_StateC",
+   "actorName": "StaticMeshActor_5",
+   "mesh": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_A",
+   "material": "textured",
+   "note": "detailed geometry with finished materials",
+   "bounds": {
+    "center": [
+     49.9505615234375,
+     49.666969299316406,
+     45.85331153869629
+    ],
+    "extent": [
+     108.29072570800781,
+     108.01734161376953,
+     104.14668846130371
+    ]
+   },
+   "camera": {
+    "location": {
+     "x": 331.50644836425784,
+     "y": -231.88891754150393,
+     "z": 121.65681953430175
+    },
+    "rotation": {
+     "pitch": -14,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  },
+  {
+   "id": "C2",
+   "actor": "Lab_StateC2",
+   "actorName": "StaticMeshActor_6",
+   "mesh": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_Optimized",
+   "material": "textured",
+   "note": "optimised geometry (65% fewer triangles) with finished materials",
+   "bounds": {
+    "center": [
+     49.9505615234375,
+     49.666969299316406,
+     45.85331153869629
+    ],
+    "extent": [
+     108.29072570800781,
+     108.01734161376953,
+     104.14668846130371
+    ]
+   },
+   "camera": {
+    "location": {
+     "x": 331.50644836425784,
+     "y": -231.88891754150393,
+     "z": 121.65681953430175
+    },
+    "rotation": {
+     "pitch": -14,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  },
+  {
+   "id": "D",
+   "actor": "Lab_StateD",
+   "actorName": "StaticMeshActor_7",
+   "mesh": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_A",
+   "material": "textured",
+   "note": "the same as C seen from game distance",
+   "bounds": {
+    "center": [
+     49.9505615234375,
+     49.666969299316406,
+     45.85331153869629
+    ],
+    "extent": [
+     108.29072570800781,
+     108.01734161376953,
+     104.14668846130371
+    ]
+   },
+   "camera": {
+    "location": {
+     "x": 1024.5670928955078,
+     "y": -924.9495620727539,
+     "z": 121.65681953430175
+    },
+    "rotation": {
+     "pitch": -14,
+     "yaw": 135,
+     "roll": 0
+    },
+    "fOV": 50
+   }
+  }
+ ],
+ "groups": [
+  {
+   "count": 1,
+   "actors": 1,
+   "components": 1,
+   "secondsToSpawn": 0,
+   "firstActor": "StaticMeshActor_8",
+   "center": [
+    324.87217712402344,
+    324.87217712402344,
+    2000
+   ]
+  },
+  {
+   "count": 100,
+   "actors": 100,
+   "components": 100,
+   "secondsToSpawn": 0.27,
+   "firstActor": "StaticMeshActor_9",
+   "center": [
+    1786.796974182129,
+    1786.796974182129,
+    2000
+   ]
+  },
+  {
+   "count": 500,
+   "actors": 500,
+   "components": 500,
+   "secondsToSpawn": 1.31,
+   "firstActor": "StaticMeshActor_109",
+   "center": [
+    3736.0300369262695,
+    3736.0300369262695,
+    2000
+   ]
+  }
+ ],
+ "errors": [
+  "directional light: TypeError: unbound method _ObjectBase.get_name() needs an argument",
+  "                                 ^^^^^^^^^^^^^^",
+  "sky light: TypeError: unbound method _ObjectBase.get_name() needs an argument",
+  "                                 ^^^^^^^^^^^^^^"
+ ],
+ "lights": [],
+ "world": "/Game/CubeGame/Tests/Surface/L_SurfaceLab.L_SurfaceLab",
+ "worldRefPath": "/Game/CubeGame/Tests/Surface/L_SurfaceLab.L_SurfaceLab",
+ "saved": true,
+ "actorCount": 613
+}

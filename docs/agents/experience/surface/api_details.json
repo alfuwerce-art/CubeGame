@@ -1,0 +1,508 @@
+{
+ "structs": {
+  "GeometryScriptPrimitiveOptions": {
+   "present": true,
+   "fields": [
+    "flip_orientation",
+    "material_id",
+    "polygroup_mode",
+    "uv_mode"
+   ]
+  },
+  "GeometryScriptMeshExtrudeOptions": {
+   "present": true,
+   "fields": [
+    "extrude_direction",
+    "extrude_distance",
+    "solids_to_shells",
+    "uv_scale"
+   ]
+  },
+  "GeometryScriptMeshLinearExtrudeOptions": {
+   "present": true,
+   "fields": [
+    "area_mode",
+    "direction",
+    "direction_mode",
+    "distance",
+    "group_options",
+    "solids_to_shells",
+    "uv_scale"
+   ]
+  },
+  "GeometryScriptMeshInsetOutsetFacesOptions": {
+   "present": true,
+   "fields": [
+    "area_mode",
+    "area_scale",
+    "boundary_only",
+    "distance",
+    "group_options",
+    "reproject",
+    "softness",
+    "uv_scale"
+   ]
+  },
+  "GeometryScriptMeshBevelSelectionOptions": {
+   "present": true,
+   "fields": [
+    "bevel_distance",
+    "infer_material_id",
+    "round_weight",
+    "set_material_id",
+    "subdivisions"
+   ]
+  },
+  "GeometryScriptMeshOffsetOptions": {
+   "present": true,
+   "fields": [
+    "boundary_alpha",
+    "fixed_boundary",
+    "offset_distance",
+    "reproject_during_smoothing",
+    "smooth_alpha",
+    "solve_steps"
+   ]
+  },
+  "GeometryScriptMeshOffsetFacesOptions": {
+   "present": true,
+   "fields": [
+    "area_mode",
+    "distance",
+    "group_options",
+    "offset_type",
+    "solids_to_shells",
+    "uv_scale"
+   ]
+  },
+  "GeometryScriptMeshBooleanOptions": {
+   "present": true,
+   "fields": [
+    "allow_empty_result",
+    "fill_holes",
+    "output_transform_space",
+    "simplify_output",
+    "simplify_planar_tolerance"
+   ]
+  },
+  "GeometryScriptSimplifyMeshOptions": {
+   "present": true,
+   "fields": [
+    "allow_seam_collapse",
+    "allow_seam_smoothing",
+    "allow_seam_splits",
+    "auto_compact",
+    "color_attribute_weight",
+    "edge_length_weight_map",
+    "geometric_tolerance_weight_map",
+    "method",
+    "normal_attribute_weight",
+    "preserve_vertex_positions",
+    "quadric_error_weight_map",
+    "quadric_variant",
+    "regularize_weight",
+    "retain_quadric_memory",
+    "scale_correction",
+    "tangent_attribute_weight",
+    "tex_coord_attribute_weight"
+   ]
+  },
+  "GeometryScriptPerlinNoiseOptions": {
+   "present": true,
+   "fields": [
+    "apply_along_normal",
+    "base_layer",
+    "empty_behavior",
+    "normal_source"
+   ]
+  },
+  "GeometryScriptPerlinNoiseLayerOptions": {
+   "present": true,
+   "fields": [
+    "frequency",
+    "frequency_shift",
+    "magnitude",
+    "random_seed"
+   ]
+  },
+  "GeometryScriptDisplaceFromTextureOptions": {
+   "present": true,
+   "fields": [
+    "center",
+    "empty_behavior",
+    "image_channel",
+    "magnitude",
+    "uv_offset",
+    "uv_scale"
+   ]
+  },
+  "GeometryScriptAdaptiveTessellationOptions": {
+   "present": true,
+   "fields": [
+    "coplanarity",
+    "enable_tessellation",
+    "error_mode",
+    "error_tolerance",
+    "feature_sensitivity",
+    "mesh_optimization"
+   ]
+  },
+  "GeometryScriptCopyMeshToAssetOptions": {
+   "present": true,
+   "fields": [
+    "apply_nanite_settings",
+    "bone_hierarchy_mismatch_handling",
+    "clean_assigned_materials",
+    "defer_mesh_post_edit_change",
+    "emit_transaction",
+    "enable_recompute_normals",
+    "enable_recompute_tangents",
+    "enable_remove_degenerates",
+    "generate_lightmap_u_vs",
+    "nanite_settings",
+    "new_material_slot_names",
+    "new_material_usage",
+    "new_materials",
+    "new_nanite_settings",
+    "remap_bone_indices_to_match_asset",
+    "replace_materials",
+    "use_build_scale",
+    "use_original_vertex_order"
+   ]
+  },
+  "GeometryScriptCreateNewStaticMeshAssetOptions": {
+   "present": true,
+   "fields": [
+    "collision_mode",
+    "enable_collision",
+    "enable_nanite",
+    "enable_recompute_normals",
+    "enable_recompute_tangents",
+    "nanite_proxy_triangle_percent",
+    "nanite_settings",
+    "use_original_vertex_order"
+   ]
+  },
+  "GeometryScriptBakeTextureOptions": {
+   "present": true,
+   "fields": [
+    "bit_depth",
+    "filtering_type",
+    "gutter_size",
+    "projection_distance",
+    "projection_in_world_space",
+    "resolution",
+    "sample_filter_mask",
+    "samples_per_pixel"
+   ]
+  },
+  "GeometryScriptBakeTypeOptions": {
+   "present": true,
+   "fields": [
+    "bake_type"
+   ]
+  },
+  "GeometryScriptBakeTargetMeshOptions": {
+   "present": true,
+   "fields": [
+    "target_uv_layer"
+   ]
+  },
+  "GeometryScriptBakeSourceMeshOptions": {
+   "present": true,
+   "fields": [
+    "source_normal_map",
+    "source_normal_space",
+    "source_normal_uv_layer"
+   ]
+  },
+  "GeometryScriptBakeOutputType": {
+   "present": true,
+   "fields": [
+    "a",
+    "b",
+    "g",
+    "output_mode",
+    "r",
+    "rgba"
+   ]
+  },
+  "GeometryScriptBakeResolution": {
+   "present": true,
+   "fields": [
+    "RESOLUTION1024",
+    "RESOLUTION128",
+    "RESOLUTION16",
+    "RESOLUTION2048",
+    "RESOLUTION256",
+    "RESOLUTION32",
+    "RESOLUTION4096",
+    "RESOLUTION512",
+    "RESOLUTION64",
+    "RESOLUTION8192",
+    "name",
+    "value"
+   ]
+  },
+  "GeometryScriptBakeSamplesPerPixel": {
+   "present": true,
+   "fields": [
+    "SAMPLE1",
+    "SAMPLE16",
+    "SAMPLE4",
+    "SAMPLE64",
+    "SAMPLES256",
+    "name",
+    "value"
+   ]
+  },
+  "GeometryScriptBakeBitDepth": {
+   "present": true,
+   "fields": [
+    "CHANNEL_BITS16",
+    "CHANNEL_BITS8",
+    "name",
+    "value"
+   ]
+  },
+  "GeometryScriptCalculateNormalsOptions": {
+   "present": true,
+   "fields": [
+    "angle_weighted",
+    "area_weighted"
+   ]
+  },
+  "GeometryScriptSetSimpleCollisionOptions": {
+   "present": true,
+   "fields": [
+    "emit_transaction"
+   ]
+  },
+  "GeometryScriptXAtlasOptions": {
+   "present": true,
+   "fields": [
+    "max_iterations"
+   ]
+  },
+  "GeometryScriptRecomputeUVsOptions": {
+   "present": true,
+   "fields": [
+    "auto_align_islands_with_axes",
+    "exp_map_options",
+    "group_layer",
+    "island_source",
+    "method",
+    "spectral_conformal_options"
+   ]
+  },
+  "GeometryScriptNaniteOptions": {
+   "present": true,
+   "fields": [
+    "enabled",
+    "fallback_percent_triangles",
+    "fallback_relative_error"
+   ]
+  },
+  "GeometryScriptWeldEdgesOptions": {
+   "present": true,
+   "fields": [
+    "only_unique_pairs",
+    "tolerance"
+   ]
+  },
+  "GeometryScriptIterativeMeshSmoothingOptions": {
+   "present": true,
+   "fields": [
+    "alpha",
+    "empty_behavior",
+    "num_iterations"
+   ]
+  },
+  "GeometryScriptUniformRemeshOptions": {
+   "present": true,
+   "fields": [
+    "target_edge_length",
+    "target_triangle_count",
+    "target_type"
+   ]
+  },
+  "GeometryScriptSolidifyOptions": {
+   "present": true,
+   "fields": [
+    "custom_bounds",
+    "extend_bounds",
+    "grid_parameters",
+    "shell_thickness",
+    "solid_at_boundaries",
+    "surface_search_steps",
+    "thicken_shells",
+    "winding_threshold"
+   ]
+  },
+  "GeometryScriptMeshSelectionType": {
+   "present": true,
+   "fields": [
+    "EDGES",
+    "POLYGROUPS",
+    "TRIANGLES",
+    "VERTICES",
+    "name",
+    "value"
+   ]
+  },
+  "GeometryScriptMeshBevelSelectionMode": {
+   "present": true,
+   "fields": [
+    "ALL_POLYGROUP_EDGES",
+    "SELECTED_EDGES",
+    "SHARED_POLYGROUP_EDGES",
+    "TRIANGLE_AREA",
+    "name",
+    "value"
+   ]
+  },
+  "GeometryScriptBooleanOperation": {
+   "present": true,
+   "fields": [
+    "INTERSECTION",
+    "NEW_POLY_GROUP_INSIDE",
+    "NEW_POLY_GROUP_OUTSIDE",
+    "SUBTRACT",
+    "TRIM_INSIDE",
+    "TRIM_OUTSIDE",
+    "UNION",
+    "name",
+    "value"
+   ]
+  },
+  "GeometryScriptBakeOutputMode": {
+   "present": true,
+   "fields": [
+    "PER_CHANNEL",
+    "RGBA",
+    "name",
+    "value"
+   ]
+  },
+  "GeometryScriptBakeNormalSpace": {
+   "present": true,
+   "fields": [
+    "OBJECT",
+    "TANGENT",
+    "name",
+    "value"
+   ]
+  },
+  "GeometryScriptBakeCurvatureTypeMode": {
+   "present": true,
+   "fields": [
+    "GAUSSIAN",
+    "MAX",
+    "MEAN",
+    "MIN",
+    "name",
+    "value"
+   ]
+  },
+  "GeometryScriptMeshEditPolygroupOptions": {
+   "present": true,
+   "fields": [
+    "constant_group",
+    "group_mode"
+   ]
+  }
+ },
+ "signatures": {
+  "GeometryScript_MeshModeling": {
+   "apply_mesh_extrude": "deprecated: 'apply_mesh_extrude' was renamed to 'apply_mesh_extrude_compatibility_5p0'.",
+   "apply_mesh_inset_outset_faces": "X.apply_mesh_inset_outset_faces(target_mesh, options, selection, debug=None) -> DynamicMesh\r\nApply an Inset or Outset to the faces of TargetMesh identified by the Selection, or all faces if the Selection is empty.\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    options (GeometryScriptMeshInsetOutsetFacesOptions): \r\n    selection (GeometryScriptMeshSelection): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:",
+   "apply_mesh_bevel_selection": "X.apply_mesh_bevel_selection(target_mesh, selection, bevel_mode, bevel_options, debug=None) -> DynamicMesh\r\nApply a Mesh Bevel operation to parts of TargetMesh using the BevelOptions settings, with additional options to handle region selections\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    selection (GeometryScriptMeshSelection): specifies which mesh edges to Bevel\r\n    bevel_mode (GeometryScriptMeshBevelSelectionMode): specifies whether Selection should be optionally converted to a Triangle Region or set of PolyGroup Edges\r\n    bevel_options (GeometryScriptMeshBevelSelectionOptions): settings for the Bevel Operation\r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:",
+   "apply_mesh_linear_extrude_faces": "X.apply_mesh_linear_extrude_faces(target_mesh, options, selection, debug=None) -> DynamicMesh\r\nApply Linear Extrusion (ie extrusion in a single direction) to the triangles of TargetMesh identified by the Selection.\nThe input Selection will still identify the same geometric elements after the Extrusion\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    options (GeometryScriptMeshLinearExtrudeOptions): \r\n    selection (GeometryScriptMeshSelection): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:",
+   "apply_mesh_offset_faces": "X.apply_mesh_offset_faces(target_mesh, options, selection, debug=None) -> DynamicMesh\r\nApply an Offset to the faces of TargetMesh identified by the Selection, or all faces if the Selection is empty.\nThe Offset direction at each vertex can be derived from the averaged vertex normals or per-triangle normals.\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    options (GeometryScriptMeshOffsetFacesOptions): \r\n    selection (GeometryScriptMeshSelection): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:"
+  },
+  "GeometryScript_MeshDeformers": {
+   "apply_perlin_noise_to_mesh": "X.apply_perlin_noise_to_mesh(target_mesh, selection, options, debug=None) -> DynamicMesh\r\nApply Perlin Noise to Mesh Compatibility 5.6 (Deprecated)\r\ndeprecated: Use 'Apply Perlin Noise to Mesh' instead. This node is deprecated because it incorrectly squared the frequency parameter.\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    selection (GeometryScriptMeshSelection): \r\n    options (GeometryScriptPerlinNoiseOptions): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:",
+   "apply_displace_from_texture_map": "X.apply_displace_from_texture_map(target_mesh, texture, selection, options, tessellation_options, uv_layer=0, debug=None) -> DynamicMesh\r\nApplies a displacement to a Dynamic Mesh based on a Texture2D and a UV Channel.\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    texture (Texture2D): \r\n    selection (GeometryScriptMeshSelection): if non-empty, only the vertices identified by the selection will be subject to displacement,  otherwise the Options' EmptyBehavior will be followed.\r\n    options (GeometryScriptDisplaceFromTextureOptions): \r\n    tessellation_options (GeometryScriptAdaptiveTessellationOptions): \r\n    uv_layer (int32): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:",
+   "apply_iterative_smoothing_to_mesh": "X.apply_iterative_smoothing_to_mesh(target_mesh, selection, options, debug=None) -> DynamicMesh\r\nApplies a number of iterations of mesh smoothing to a Dynamic Mesh.\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    selection (GeometryScriptMeshSelection): if non-empty, only the vertices identified by the selection will be subject to smoothing,  otherwise the Options' EmptyBehavior will be followed.\r\n    options (GeometryScriptIterativeMeshSmoothingOptions): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:"
+  },
+  "GeometryScript_MeshSimplification": {
+   "apply_simplify_to_tolerance": "X.apply_simplify_to_tolerance(target_mesh, tolerance, options, debug=None) -> DynamicMesh\r\nSimplifies the mesh to a target geometric tolerance. Stops when any further simplification would result in a deviation from the input mesh larger than the tolerance.\nBehavior can be additionally controlled with the Options.\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    tolerance (float): \r\n    options (GeometryScriptSimplifyMeshOptions): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:"
+  },
+  "GeometryScript_AssetUtils": {
+   "copy_mesh_to_static_mesh": "X.copy_mesh_to_static_mesh(from_dynamic_mesh, to_static_mesh_asset, options, target_lod, use_section_materials=True, debug=None) -> (DynamicMesh, outcome=GeometryScriptOutcomePins)\r\nUpdates a Static Mesh Asset with new geometry converted from a Dynamic Mesh\r\n\r\nArgs:\r\n    from_dynamic_mesh (DynamicMesh): \r\n    to_static_mesh_asset (StaticMesh): \r\n    options (GeometryScriptCopyMeshToAssetOptions): \r\n    target_lod (GeometryScriptMeshWriteLOD): \r\n    use_section_materials (bool): Whether to assume Dynamic Mesh material IDs are section indices in the target Static Mesh. Should match the value passed to CopyMeshFromStaticMesh. Has no effect if replacing the asset materials.\r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    GeometryScriptOutcomePins: \r\n\r\n    outcome (GeometryScriptOutcomePins):"
+  },
+  "GeometryScript_Primitives": {
+   "append_box": "X.append_box(target_mesh, primitive_options, transform, dimension_x=100.000000, dimension_y=100.000000, dimension_z=100.000000, steps_x=0, steps_y=0, steps_z=0, origin=GeometryScriptPrimitiveOriginMode.BASE, debug=None) -> DynamicMesh\r\nAppends a 3D box to the Target Mesh.\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    primitive_options (GeometryScriptPrimitiveOptions): \r\n    transform (Transform): \r\n    dimension_x (float): \r\n    dimension_y (float): \r\n    dimension_z (float): \r\n    steps_x (int32): \r\n    steps_y (int32): \r\n    steps_z (int32): \r\n    origin (GeometryScriptPrimitiveOriginMode): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:",
+   "append_rectangle": "deprecated: 'append_rectangle' was renamed to 'append_rectangle_compatibility_5_0'.",
+   "append_simple_extrude_polygon": "X.append_simple_extrude_polygon(target_mesh, primitive_options, transform, polygon_vertices, height=100.000000, height_steps=0, capped=True, origin=GeometryScriptPrimitiveOriginMode.BASE, debug=None) -> DynamicMesh\r\nPolygon should be oriented counter-clockwise to produce a correctly-oriented shape, otherwise it will be inside-out\nPolygon endpoint is not repeated.\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    primitive_options (GeometryScriptPrimitiveOptions): \r\n    transform (Transform): \r\n    polygon_vertices (Array[Vector2D]): \r\n    height (float): \r\n    height_steps (int32): \r\n    capped (bool): \r\n    origin (GeometryScriptPrimitiveOriginMode): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:"
+  },
+  "GeometryScript_MeshRepair": {
+   "compact_mesh": "X.compact_mesh(target_mesh, debug=None) -> DynamicMesh\r\nCompacts the mesh's vertices and triangles to remove any \"holes\" in the Vertex ID or Triangle ID lists.\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:",
+   "weld_mesh_edges": "X.weld_mesh_edges(target_mesh, weld_options, debug=None) -> DynamicMesh\r\nWelds any open boundary edges of the mesh together if possible in order to remove \"cracks.\"\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    weld_options (GeometryScriptWeldEdgesOptions): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:",
+   "fill_holes": null
+  },
+  "GeometryScript_Normals": {
+   "recompute_normals": "X.recompute_normals(target_mesh, calculate_options, defer_change_notifications=False, debug=None) -> DynamicMesh\r\nRecompute the normals of TargetMesh using the given CalculateOptions. This method will preserve any existing hard\nedges, ie each shared triangle-vertex normal is recomputed by averaging the face normals of triangles that reference\nthat shared triangle-vertex normal\r\n\r\nArgs:\r\n    target_mesh (DynamicMesh): \r\n    calculate_options (GeometryScriptCalculateNormalsOptions): \r\n    defer_change_notifications (bool): \r\n    debug (GeometryScriptDebug): \r\n\r\nReturns:\r\n    DynamicMesh:"
+  }
+ },
+ "enums": {
+  "GeometryScriptBakeResolution": [
+   "RESOLUTION1024",
+   "RESOLUTION128",
+   "RESOLUTION16",
+   "RESOLUTION2048",
+   "RESOLUTION256",
+   "RESOLUTION32",
+   "RESOLUTION4096",
+   "RESOLUTION512",
+   "RESOLUTION64",
+   "RESOLUTION8192"
+  ],
+  "GeometryScriptBakeSamplesPerPixel": [
+   "SAMPLE1",
+   "SAMPLE16",
+   "SAMPLE4",
+   "SAMPLE64",
+   "SAMPLES256"
+  ],
+  "GeometryScriptBakeBitDepth": [
+   "CHANNEL_BITS16",
+   "CHANNEL_BITS8"
+  ],
+  "GeometryScriptMeshSelectionType": [
+   "EDGES",
+   "POLYGROUPS",
+   "TRIANGLES",
+   "VERTICES"
+  ],
+  "GeometryScriptMeshBevelSelectionMode": [
+   "ALL_POLYGROUP_EDGES",
+   "SELECTED_EDGES",
+   "SHARED_POLYGROUP_EDGES",
+   "TRIANGLE_AREA"
+  ],
+  "GeometryScriptBooleanOperation": [
+   "INTERSECTION",
+   "NEW_POLY_GROUP_INSIDE",
+   "NEW_POLY_GROUP_OUTSIDE",
+   "SUBTRACT",
+   "TRIM_INSIDE",
+   "TRIM_OUTSIDE",
+   "UNION"
+  ],
+  "GeometryScriptBakeOutputMode": [
+   "PER_CHANNEL",
+   "RGBA"
+  ],
+  "GeometryScriptBakeNormalSpace": [
+   "OBJECT",
+   "TANGENT"
+  ],
+  "GeometryScriptBakeCurvatureTypeMode": [
+   "GAUSSIAN",
+   "MAX",
+   "MEAN",
+   "MIN"
+  ]
+ }
+}

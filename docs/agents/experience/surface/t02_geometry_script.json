@@ -1,0 +1,107 @@
+{
+ "steps": [
+  {
+   "step": "append_box 100cm",
+   "ok": true,
+   "stats": {
+    "label": "single voxel block 1 m",
+    "triangles": 12,
+    "vertices": 8,
+    "vertexCount": 8,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 1,
+    "surfaceArea": 60000,
+    "volume": 1000000,
+    "boundsCm": {
+     "center": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      100,
+      100,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "step": "append_box with steps",
+   "ok": true,
+   "stats": {
+    "label": "box with 2x2x2 steps",
+    "triangles": 12,
+    "vertices": 8,
+    "vertexCount": 8,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 1,
+    "surfaceArea": 60000,
+    "volume": 1000000,
+    "boundsCm": {
+     "center": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      100,
+      100,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "step": "inset/extrude/bevel on +Z faces",
+   "ok": false,
+   "error": "ValueError: too many values to unpack (expected 2)",
+   "trace": [
+    "    _, indices = MeshSelection.convert_mesh_selection_to_index_list(mesh, selection)",
+    "    ^^^^^^^^^^",
+    "ValueError: too many values to unpack (expected 2)"
+   ]
+  },
+  {
+   "step": "create_new_static_mesh_asset_from_mesh",
+   "ok": false,
+   "error": "AttributeError: 'StaticMesh' object has no attribute 'has_editor_property'",
+   "trace": [
+    "    render_data = asset.get_editor_property(\"render_data\") if asset.has_editor_property(\"render_data\") else None",
+    "                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "AttributeError: 'StaticMesh' object has no attribute 'has_editor_property'"
+   ]
+  },
+  {
+   "step": "copy_mesh_from_static_mesh",
+   "ok": true,
+   "stats": {
+    "label": "round-trip from asset",
+    "triangles": 12,
+    "vertices": 8,
+    "vertexCount": 8,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 1,
+    "surfaceArea": 60000,
+    "volume": 1000000,
+    "boundsCm": {
+     "center": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      100,
+      100,
+      100
+     ]
+    }
+   },
+   "outcome": "<GeometryScriptOutcomePins.SUCCESS: 1>"
+  }
+ ],
+ "ok": false
+}
