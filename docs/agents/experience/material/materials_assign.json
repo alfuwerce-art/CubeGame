@@ -1,0 +1,31 @@
+{
+ "step": "assign",
+ "errors": [],
+ "assignments": [
+  {
+   "mesh": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Stone",
+   "slots": [
+    "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Stone.MI_MatLab_Stone"
+   ]
+  },
+  {
+   "mesh": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Bark",
+   "slots": [
+    "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Bark.MI_MatLab_Bark"
+   ]
+  },
+  {
+   "mesh": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Moss",
+   "slots": [
+    "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Stone.MI_MatLab_Stone",
+    "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Moss.MI_MatLab_Moss"
+   ]
+  },
+  {
+   "mesh": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Foliage",
+   "slots": [
+    "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Foliage.MI_MatLab_Foliage"
+   ]
+  }
+ ]
+}

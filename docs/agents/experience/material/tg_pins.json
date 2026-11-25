@@ -1,0 +1,144 @@
+{
+ "nodes": {
+  "TG_Expression_Shape": "ok",
+  "TG_Expression_Pattern": "ok",
+  "TG_Expression_Noise": "ok",
+  "TG_Expression_Transform": "CLASS MISSING",
+  "TG_Expression_Blend": "ok",
+  "TG_Expression_Gradient": "ok",
+  "TG_Expression_Levels": "CLASS MISSING",
+  "TG_Expression_Warp": "ok",
+  "TG_Expression_Blur": "ok",
+  "TG_Expression_NormalFromHeightMap": "CLASS MISSING",
+  "TG_Expression_Scalar": "CLASS MISSING",
+  "TG_Expression_Color": "CLASS MISSING",
+  "TG_Expression_Clamp": "CLASS MISSING",
+  "TG_Expression_Curvature": "CLASS MISSING"
+ },
+ "pins": {
+  "Output": {
+   "in": [
+    "Source",
+    "OutputSettings",
+    "BaseOutputSettings"
+   ],
+   "out": [
+    "Output"
+   ]
+  },
+  "Shape": {
+   "in": [
+    "ShapeType",
+    "PolygonNumSides",
+    "Width",
+    "Height",
+    "Orientation",
+    "Rounding",
+    "BevelWidth",
+    "BevelCurve",
+    "ShowSDF",
+    "BaseOutputSettings"
+   ],
+   "out": [
+    "Output"
+   ]
+  },
+  "Pattern": {
+   "in": [
+    "PatternType",
+    "Placement",
+    "Jitter",
+    "Bevel",
+    "Cutout",
+    "GradientDirection",
+    "BaseOutputSettings"
+   ],
+   "out": [
+    "Output"
+   ]
+  },
+  "Noise": {
+   "in": [
+    "NoiseType",
+    "Seed",
+    "Amplitude",
+    "Frequency",
+    "Octaves",
+    "Lacunarity",
+    "Persistence",
+    "BaseOutputSettings"
+   ],
+   "out": [
+    "Output"
+   ]
+  },
+  "Blend": {
+   "in": [
+    "BlendMode",
+    "Opacity",
+    "bIgnoreAlpha",
+    "bClamp",
+    "Foreground",
+    "Background",
+    "Mask",
+    "BaseOutputSettings"
+   ],
+   "out": [
+    "Output"
+   ]
+  },
+  "Gradient": {
+   "in": [
+    "Type",
+    "Interpolation",
+    "Rotation",
+    "RotationLimited",
+    "Center",
+    "Radius",
+    "Point1",
+    "Point2",
+    "BaseOutputSettings"
+   ],
+   "out": [
+    "Output"
+   ]
+  },
+  "Warp": {
+   "in": [
+    "Type",
+    "Intensity",
+    "Angle",
+    "PhaseU",
+    "PhaseV",
+    "Input",
+    "Mask",
+    "BaseOutputSettings"
+   ],
+   "out": [
+    "Output"
+   ]
+  },
+  "Blur": {
+   "in": [
+    "Radius",
+    "Angle",
+    "Strength",
+    "BlurType",
+    "Input",
+    "BaseOutputSettings"
+   ],
+   "out": [
+    "Output"
+   ]
+  }
+ },
+ "nodeRefs": {
+  "TG_Expression_Shape": "/Game/CubeGame/Tests/MaterialLab/Graphs/TG_ProbePins2.TG_ProbePins2:TG_Graph_0.TG_Node_1",
+  "TG_Expression_Pattern": "/Game/CubeGame/Tests/MaterialLab/Graphs/TG_ProbePins2.TG_ProbePins2:TG_Graph_0.TG_Node_2",
+  "TG_Expression_Noise": "/Game/CubeGame/Tests/MaterialLab/Graphs/TG_ProbePins2.TG_ProbePins2:TG_Graph_0.TG_Node_3",
+  "TG_Expression_Blend": "/Game/CubeGame/Tests/MaterialLab/Graphs/TG_ProbePins2.TG_ProbePins2:TG_Graph_0.TG_Node_4",
+  "TG_Expression_Gradient": "/Game/CubeGame/Tests/MaterialLab/Graphs/TG_ProbePins2.TG_ProbePins2:TG_Graph_0.TG_Node_5",
+  "TG_Expression_Warp": "/Game/CubeGame/Tests/MaterialLab/Graphs/TG_ProbePins2.TG_ProbePins2:TG_Graph_0.TG_Node_6",
+  "TG_Expression_Blur": "/Game/CubeGame/Tests/MaterialLab/Graphs/TG_ProbePins2.TG_ProbePins2:TG_Graph_0.TG_Node_7"
+ }
+}

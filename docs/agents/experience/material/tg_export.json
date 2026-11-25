@@ -1,0 +1,69 @@
+{
+ "exports": [
+  {
+   "graph": "Stone",
+   "folder": "/Game/CubeGame/Tests/MaterialLab/Textures/Stone",
+   "settings": [
+    "Height",
+    "Normal",
+    "BaseColor",
+    "Roughness"
+   ],
+   "maps": [
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/BaseColor",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/Height",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/Normal",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/Roughness"
+   ]
+  },
+  {
+   "graph": "Bark",
+   "folder": "/Game/CubeGame/Tests/MaterialLab/Textures/Bark",
+   "settings": [
+    "Height",
+    "Normal",
+    "BaseColor",
+    "Roughness"
+   ],
+   "maps": [
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/BaseColor",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/Height",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/Normal",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/Roughness"
+   ]
+  },
+  {
+   "graph": "Moss",
+   "folder": "/Game/CubeGame/Tests/MaterialLab/Textures/Moss",
+   "settings": [
+    "Height",
+    "Normal",
+    "BaseColor",
+    "Roughness"
+   ],
+   "maps": [
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/BaseColor",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/Height",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/Normal",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/Roughness"
+   ]
+  },
+  {
+   "graph": "Foliage",
+   "folder": "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage",
+   "settings": [
+    "Height",
+    "Normal",
+    "BaseColor",
+    "Roughness"
+   ],
+   "maps": [
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/BaseColor",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/Height",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/Normal",
+    "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/Roughness"
+   ]
+  }
+ ],
+ "errors": []
+}

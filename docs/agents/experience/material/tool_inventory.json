@@ -1,52 +1,52 @@
 {
- "generatedAt": "2026-11-25T21:50:04.276Z",
- "editorRunning": false,
+ "generatedAt": "2026-11-25T22:18:00.318Z",
+ "editorRunning": true,
  "counts": {
-  "PARTIAL": 7,
-  "AVAILABLE": 8,
+  "AVAILABLE": 12,
+  "PARTIAL": 3,
   "UNVERIFIED": 1
  },
  "rows": [
   {
    "id": "texture-graph-editor",
    "title": "Texture Graph Editor",
-   "status": "PARTIAL",
-   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
-   "evidence": "modules declared: _unreal_texturegraph, _unreal_texturegrapheditor; плагин загружен; авторских графов пока нет"
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "modules declared: _unreal_texturegraph, _unreal_texturegrapheditor; 76 node types listed, 4 graphs built, 16 maps exported; плагин загружен; авторских графов пока нет"
   },
   {
    "id": "texture-graph-mcp-toolset",
    "title": "Texture Graph MCP Toolset",
-   "status": "PARTIAL",
-   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
-   "evidence": "11 tools in the registered toolset; toolset зарегистрирован; вызовы не выполнялись"
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "11 tools in the registered toolset; graphs created through the toolset: 4; toolset зарегистрирован; вызовы не выполнялись"
   },
   {
    "id": "material-editor",
    "title": "Material Editor",
    "status": "AVAILABLE",
    "blockedBy": null,
-   "evidence": "symbols: MaterialEditingLibrary; executed: surface/materials.json"
+   "evidence": "symbols: MaterialEditingLibrary; executed: surface/materials.json; master material compiled: /Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface"
   },
   {
    "id": "material-functions",
    "title": "Material Functions",
-   "status": "PARTIAL",
-   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
-   "evidence": "symbols: MaterialFunction, MaterialFunctionFactoryNew; классы есть, ни одна функция не создана"
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "symbols: MaterialFunction, MaterialFunctionFactoryNew; function built: /Game/CubeGame/Tests/MaterialLab/Functions/MF_MatLab_TiledUV; классы есть, ни одна функция не создана"
   },
   {
    "id": "material-instances",
    "title": "Material Instances",
-   "status": "PARTIAL",
-   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
-   "evidence": "symbols: MaterialInstanceConstantFactoryNew, MaterialInstanceConstant; экземпляры не создавались"
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "symbols: MaterialInstanceConstantFactoryNew, MaterialInstanceConstant; 4 instances created; экземпляры не создавались"
   },
   {
    "id": "material-layers",
    "title": "Material Layers",
    "status": "PARTIAL",
-   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "blockedBy": null,
    "evidence": "symbols: MaterialLayer, MaterialLayerBlend; не проверялось"
   },
   {
@@ -60,14 +60,14 @@
    "id": "uv-editor",
    "title": "UV Editor",
    "status": "PARTIAL",
-   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "blockedBy": null,
    "evidence": "modules declared: _unreal_uveditortools; UV сделаны box-projection через Geometry Script"
   },
   {
    "id": "modeling-tools",
    "title": "Modeling Tools Editor Mode",
    "status": "PARTIAL",
-   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "blockedBy": null,
    "evidence": "symbols: ModelingObjectsCreationAPI, EditorModelingObjectsCreationAPI"
   },
   {
@@ -95,7 +95,7 @@
    "id": "nanite-displacement",
    "title": "Nanite Displacement",
    "status": "UNVERIFIED",
-   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "blockedBy": null,
    "evidence": "скриптовых символов нет; не проверялось"
   },
   {
@@ -120,5 +120,7 @@
    "evidence": "executed: surface/t02_geometry_script.json"
   }
  ],
- "textureGraphNodeTypes": 0
+ "textureGraphNodeTypes": 76,
+ "textureGraphsBuilt": 4,
+ "textureMapsExported": 16
 }

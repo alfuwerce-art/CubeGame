@@ -1,0 +1,70 @@
+{
+ "function": {
+  "asset": "/Game/CubeGame/Tests/MaterialLab/Functions/MF_MatLab_TiledUV",
+  "expressions": 4,
+  "output": "MaterialExpressionFunctionOutput_0"
+ },
+ "master": {
+  "asset": "/Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface",
+  "expressions": 13,
+  "inputs": {
+   "baseColor": "MaterialExpressionMultiply_1",
+   "normal": "MaterialExpressionMultiply_2",
+   "roughness": "MaterialExpressionMultiply_3"
+  },
+  "parameters": {
+   "scalar": [
+    "Tiling",
+    "NormalStrength",
+    "RoughnessScale"
+   ],
+   "texture": [
+    "BaseColor",
+    "Normal",
+    "Roughness",
+    "Height"
+   ],
+   "vector": [
+    "Tint"
+   ]
+  },
+  "statistics": {
+   "num_interpolator_scalars": 0,
+   "num_pixel_shader_instructions": 207,
+   "num_pixel_texture_samples": 3,
+   "num_samplers": 4,
+   "num_uv_scalars": 2,
+   "num_vertex_shader_instructions": 153,
+   "num_vertex_texture_samples": 3,
+   "num_virtual_texture_samples": 0
+  }
+ },
+ "instances": [
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Stone",
+   "parent": "/Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface.M_MatLab_Surface",
+   "textures": [],
+   "tiling": 2.0
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Bark",
+   "parent": "/Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface.M_MatLab_Surface",
+   "textures": [],
+   "tiling": 2.0
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Moss",
+   "parent": "/Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface.M_MatLab_Surface",
+   "textures": [],
+   "tiling": 2.0
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Foliage",
+   "parent": "/Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface.M_MatLab_Surface",
+   "textures": [],
+   "tiling": 3.0
+  }
+ ],
+ "errors": [],
+ "assignments": []
+}

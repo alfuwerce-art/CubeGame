@@ -1,0 +1,179 @@
+{
+ "samples": [
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Stone",
+   "stats": {
+    "label": "finalize",
+    "triangles": 646,
+    "vertices": 325,
+    "vertexCount": 325,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 1,
+    "surfaceArea": 56993.89,
+    "volume": 977922.25,
+    "boundsCm": {
+     "center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "asset": {
+     "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Stone",
+     "exists": true,
+     "class": "StaticMesh",
+     "lods": 1,
+     "nanite": false,
+     "assetFileBytes": 35132
+    }
+   },
+   "assetInfo": {
+    "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Stone",
+    "exists": true,
+    "class": "StaticMesh",
+    "lods": 1,
+    "nanite": false,
+    "assetFileBytes": 35132
+   },
+   "materialSlots": 0
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Bark",
+   "stats": {
+    "label": "finalize",
+    "triangles": 1280,
+    "vertices": 816,
+    "vertexCount": 816,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 88,
+    "surfaceArea": 342377.31,
+    "volume": 3355340.25,
+    "boundsCm": {
+     "center": [
+      -0.01,
+      0.0,
+      100.0
+     ],
+     "size": [
+      109.88,
+      109.8,
+      300.0
+     ]
+    },
+    "asset": {
+     "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Bark",
+     "exists": true,
+     "class": "StaticMesh",
+     "lods": 1,
+     "nanite": false,
+     "assetFileBytes": 36753
+    }
+   },
+   "assetInfo": {
+    "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Bark",
+    "exists": true,
+    "class": "StaticMesh",
+    "lods": 1,
+    "nanite": false,
+    "assetFileBytes": 36753
+   },
+   "materialSlots": 0
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Moss",
+   "stats": {
+    "label": "finalize",
+    "triangles": 732,
+    "vertices": 386,
+    "vertexCount": 386,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 10,
+    "surfaceArea": 71472.15,
+    "volume": 1037921.44,
+    "boundsCm": {
+     "center": [
+      9.12,
+      -0.52,
+      4.43
+     ],
+     "size": [
+      121.78,
+      107.36,
+      108.86
+     ]
+    },
+    "asset": {
+     "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Moss",
+     "exists": true,
+     "class": "StaticMesh",
+     "lods": 1,
+     "nanite": false,
+     "assetFileBytes": 34317
+    }
+   },
+   "assetInfo": {
+    "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Moss",
+    "exists": true,
+    "class": "StaticMesh",
+    "lods": 1,
+    "nanite": false,
+    "assetFileBytes": 34317
+   },
+   "materialSlots": 0
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Foliage",
+   "stats": {
+    "label": "finalize",
+    "triangles": 19240,
+    "vertices": 12822,
+    "vertexCount": 12822,
+    "closed": true,
+    "openBorderEdges": 0,
+    "components": 1601,
+    "surfaceArea": 994173.44,
+    "volume": 6304844.0,
+    "boundsCm": {
+     "center": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "size": [
+      229.0,
+      229.0,
+      229.0
+     ]
+    },
+    "asset": {
+     "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Foliage",
+     "exists": true,
+     "class": "StaticMesh",
+     "lods": 1,
+     "nanite": false,
+     "assetFileBytes": 408272
+    }
+   },
+   "assetInfo": {
+    "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Foliage",
+    "exists": true,
+    "class": "StaticMesh",
+    "lods": 1,
+    "nanite": false,
+    "assetFileBytes": 408272
+   },
+   "materialSlots": 0
+  }
+ ],
+ "errors": [],
+ "foliageClusters": 100,
+ "foliageLobesPerCluster": 16.0
+}

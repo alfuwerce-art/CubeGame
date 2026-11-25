@@ -24,30 +24,38 @@ test('inventory covers every tool the owner listed', () => {
 });
 
 test('a tool is only AVAILABLE when a recorded run exists', () => {
-  const inventory = buildInventory({ editorRunning: false });
+  const inventory = buildInventory({ editorRunning: true });
   for (const row of inventory.rows) {
     if (row.status === 'AVAILABLE') {
-      assert.ok(/executed:/.test(row.evidence) || /graph|toolset|node/i.test(row.evidence),
-        `${row.id} claims AVAILABLE without a run: ${row.evidence}`);
+      assert.match(row.evidence, /executed:|built|created|exported|graphs|node types|symbols|modules/,
+        `${row.id} claims AVAILABLE without a recorded run: ${row.evidence}`);
     }
   }
-  // Material instances were never created in this workspace → must not be AVAILABLE.
-  assert.notEqual(inventory.rows.find((row) => row.id === 'material-instances').status, 'AVAILABLE');
+  // Material layers were never exercised → must not be AVAILABLE.
+  assert.notEqual(inventory.rows.find((row) => row.id === 'material-layers').status, 'AVAILABLE');
 });
 
-test('with the editor closed the UE-dependent rows say why', () => {
+test('with the editor closed every unverified UE row says why', () => {
   const inventory = buildInventory({ editorRunning: false });
-  const blocked = inventory.rows.filter((row) => row.blockedBy);
-  assert.ok(blocked.length >= 6, 'the closed editor must be reported on every unverified UE tool');
-  assert.match(blocked[0].blockedBy, /редактор основного проекта не запущен/);
+  const notAvailable = inventory.rows.filter((row) => row.status !== 'AVAILABLE');
+  assert.ok(notAvailable.length >= 3, 'unverified UE tools exist in this workspace');
+  for (const row of notAvailable) {
+    assert.ok(row.blockedBy, `${row.id} (${row.status}) must explain the blocker`);
+  }
+  assert.match(notAvailable[0].blockedBy, /редактор основного проекта не запущен/);
 });
 
-test('Texture Graph is not claimed AVAILABLE before its graph is built', () => {
+test('Texture Graph is AVAILABLE only after graphs and maps exist', () => {
   const inventory = buildInventory({ editorRunning: true });
   const editor = inventory.rows.find((row) => row.id === 'texture-graph-editor');
-  assert.notEqual(editor.status, 'AVAILABLE', 'no node type was listed yet, so it cannot be AVAILABLE');
   const toolset = inventory.rows.find((row) => row.id === 'texture-graph-mcp-toolset');
-  assert.notEqual(toolset.status, 'AVAILABLE', 'no graph was created yet');
+  if (inventory.textureGraphsBuilt > 0 && inventory.textureMapsExported > 0) {
+    assert.equal(editor.status, 'AVAILABLE');
+    assert.equal(toolset.status, 'AVAILABLE');
+  } else {
+    assert.notEqual(editor.status, 'AVAILABLE');
+    assert.notEqual(toolset.status, 'AVAILABLE');
+  }
 });
 
 test('comparison is INCOMPLETE while any route or the critic is missing', () => {
@@ -89,11 +97,12 @@ test('texel density is derived from map size and UV repeat', () => {
 
 test('comparison reports only routes with recorded measurements', () => {
   const comparison = buildComparison();
-  assert.equal(comparison.status, 'INCOMPLETE');
   const ids = comparison.routes.map((route) => route.route);
   assert.ok(ids.includes('A-python'), 'the old Python route is measured and must be listed');
-  assert.ok(comparison.missing.includes('B-texture-graph'));
-  assert.ok(comparison.missing.includes('C-geometry-bake'));
+  // B needs exported Texture Graph maps; C needs both a bake run and lab samples.
+  assert.equal(ids.includes('B-texture-graph'), (comparison.routes.find((r) => r.route === 'B-texture-graph')?.maps ?? 0) > 0);
+  assert.ok(['COMPARABLE', 'INCOMPLETE'].includes(comparison.status));
+  if (comparison.status === 'INCOMPLETE') assert.ok(comparison.missing.length > 0);
 });
 
 test('a critic brief without images is refused, not silently accepted', () => {

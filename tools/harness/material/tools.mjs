@@ -72,8 +72,14 @@ function materialEvidence() {
     textures: readJson(SURFACE_DIR, 'textures.json'),
     materials: readJson(SURFACE_DIR, 'materials.json'),
     bake: readJson(SURFACE_DIR, 't08_bake.json'),
-    tgTools: readJson(MATERIAL_DIR, 'tg_tools.json'),
-    builds: readJson(MATERIAL_DIR, 'lab_build.json'),
+    tgTools: readJson(MATERIAL_DIR, 'tg_node_types.json'),
+    tgPins: readJson(MATERIAL_DIR, 'tg_pins.json'),
+    builds: readJson(MATERIAL_DIR, 'tg_build.json'),
+    exportRun: readJson(MATERIAL_DIR, 'tg_export.json'),
+    lab: readJson(MATERIAL_DIR, 'lab_build.json'),
+    functionRun: readJson(MATERIAL_DIR, 'materials_function.json'),
+    instancesRun: readJson(MATERIAL_DIR, 'materials_instances.json'),
+    masterRun: readJson(MATERIAL_DIR, 'materials_lab.json'),
     comparison: readJson(MATERIAL_DIR, 'comparison.json'),
     critic: readJson(MATERIAL_DIR, 'critic_run.json'),
   };
@@ -81,10 +87,12 @@ function materialEvidence() {
 
 export function buildInventory({ editorRunning = null } = {}) {
   const evidence = materialEvidence();
-  const modules = new Set(evidence.images?.findings
-    ? [] // runtime modules come from the python probe, not this audit
-    : []);
-  const tgNodeTypes = evidence.tgTools?.nodeTypes ?? [];
+  const tgNodeTypes = Array.isArray(evidence.tgTools) ? evidence.tgTools : (evidence.tgTools?.nodeTypes ?? []);
+  const graphsBuilt = (evidence.builds?.graphs?.length ?? 0);
+  const mapsExported = (evidence.exportRun?.exports ?? []).reduce((sum, entry) => sum + (entry.maps?.length ?? 0), 0);
+  const functionBuilt = Boolean(evidence.functionRun?.asset) && (evidence.functionRun?.outputCount ?? 0) > 0;
+  const instancesBuilt = (evidence.instancesRun?.instances?.length ?? 0);
+  const masterBuilt = Boolean(evidence.masterRun?.master?.asset);
   const rows = TOOL_MATRIX.map((entry) => {
     const reasons = [];
     let status = 'UNVERIFIED';
@@ -107,13 +115,30 @@ export function buildInventory({ editorRunning = null } = {}) {
       reasons.push(exists ? `executed: ${entry.executed}` : `declared run missing: ${entry.executed}`);
       status = exists ? 'AVAILABLE' : 'PARTIAL';
     }
-    if (entry.id === 'texture-graph-editor' && tgNodeTypes.length > 0) {
-      status = 'AVAILABLE';
-      reasons.push(`node types listed: ${tgNodeTypes.length}`);
+    if (entry.id === 'texture-graph-editor') {
+      if (tgNodeTypes.length > 0 && graphsBuilt > 0) {
+        status = 'AVAILABLE';
+        reasons.push(`${tgNodeTypes.length} node types listed, ${graphsBuilt} graphs built, ${mapsExported} maps exported`);
+      } else if (tgNodeTypes.length > 0) {
+        status = 'PARTIAL';
+        reasons.push(`${tgNodeTypes.length} node types listed, no graph built yet`);
+      }
     }
-    if (entry.id === 'texture-graph-mcp-toolset' && evidence.builds?.graphs?.length > 0) {
-      status = 'AVAILABLE';
-      reasons.push(`graphs created: ${evidence.builds.graphs.length}`);
+    if (entry.id === 'texture-graph-mcp-toolset') {
+      status = graphsBuilt > 0 ? 'AVAILABLE' : 'PARTIAL';
+      if (graphsBuilt > 0) reasons.push(`graphs created through the toolset: ${graphsBuilt}`);
+    }
+    if (entry.id === 'material-editor') {
+      status = masterBuilt ? 'AVAILABLE' : status;
+      if (masterBuilt) reasons.push(`master material compiled: ${evidence.masterRun.master.asset}`);
+    }
+    if (entry.id === 'material-functions') {
+      status = functionBuilt ? 'AVAILABLE' : 'PARTIAL';
+      reasons.push(functionBuilt ? `function built: ${evidence.functionRun.asset}` : 'no function built');
+    }
+    if (entry.id === 'material-instances') {
+      status = instancesBuilt > 0 ? 'AVAILABLE' : 'PARTIAL';
+      reasons.push(instancesBuilt > 0 ? `${instancesBuilt} instances created` : 'no instance created');
     }
     if (entry.notes) reasons.push(entry.notes);
     const blockedBy = editorRunning === false && status !== 'AVAILABLE'
@@ -129,6 +154,8 @@ export function buildInventory({ editorRunning = null } = {}) {
     }, {}),
     rows,
     textureGraphNodeTypes: tgNodeTypes.length,
+    textureGraphsBuilt: graphsBuilt,
+    textureMapsExported: mapsExported,
   };
 }
 

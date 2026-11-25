@@ -1,0 +1,20 @@
+{
+ "errors": [],
+ "asset": "/Game/CubeGame/Tests/MaterialLab/Functions/MF_MatLab_TiledUV",
+ "saved": true,
+ "connected": false,
+ "expressions": [
+  "MaterialExpressionScalarParameter",
+  "MaterialExpressionTextureCoordinate",
+  "MaterialExpressionMultiply",
+  "MaterialExpressionFunctionOutput"
+ ],
+ "outputCount": 1,
+ "inputCount": 0,
+ "expressionNames": [
+  "MaterialExpressionScalarParameter_0",
+  "MaterialExpressionTextureCoordinate_0",
+  "MaterialExpressionMultiply_0",
+  "MaterialExpressionFunctionOutput_0"
+ ]
+}

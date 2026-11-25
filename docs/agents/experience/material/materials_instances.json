@@ -1,0 +1,70 @@
+{
+ "step": "instances",
+ "errors": [],
+ "instances": [
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Stone",
+   "parent": "/Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface.M_MatLab_Surface",
+   "textures": {
+    "BaseColor": "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/BaseColor.BaseColor",
+    "Normal": "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/Normal.Normal",
+    "Roughness": "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/Roughness.Roughness",
+    "Height": "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/Height.Height"
+   },
+   "tiling": 2.0,
+   "readback": {
+    "tiling": 2.0,
+    "normalStrength": 1.399999976158142,
+    "baseColor": "<Object '/Game/CubeGame/Tests/MaterialLab/Textures/Stone/BaseColor.BaseColor' (0x000001EDF442A200) Class 'Texture2D'>"
+   }
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Bark",
+   "parent": "/Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface.M_MatLab_Surface",
+   "textures": {
+    "BaseColor": "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/BaseColor.BaseColor",
+    "Normal": "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/Normal.Normal",
+    "Roughness": "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/Roughness.Roughness",
+    "Height": "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/Height.Height"
+   },
+   "tiling": 2.0,
+   "readback": {
+    "tiling": 2.0,
+    "normalStrength": 1.0,
+    "baseColor": "<Object '/Game/CubeGame/Tests/MaterialLab/Textures/Bark/BaseColor.BaseColor' (0x000001EDF12F9600) Class 'Texture2D'>"
+   }
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Moss",
+   "parent": "/Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface.M_MatLab_Surface",
+   "textures": {
+    "BaseColor": "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/BaseColor.BaseColor",
+    "Normal": "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/Normal.Normal",
+    "Roughness": "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/Roughness.Roughness",
+    "Height": "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/Height.Height"
+   },
+   "tiling": 2.0,
+   "readback": {
+    "tiling": 2.0,
+    "normalStrength": 1.0,
+    "baseColor": "<Object '/Game/CubeGame/Tests/MaterialLab/Textures/Moss/BaseColor.BaseColor' (0x000001EDBCC07200) Class 'Texture2D'>"
+   }
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Instances/MI_MatLab_Foliage",
+   "parent": "/Game/CubeGame/Tests/MaterialLab/Materials/M_MatLab_Surface.M_MatLab_Surface",
+   "textures": {
+    "BaseColor": "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/BaseColor.BaseColor",
+    "Normal": "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/Normal.Normal",
+    "Roughness": "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/Roughness.Roughness",
+    "Height": "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/Height.Height"
+   },
+   "tiling": 3.0,
+   "readback": {
+    "tiling": 3.0,
+    "normalStrength": 1.0,
+    "baseColor": "<Object '/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/BaseColor.BaseColor' (0x000001EDB4D8C600) Class 'Texture2D'>"
+   }
+  }
+ ]
+}

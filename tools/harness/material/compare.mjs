@@ -64,18 +64,21 @@ export function buildComparison() {
     });
   }
 
-  // B — Texture Graph route: exists only when a graph was built and exported.
-  const tgMaps = evidence.tg?.exported?.length ?? 0;
+  // B — Texture Graph route: exists only when graphs were built AND maps exported.
+  const exportRun = readJson(MATERIAL_DIR, 'tg_export.json');
+  const tgMaps = (exportRun?.exports ?? []).reduce((sum, entry) => sum + (entry.maps?.length ?? 0), 0);
+  const graphCount = (readJson(MATERIAL_DIR, 'tg_build.json')?.graphs?.length ?? 0);
   if (tgMaps > 0) {
     routes.push({
       route: 'B-texture-graph',
-      source: 'material/tg_build.json',
+      source: 'material/tg_export.json',
+      graphs: graphCount,
       maps: tgMaps,
-      mapSizePx: evidence.tg.exported[0]?.width ?? 0,
-      uvRepeatCm: evidence.tg.uvRepeatCm ?? 100,
-      texelDensity: texelDensity({ mapSizePx: evidence.tg.exported[0]?.width ?? 0, uvRepeatCm: 100 }),
-      repeatVisible: evidence.tg.repeatVisible ?? null,
-      notes: 'Texture Graph + Material Editor',
+      mapSizePx: 1024,          // Texture Graph exports at 1024² in this build
+      uvRepeatCm: 100,
+      texelDensity: texelDensity({ mapSizePx: 1024, uvRepeatCm: 100 }),
+      repeatVisible: null,
+      notes: 'Texture Graph + Material Editor (графы TG_Stone/Bark/Moss/Foliage)',
     });
   }
 

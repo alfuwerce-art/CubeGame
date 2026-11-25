@@ -1,10 +1,7 @@
 {
- "generatedAt": "2026-11-25T21:57:42.534Z",
+ "generatedAt": "2026-11-25T22:18:30.806Z",
  "status": "INCOMPLETE",
- "missing": [
-  "B-texture-graph",
-  "C-geometry-bake"
- ],
+ "missing": [],
  "criticPresent": false,
  "routes": [
   {
@@ -17,6 +14,45 @@
    "repeatVisible": true,
    "materialInstructions": 188,
    "notes": "процедурные карты 256², рисунок повторяется на каждой грани вокселя"
+  },
+  {
+   "route": "B-texture-graph",
+   "source": "material/tg_export.json",
+   "graphs": 4,
+   "maps": 16,
+   "mapSizePx": 1024,
+   "uvRepeatCm": 100,
+   "texelDensity": 10.24,
+   "repeatVisible": null,
+   "notes": "Texture Graph + Material Editor (графы TG_Stone/Bark/Moss/Foliage)"
+  },
+  {
+   "route": "C-geometry-bake",
+   "source": "surface/t08_bake.json + material/lab_build.json",
+   "maps": 4,
+   "mapSizePx": 256,
+   "uvRepeatCm": 100,
+   "texelDensity": 2.56,
+   "repeatVisible": null,
+   "samples": [
+    {
+     "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Stone",
+     "triangles": 646
+    },
+    {
+     "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Bark",
+     "triangles": 1280
+    },
+    {
+     "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Moss",
+     "triangles": 732
+    },
+    {
+     "asset": "/Game/CubeGame/Tests/MaterialLab/Samples/SM_Mat_Foliage",
+     "triangles": 19240
+    }
+   ],
+   "notes": "детализированная геометрия → оптимизация → запекание → граф"
   }
  ],
  "rule": "вердикт не выносится по числу треугольников; нужны соответствие референсу и независимая оценка"

@@ -59,7 +59,7 @@ def build_stone():
     sc.repair(mesh)
     sc.recalc_normals(mesh)
     sc.box_project_uvs(mesh, 0, 100.0)
-    return finish(mesh, "SM_Mat_Stone", [material(f"{MATS}/M_SurfaceStone")])
+    return finish(mesh, "SM_Mat_Stone", [])
 
 
 def build_bark():
@@ -73,7 +73,7 @@ def build_bark():
     sc.repair(mesh)
     sc.recalc_normals(mesh)
     sc.box_project_uvs(mesh, 0, 100.0)
-    return finish(mesh, "SM_Mat_Bark", [material(f"{MATS}/M_SurfaceBark")])
+    return finish(mesh, "SM_Mat_Bark", [])
 
 
 def build_moss():
@@ -87,7 +87,7 @@ def build_moss():
     sc.repair(mesh)
     sc.recalc_normals(mesh)
     sc.box_project_uvs(mesh, 0, 100.0)
-    return finish(mesh, "SM_Mat_Moss", [material(f"{MATS}/M_SurfaceStone"), material(f"{MATS}/M_SurfaceMoss")])
+    return finish(mesh, "SM_Mat_Moss", [])
 
 
 def dense_leaf_cluster(mesh, face, centre_u, centre_v, scale, material_id=0):
@@ -142,7 +142,7 @@ def build_foliage():
     sc.repair(mesh)
     sc.recalc_normals(mesh)
     sc.box_project_uvs(mesh, 0, 100.0)
-    asset = finish(mesh, "SM_Mat_Foliage", [material(f"{MATS}/M_SurfaceFoliage")])
+    asset = finish(mesh, "SM_Mat_Foliage", [])
     RESULT["foliageClusters"] = clusters
     RESULT["foliageLobesPerCluster"] = round(lobes / max(1, clusters), 2)
     return asset

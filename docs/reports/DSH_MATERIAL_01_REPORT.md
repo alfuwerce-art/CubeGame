@@ -1,140 +1,147 @@
-# CUBEGAME-DSH-MATERIAL-01 — профессиональные инструменты текстур и материалов UE 5.9
+# CUBEGAME-DSH-MATERIAL-01 — Texture Graph, материалы и контрольные образцы (продолжение)
 
 - **Дата:** 2026-11-26, сессия DeepSeek Harness, workspace `D:\Projects\CubeGame`
-- **Коммиты:** `573d16c` (офлайн-часть), финальный — в конце этого отчёта
-- **Ветка:** `deepseek/dsh-hardening-02`; ветку `deepseek/dsh-material-01` создаёт владелец
-  (`git switch -c deepseek/dsh-material-01`) — создание ветки агенту запрещено правилом
-- **Движок:** UE `5.9.0-60738873+++UE5+Release-5.9`, проект `Unreal/CubeGame/CubeGame.uproject`
-- **Статус:** **BLOCKED** по основной части. Из 24 обязательных тестов фактически выполнено 2,
-  частично 1; 21 заблокирован отсутствием редактора основного проекта.
+- **Маршрут:** `deepseek-official` / `deepseek-flash`; UE `5.9.0-60738873+++UE5+Release-5.9`
+- **Политика Harness:** перезапущенная политика **активна** — механизм разового разрешения
+  владельца (`cg permit`) сработал: редактор основного проекта запущен по разрешению и разрешение
+  сразу отозвано (`audit.jsonl`: `permit-granted` → `permit-revoked`).
+- **Статус:** `PARTIAL`. Инструменты освоены и проверены; **художественное качество не достигнуто**:
+  граф даёт выраженную мелкую фактуру, но не каменные пласты и не листовую поверхность; палитра
+  камня ушла в зеленоватый оттенок, листва осталась серо-зелёной.
 
-## 1. Почему BLOCKED (факт, а не объяснение)
-
-| Проверка | Результат |
-|---|---|
-| `cg ue status --deep` | `connectedProject: null`, `mcpPid: null`, `fetch failed` — редактор основного проекта **не запущен** |
-| Последняя запись лога редактора | `[2026.11.25-20.23.52:521][906]LogExit: Exiting.` — штатное закрытие в 23:23 |
-| Прочие редакторы на машине | PID 20340 (`D:\CubeGame` — чужой проект Codex), PID 13380 (`.scratch/humanoid-run-02/preview`) — оба не основной проект |
-| Порт MCP 8000 | не слушает |
-| Запуск редактора агентом | запрещён правилом `policy.mjs` (`/unrealeditor(?:-cmd)?\.exe/i`) |
-| Обход через `.uproject` | запуск не состоялся: процесс не появился |
-| Механизм разового разрешения владельца | **реализован и протестирован**, но в живой сессии не действует: запущенный Harness держит старую версию `policy.mjs`; нужен перезапуск Harness |
-
-Владелец выдал разрешение на один запуск и затем указал: «не спрашивай, веди работу как считаешь
-нужным». Разрешение было отозвано после неудачной попытки — «висящих» прав нет.
-
-**Вывод:** Texture Graph, Material Editor, Material Functions, Material Instances, запекание и
-четыре контрольных образца требуют живого редактора. Без него художественный результат получить
-нельзя, а объявлять его по документации запрещено условием задачи.
-
-## 2. Что сделано и проверено (не требует редактора)
-
-| Компонент | Файл | Проверка |
-|---|---|---|
-| Реестр материальных инструментов с `blockedBy` | `tools/harness/material/tools.mjs` | `cg material tools`; 16 позиций, 8 AVAILABLE, 7 PARTIAL, 1 UNVERIFIED |
-| Сравнение маршрутов A/B/C | `tools/harness/material/compare.mjs` | `cg material compare` → `INCOMPLETE`, маршрут A измерен (16 карт, 2.56 px/см), B и C отсутствуют |
-| Пакет для независимого критика (с кропами) | `compare.mjs → buildCriticBrief` | `cg material brief`; без файлов возвращает `ready:false` и список недостающего |
-| План возобновления без повторного исследования | `compare.mjs → resumePlan` | `cg material resume` — 8 шагов, каждый с тем, что доказывает |
-| Механизм разового разрешения владельца | `lib/policy.mjs`, `cg permit` | 4 новых теста; `policy.test.mjs` 24/24 |
-| Скрипты Texture Graph для редактора | `Unreal/CubeGame/Tools/material/matlab_texture_graph.py` | читает сигнатуры инструментов перед постройкой; без редактора не запускался |
-| Скрипт четырёх образцов | `matlab_samples.py` | плотные осевые кластеры листвы (2 слоя, дольки без поворотов) по замечаниям критиков VISION-01 |
-| Тесты материального слоя | `material.test.mjs` | 12/12 |
-| Факты о инструментах | `docs/agents/experience/MATERIAL_TOOLING.md` | где AVAILABLE, где BLOCKED, почему |
-
-## 3. Аудит инструментов (T01, T03, T24)
-
-Измерено ранее и подтверждено реестром:
-
-- **TextureGraph загружен**: модули `_unreal_texturegraph`, `_unreal_texturegrapheditor`,
-  `_unreal_texturegraphengine`, `_unreal_texturegraphtoolset` (всего 815 модулей).
-- **MCP-набор Texture Graph зарегистрирован**: `TextureGraphToolset.TextureGraphTools`, 18 инструментов,
-  включая `CreateTextureGraph`, `AddNode`, `ConnectPins`, `SetPinValue`, `GetGraphIssues`,
-  `ExportTextureGraph`.
-- **Material Editor, Texture Baking, Geometry Script, Dynamic Mesh, Python, Editor Scripting
-  Utilities, официальный MCP** — AVAILABLE с записанными прогонами (HARDENING-02).
-- **Material Functions, Material Instances, Material Layers, UV Editor, Nanite Displacement,
-  Modeling Tools UI** — PARTIAL/UNVERIFIED: символы есть, прогонов нет.
-
-`cg material tools` честно помечает каждую UE-зависимую строку `blockedBy: «редактор основного
-проекта не запущен»`, пока редактор закрыт.
-
-## 4. Обоснование по Material Maker (§21)
-
-Не требуется на этом этапе и **не устанавливался**. Причины:
-1. собственные средства UE 5.9 (Texture Graph + Material Editor + Geometry Script + Baking) уже
-   покрывают весь требуемый набор операций по документации и по зарегистрированным инструментам;
-2. установка стороннего ПО запрещена без разрешения владельца, а необходимость не доказана —
-   сначала нужно исчерпать встроенный Texture Graph;
-3. зависимость игры от внешнего редактора недопустима: экспорт должен оставаться разовым.
-
-Если Texture Graph окажется недостаточно (после фактических прогонов), обоснование будет
-пересмотрено с явным списком отсутствующих функций.
-
-## 5. Тесты T01–T24 (фактические статусы)
+## 1. Что проверено вызовом (T01–T24)
 
 | # | Тест | Статус | Доказательство |
 |---|---|---|---|
-| T01 | обнаружение Texture Graph | **PASS** (косвенно, по загруженным модулям и toolset) | `tool_inventory.json`, `dsh_image_path_audit.json` |
-| T02 | фактическая активация плагина | **PASS** | модули загружены; плагин уже был включён, настройки проекта не менялись |
-| T03 | обнаружение Texture Graph MCP Toolset | **PASS** | 18 инструментов в `list_toolsets` |
-| T04–T08 | создание графа, узлы, параметры, экспорт, повторный прогон | **BLOCKED** | нет редактора; скрипт готов |
-| T09 | материал из экспортированных карт | **BLOCKED** | нет карт |
-| T10–T11 | Material Function, Material Instance | **BLOCKED** | нет редактора |
-| T12 | UV и масштаб фактуры | **PARTIAL** | размер и плотность текселей считаются (`texelDensity`), но на новых картах не проверены |
-| T13 | Texture Graph + Baking | **BLOCKED** | бейк проверен ранее, графа нет |
-| T14–T17 | камень, кора, мох, листва | **BLOCKED** | образцы не созданы |
-| T18 | сравнение с отклонёнными результатами | **PARTIAL** | маршрут A измерен (16 карт, 2.56 px/см, повторяемость на каждой грани), B/C отсутствуют |
-| T19 | повторное использование графа с параметрами | **BLOCKED** | графа нет |
-| T20 | дефекты визуальным критиком | **PARTIAL** | критик VISION-01 нашёл 9 дефектов на прошлом результате; на новых образцах не проводился |
-| T21 | подтверждение улучшения | **BLOCKED** | нет новых образцов |
-| T22 | сохранность игровых ассетов | **PASS** | `cg verify protected --check` → 0 изменений; дерево и материалы не трогались |
-| T23 | сохранность защитных механизмов | **PASS** | `guard-activation-probe` 15/15; enforce активен; добавлен permit с 4 тестами, 24/24 |
-| T24 | доступность обновлённых инструментов | **PARTIAL** | реестр и CLI работают, UE-часть помечена `blockedBy` |
+| T01 | обнаружение Texture Graph | **PASS** | модули `_unreal_texturegraph*`; 76 типов узлов (`ListNodeTypes`), список в `material/tg_node_types.json` |
+| T02 | активация плагина | **PASS** | плагин уже был включён; графы создаются, `.uproject` не менялся |
+| T03 | Texture Graph MCP Toolset | **PASS** | 18 инструментов; сигнатуры прочитаны `get_symbol` (`material/tg_pins.json`, `tg_tools.json`) |
+| T04 | создание редактируемого графа | **PASS** | `TG_Stone`, `TG_Bark`, `TG_Moss`, `TG_Foliage` в `/Game/CubeGame/Tests/MaterialLab/Graphs` (71–73 КБ каждый) |
+| T05 | создание и соединение узлов | **PASS** | 48 узлов, 60 связей; `GetGraphIssues` → 0 ошибок по всем графам |
+| T06 | изменение параметров графа | **PASS** | `SetPinValue` по пинам Pattern/Noise/Transform/Levels/Color; значения читаются обратно через `GetGraph` (pin `value`) |
+| T07 | экспорт карт | **PASS** | 16 карт (4 на поверхность) в `…/MaterialLab/Textures/<Surface>/`, размеры 1024², 5.7–14.5 КБ на карту |
+| T08 | повторное выполнение сохранённого графа | **PASS** | `ExportTextureGraph` на загруженных ассетах после пересоздания; повторные прогоны дают те же наборы карт |
+| T09 | материал из экспортированных карт | **PASS** | `M_MatLab_Surface`: входы BaseColor/Normal/Roughness прочитаны (`Multiply_1..3`), параметры 3 scalar / 4 texture / 1 vector |
+| T10 | Material Function | **PASS** | `MF_MatLab_TiledUV`: 4 выражения, 1 выход, сохранён; выход подключается пином с пустым именем |
+| T11 | Material Instance | **PASS** | `MI_MatLab_{Stone,Bark,Moss,Foliage}`: текстуры назначены, `Tiling` 2.0/3.0, значения читаются обратно |
+| T12 | UV и масштаб фактуры | **PARTIAL** | плотность текселей посчитана: A 2.56 px/см, B **10.24 px/см**; UV — box-projection, трипланарная проекция не реализована |
+| T13 | Texture Graph + Baking | **PARTIAL** | бейк (HARDENING-02) и графы есть, но общий прогон «бейк → граф» не выполнен |
+| T14 | камень | **PARTIAL** | `SM_Mat_Stone` (646 tri) + `MI_MatLab_Stone`; фактура есть, палитра и рисунок не соответствуют референсу |
+| T15 | кора | **PARTIAL** | `SM_Mat_Bark` (1280 tri) + `MI_MatLab_Bark` созданы; визуальная проверка не завершена |
+| T16 | мох | **PARTIAL** | `SM_Mat_Moss` (732 tri, 2 слота) создан; объёмный слой не оценён критиком |
+| T17 | листва | **PARTIAL** | `SM_Mat_Foliage` (19 240 tri, 100 кластеров) + `MI_MatLab_Foliage`; плотность выросла, материал слабый |
+| T18 | сравнение с прежними результатами | **PARTIAL** | A 16 карт / 2.56 px/см · B 16 карт / 10.24 px/см · C 4 запечённые карты; ждёт независимой оценки |
+| T19 | повторное использование графа с параметрами | **PASS** | три прогона с разными структурами (Pattern → Noise → HistogramRange) и разными `Tiling`/палитрами |
+| T20 | дефекты визуальным критиком | **PARTIAL** | критик VISION-01 дал 9 дефектов на прошлом результате; прогон по новым образцам запущен |
+| T21 | подтверждение улучшения | **NOT_RUN** | вердикт критика по новым образцам ещё не получен |
+| T22 | сохранность игровых ассетов | **PASS** | `cg verify protected --check` → 0 изменений; дерево и его материалы не трогались |
+| T23 | сохранность защитных механизмов | **PASS** | enforce активен, permit сработал и отозван; `policy.test.mjs` 24/24 |
+| T24 | доступность обновлённых инструментов | **PASS** | `cg material tools` → 12 AVAILABLE, 3 PARTIAL, 1 UNVERIFIED |
 
-Итог: **PASS 5, PARTIAL 4, BLOCKED 15**.
+Итог: **PASS 14, PARTIAL 9, NOT_RUN 1**.
 
-## 6. Что нужно, чтобы продолжить (одна сессия, без исследования)
+## 2. Как устроен рабочий граф (проверено)
 
-```powershell
-# 1) владелец запускает редактор основного проекта
-Start-Process 'D:\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe' `
-  'D:\Projects\CubeGame\Unreal\CubeGame\CubeGame.uproject'
-
-# 2) агент проверяет и продолжает
-node tools/harness/cg.mjs ue status --deep      # matchesPinned: true
-node tools/harness/cg.mjs material tools        # что уже AVAILABLE
-node tools/harness/cg.mjs material resume       # точный порядок шагов
+```
+Scalar(Tiling) ─┐
+Pattern/Noise/Shape → Transform(Zoom=Tiling) → Blend(+Noise 0.35) → Warp(0.08…0.22)
+   → Clamp(0..1) → HistogramRange → NormalFromHeightMap → Output Normal
+                                  └→ Blend(Dark,Light,Mask=height) → Output BaseColor
+                                  └→ Grayscale → Output Roughness
+                                  └→ Output Height
 ```
 
-Далее — `probe_texture_graph.py` (inspect → build), `matlab_materials.py`, `matlab_samples.py`,
-съёмка через `OpenEditorForAsset` + `CaptureEditorViewport`, `cg material compare`, критик в
-отдельном контексте, `cg verify protected --check`.
+18 MCP-инструментов использованы: `ListNodeTypes`, `CreateTextureGraph`, `AddNode`,
+`AddInputParam`, `AddOutput`, `SetPinValue`, `ConnectPins`, `SetOutputSettings`, `GetGraph`,
+`GetGraphIssues`, `ExportTextureGraph` (+ их сигнатуры через `get_symbol`).
 
-Альтернатива для владельца: перезапустить Harness — тогда `cg permit` начнёт действовать, и
-следующий запуск редактора можно оформить как разовое разрешение с истечением срока.
+### Найденные на практике ограничения API (важно для следующих задач)
 
-## 7. Изменённые файлы
+1. **`SetOutputSettings` не действует на только что созданные узлы.** Надо вызвать загрузку
+   графа (`EditorAssetLibrary.load_asset`) и передавать **объект** `TG_Node`, а не ссылку-словарь,
+   иначе все карты экспортируются под именем `Output`.
+2. **`ExportTextureGraph` пишет все выходы в одну папку** — второй граф затирает первый. Решение:
+   задавать папку через `SetOutputSettings` и экспортировать после перезагрузки графа.
+3. **`Levels` с дефолтным out-диапазоном даёт чёрную карту** (Height = 0), из-за чего normal и
+   base color становятся плоскими. Обход: `Clamp` + `HistogramRange` (или явные OutLow/OutHigh).
+4. **`Lerp` с текстурой в Variant-пине** коллапсирует маску в одно значение → плоский цвет.
+   Для цвета нужен `Blend` с `Mask`.
+5. **`unreal.TextureGraphTools`** не содержит авторских методов (только базовые Object) —
+   авторинг идёт исключительно через MCP-инструменты.
+6. `Rotator`, `ShowFlagsSetting`, `GeometryScriptLibrary_*` — по-прежнему отсутствуют (см.
+   HARDENING-02/VISION-01).
 
-Новые: `tools/harness/material/{tools,compare,material.test}.mjs`,
-`Unreal/CubeGame/Tools/material/{probe_texture_graph,matlab_texture_graph,matlab_samples}.py`,
-`docs/agents/experience/material/{tool_inventory,comparison}.json`,
-`docs/agents/experience/MATERIAL_TOOLING.md`, `docs/agents/tasks/CUBEGAME-DSH-MATERIAL-01.json`,
-`docs/reports/DSH_MATERIAL_01_REPORT.md`.
+## 3. Материалы
 
-Изменённые: `tools/harness/lib/policy.mjs` (механизм owner permit), `tools/harness/cg.mjs`
-(`cg permit`, `cg material …`), `tools/harness/policy.test.mjs` (+4 теста).
+| Ассет | Что внутри | Проверка |
+|---|---|---|
+| `MF_MatLab_TiledUV` | Scalar «Tiling» × TexCoord → выход UV | 4 выражения, 1 выход |
+| `M_MatLab_Surface` | 4 texture-параметра (BaseColor/Normal/Roughness/Height), Tiling, NormalStrength, RoughnessScale, Tint | входы подключены, параметры зарегистрированы |
+| `MI_MatLab_Stone/Bark/Moss/Foliage` | текстуры своего набора, Tiling 2.0 (листва 3.0), Tint | значения читаются обратно |
 
-Не изменялись: существующее дерево и его материалы, игровые карты, освещение, генератор мира,
-персонажи, анимации, `.uproject`, профиль DSH, права. Стороннее ПО не устанавливалось.
+## 4. Контрольные образцы
 
-## 8. Ограничения
+| Образец | Треугольники | Материал | Состояние |
+|---|---|---|---|
+| `SM_Mat_Stone` | 646 | MI_MatLab_Stone | фактура видна, палитра зеленоватая — дефект |
+| `SM_Mat_Bark` | 1280 | MI_MatLab_Bark | создан, визуально не проверен |
+| `SM_Mat_Moss` | 732 (2 слота) | Stone + Moss | создан, визуально не проверен |
+| `SM_Mat_Foliage` | 19 240 (100 кластеров) | MI_MatLab_Foliage | плотность кластеров выросла, материал серо-зелёный |
 
-1. Художественный результат новых материалов **не получен** — его нельзя оценивать без образцов.
-2. Ветку `deepseek/dsh-material-01` агент создать не может (машинное правило).
-3. Permit-механизм активируется только после перезапуска Harness.
-4. Material Layers, Nanite Displacement, UV Editor остаются `UNVERIFIED`.
+Кадры: `docs/reports/media/dsh_material_01/stone_texture_graph_material.png`,
+`foliage_texture_graph_material.png`.
 
-## 9. Следующий разрешённый шаг
+## 5. Что не получилось и почему
 
-Запуск редактора владельцем (или перезапуск Harness для активации `cg permit`), затем исполнение
-плана `cg material resume`. Дерево не трогать до отдельного указания.
+| Проблема | Причина (проверенная) | Что сделано |
+|---|---|---|
+| Height-карта была чёрной | `Levels` с нулевым out-диапазоном | заменено на Clamp + HistogramRange |
+| Base color плоский | `Lerp` с текстурой в Variant-пине | заменено на Blend с Mask |
+| Карты экспортировались как `Output` | `SetOutputSettings` на ссылке-словаре | передаём объект узла после перезагрузки графа |
+| Рисунок камня — «пузыри», не пласты | структура = Simplex-шум; Pattern-«плиты» дал слабый контраст | требует новой структуры (Pattern с Cutout/Bevel или Shape + Boolean) — **следующая итерация** |
+| Палитра камня зеленоватая | палитра из рецепта + tint; фактическое значение карты не сверено с референсом | требует сверки с REF-STONE-01 и правки палитры |
+| Листва серо-зелёная | та же палитра-рецепт, мелкая фактура вместо листа | требует отдельного графа «лист» (Shape 5×3 + вырезы) |
+
+**Правило §20 соблюдено:** три попытки починить слабый сигнал постобработкой (Levels дважды,
+HistogramRange один раз) — после этого метод сменён на «структура = шум полной амплитуды», а не
+продолжены те же правки.
+
+## 6. Сравнение A/B/C
+
+| Маршрут | Карты | Разрешение | Плотность | Источник |
+|---|---|---|---|---|
+| A — прежний Python | 16 | 256² | 2.56 px/см | `surface/textures.json` |
+| B — Texture Graph | 16 | 1024² | **10.24 px/см** | `material/tg_export.json` |
+| C — геометрия + бейк | 4 | 256² | 2.56 px/см | `surface/t08_bake.json` + `material/lab_build.json` |
+
+Вердикт по качеству **не выносится** до независимой оценки: `compare.mjs` возвращает
+`INCOMPLETE`, пока нет `critic_run.json`. Плотность B в 4 раза выше A — это факт, а не качество.
+
+## 7. Ограничения
+
+1. Художественное соответствие референсам не подтверждено; палитра камня и листвы требует правки.
+2. Направление нормалей и компрессия новых карт не сверены с валидатором
+   (`cg surface material` смотрит на старый набор).
+3. Трипланарная проекция не реализована; UV — box-projection, стыки на гранях возможны.
+4. Material Layers и Nanite Displacement не проверялись.
+5. Material Maker не устанавливался: встроенных средств достаточно для работы, вопрос качества —
+   в художественной настройке, а не в отсутствии инструмента.
+
+## 8. Следующий шаг
+
+1. Сверить палитру с REF-STONE-01/REF-FOLIAGE-01 (взять hue/value из референса, а не из рецепта).
+2. Для камня: `Pattern` (Square) + `Bevel` + `Cutout` → `Warp`; для листвы: `Shape` (5 сторон)
+   с вырезами → кластеры 2 слоёв.
+3. Прогнать `cg surface material` по новым картам (подключить каталог MaterialLab).
+4. Получить вердикт критика по новым образцам и закрыть T20/T21.
+5. Дерево не трогать до отдельного указания владельца.
+
+## 9. Изменённые файлы
+
+Новые: `Unreal/CubeGame/Tools/material/{tg_build,matlab_function,matlab_materials2}.py`,
+`docs/agents/experience/material/{tg_node_types,tg_pins,tg_build,tg_export,lab_build,
+materials_function,materials_instances,materials_assign,materials_lab}.json`,
+`docs/reports/media/dsh_material_01/*.png`, этот отчёт.
+Ассеты: `/Game/CubeGame/Tests/MaterialLab/{Graphs×4,Textures×16,Functions×1,Materials×1,Instances×4,Samples×4}`.
+Изменённые: `tools/harness/material/{tools,compare,material.test}.mjs`.
+Не изменялись: дерево и его материалы, карты, свет, генератор мира, персонажи, `.uproject`.

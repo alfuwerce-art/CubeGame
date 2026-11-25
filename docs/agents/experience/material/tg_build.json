@@ -1,0 +1,559 @@
+{
+ "graphs": [
+  "TG_Stone",
+  "TG_Bark",
+  "TG_Moss",
+  "TG_Foliage"
+ ],
+ "nodes": [
+  {
+   "class": "Scalar",
+   "name": "Tiling"
+  },
+  {
+   "class": "Noise"
+  },
+  {
+   "class": "Transform"
+  },
+  {
+   "class": "Noise"
+  },
+  {
+   "class": "Blend"
+  },
+  {
+   "class": "Warp"
+  },
+  {
+   "class": "Clamp"
+  },
+  {
+   "class": "HistogramRange"
+  },
+  {
+   "class": "NormalFromHeightMap"
+  },
+  {
+   "class": "Color",
+   "name": "Dark"
+  },
+  {
+   "class": "Color",
+   "name": "Light"
+  },
+  {
+   "class": "Blend"
+  },
+  {
+   "class": "Grayscale"
+  },
+  {
+   "class": "Scalar",
+   "name": "Tiling"
+  },
+  {
+   "class": "Pattern"
+  },
+  {
+   "class": "Transform"
+  },
+  {
+   "class": "Noise"
+  },
+  {
+   "class": "Blend"
+  },
+  {
+   "class": "Warp"
+  },
+  {
+   "class": "Clamp"
+  },
+  {
+   "class": "HistogramRange"
+  },
+  {
+   "class": "NormalFromHeightMap"
+  },
+  {
+   "class": "Color",
+   "name": "Dark"
+  },
+  {
+   "class": "Color",
+   "name": "Light"
+  },
+  {
+   "class": "Blend"
+  },
+  {
+   "class": "Grayscale"
+  },
+  {
+   "class": "Scalar",
+   "name": "Tiling"
+  },
+  {
+   "class": "Noise"
+  },
+  {
+   "class": "Transform"
+  },
+  {
+   "class": "Noise"
+  },
+  {
+   "class": "Blend"
+  },
+  {
+   "class": "Warp"
+  },
+  {
+   "class": "Clamp"
+  },
+  {
+   "class": "HistogramRange"
+  },
+  {
+   "class": "NormalFromHeightMap"
+  },
+  {
+   "class": "Color",
+   "name": "Dark"
+  },
+  {
+   "class": "Color",
+   "name": "Light"
+  },
+  {
+   "class": "Blend"
+  },
+  {
+   "class": "Grayscale"
+  },
+  {
+   "class": "Scalar",
+   "name": "Tiling"
+  },
+  {
+   "class": "Shape"
+  },
+  {
+   "class": "Transform"
+  },
+  {
+   "class": "Noise"
+  },
+  {
+   "class": "Blend"
+  },
+  {
+   "class": "Warp"
+  },
+  {
+   "class": "Clamp"
+  },
+  {
+   "class": "HistogramRange"
+  },
+  {
+   "class": "NormalFromHeightMap"
+  },
+  {
+   "class": "Color",
+   "name": "Dark"
+  },
+  {
+   "class": "Color",
+   "name": "Light"
+  },
+  {
+   "class": "Blend"
+  },
+  {
+   "class": "Grayscale"
+  }
+ ],
+ "edges": [
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Zoom",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Background",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Foreground",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Background",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Foreground",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Mask",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Zoom",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Background",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Foreground",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Background",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Foreground",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Mask",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Zoom",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Background",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Foreground",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Background",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Foreground",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Mask",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Zoom",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Background",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Foreground",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Background",
+   "ok": true
+  },
+  {
+   "from": "ValueOut",
+   "to": "Foreground",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Mask",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Input",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  },
+  {
+   "from": "Output",
+   "to": "Source",
+   "ok": true
+  }
+ ],
+ "outputs": [
+  "Height",
+  "Normal",
+  "BaseColor",
+  "Roughness",
+  "Height",
+  "Normal",
+  "BaseColor",
+  "Roughness",
+  "Height",
+  "Normal",
+  "BaseColor",
+  "Roughness",
+  "Height",
+  "Normal",
+  "BaseColor",
+  "Roughness"
+ ],
+ "issues": [
+  {
+   "graph": "TG_Stone",
+   "issues": []
+  },
+  {
+   "graph": "TG_Bark",
+   "issues": []
+  },
+  {
+   "graph": "TG_Moss",
+   "issues": []
+  },
+  {
+   "graph": "TG_Foliage",
+   "issues": []
+  }
+ ],
+ "errors": [],
+ "exports": [
+  {
+   "graph": "Stone",
+   "maps": [],
+   "mode": "in-run"
+  },
+  {
+   "graph": "Bark",
+   "maps": [],
+   "mode": "in-run"
+  },
+  {
+   "graph": "Moss",
+   "maps": [],
+   "mode": "in-run"
+  },
+  {
+   "graph": "Foliage",
+   "maps": [],
+   "mode": "in-run"
+  }
+ ]
+}

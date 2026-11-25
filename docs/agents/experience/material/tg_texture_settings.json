@@ -1,0 +1,149 @@
+{
+ "textures": [
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/BaseColor",
+   "srgb": "True",
+   "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER: 3>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/Normal",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_NORMAL_MAP: 4>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/Roughness",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_MASKS: 2>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_SPECULAR: 5>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Stone/Height",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_MASKS: 2>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_SPECULAR: 5>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/BaseColor",
+   "srgb": "True",
+   "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER: 3>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/Normal",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_NORMAL_MAP: 4>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/Roughness",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_MASKS: 2>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_SPECULAR: 5>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Bark/Height",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_MASKS: 2>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_SPECULAR: 5>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/BaseColor",
+   "srgb": "True",
+   "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER: 3>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/Normal",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_NORMAL_MAP: 4>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/Roughness",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_MASKS: 2>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_SPECULAR: 5>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Moss/Height",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_MASKS: 2>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_SPECULAR: 5>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/BaseColor",
+   "srgb": "True",
+   "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER: 3>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/Normal",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_NORMAL_MAP: 4>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/Roughness",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_MASKS: 2>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_SPECULAR: 5>",
+   "size": null
+  },
+  {
+   "asset": "/Game/CubeGame/Tests/MaterialLab/Textures/Foliage/Height",
+   "srgb": "False",
+   "compression": "<TextureCompressionSettings.TC_MASKS: 2>",
+   "filter": "<TextureFilter.TF_DEFAULT: 3>",
+   "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+   "lodGroup": "<TextureGroup.TEXTUREGROUP_CHARACTER_SPECULAR: 5>",
+   "size": null
+  }
+ ],
+ "errors": []
+}
