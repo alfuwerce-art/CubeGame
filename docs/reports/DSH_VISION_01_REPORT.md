@@ -1,7 +1,7 @@
 # CUBEGAME-DSH-VISION-01 — визуальное восприятие, пространственное понимание и художественный цикл
 
 - **Дата:** 2026-11-25/26, сессия DeepSeek Harness, workspace `D:\Projects\CubeGame`
-- **Ветка:** `deepseek/dsh-hardening-02` — **не** `deepseek/dsh-vision-01`: создание ветки
+- **Коммит:** `b639314` (ветка `deepseek/dsh-hardening-02` — **не** `deepseek/dsh-vision-01`: создание ветки
   (`git switch/checkout`) заблокировано машинным правилом `tools/harness/lib/policy.mjs`.
   Команда для владельца: `git switch -c deepseek/dsh-vision-01` (мои коммиты переносятся без потерь).
 - **Маршрут модели (из лога сессии):** `deepseek-official` / **`deepseek-flash`** (DeepSeek-V4.1-Flash),
