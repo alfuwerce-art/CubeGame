@@ -271,3 +271,42 @@ test('python execution inside UE needs an explicit tool allowance', () => {
   assert.equal(allowed.decision, 'allow');
 });
 
+// ── owner permit (DSH-MATERIAL-01 §6: one narrow, time-boxed exception) ───────
+const LAUNCH = { tool: 'pwsh', args: { command: 'Start-Process "C:\\UE\\Win64\\UnrealEditor.exe" "D:\\game\\Game.uproject"' } };
+const KILL = { tool: 'pwsh', args: { command: 'Stop-Process -Name Editor' } };
+
+test('owner permit allows exactly the named pattern', () => {
+  const permit = { active: true, pattern: 'UnrealEditor', reason: 'owner allowed one launch',
+    grantedAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 60_000).toISOString() };
+  const state = baseState({ contract: contract({}), permit });
+  const decision = evaluate(LAUNCH, { config, state });
+  assert.equal(decision.decision, 'allow');
+  assert.equal(decision.kind, 'owner-permit');
+});
+
+test('owner permit does not touch other forbidden commands', () => {
+  const permit = { active: true, pattern: 'UnrealEditor', reason: 'owner allowed one launch',
+    grantedAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 60_000).toISOString() };
+  const state = baseState({ contract: contract({}), permit });
+  const decision = evaluate(KILL, { config, state });
+  assert.equal(decision.decision, 'deny');
+  assert.notEqual(decision.kind, 'owner-permit');
+});
+
+test('an expired owner permit denies and names the expiry', () => {
+  const permit = { active: true, pattern: 'UnrealEditor', reason: 'expired',
+    grantedAt: new Date(Date.now() - 120_000).toISOString(), expiresAt: new Date(Date.now() - 60_000).toISOString() };
+  const state = baseState({ contract: contract({}), permit });
+  const decision = evaluate(LAUNCH, { config, state });
+  assert.equal(decision.decision, 'deny');
+  assert.equal(decision.kind, 'permit-expired');
+});
+
+test('a revoked permit leaves the original deny rule in force', () => {
+  const permit = { active: false, pattern: '', reason: 'revoked', expiresAt: null };
+  const state = baseState({ contract: contract({}), permit });
+  const decision = evaluate(LAUNCH, { config, state });
+  assert.equal(decision.decision, 'deny');
+  assert.equal(decision.kind, 'shell-destructive');
+});
+

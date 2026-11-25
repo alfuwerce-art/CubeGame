@@ -167,10 +167,42 @@ export function evaluate(call, context) {
   return allow('other');
 }
 
+/** Allow-list of owner-granted one-shot exceptions (see `cg permit`). */
+function matchOwnerPermit(state, text, now) {
+  const permit = state?.permit;
+  if (!permit || !permit.active) return { allowed: false, expired: false };
+  const expiresAt = permit.expiresAt ? Date.parse(permit.expiresAt) : 0;
+  if (!Number.isFinite(expiresAt) || expiresAt <= now) {
+    return { allowed: false, expired: true, pattern: permit.pattern, at: permit.expiresAt };
+  }
+  if (!permit.pattern) return { allowed: false, expired: false };
+  let matches = false;
+  try {
+    matches = new RegExp(permit.pattern, 'i').test(text);
+  } catch {
+    matches = text.toLowerCase().includes(String(permit.pattern).toLowerCase());
+  }
+  if (!matches) return { allowed: false, expired: false, pattern: permit.pattern };
+  return {
+    allowed: true,
+    note: `разовое разрешение владельца: ${permit.reason || 'без причины'} (до ${permit.expiresAt})`,
+    pattern: permit.pattern,
+  };
+}
+
 function evaluateShell(command, context) {
   const { config, state, now, toolName } = context;
   const text = typeof command === 'string' ? command : '';
   if (text.trim() === '') return allow('shell-read', { note: 'пустая команда' });
+
+  // Owner permit (DSH-MATERIAL-01): a narrow, time-boxed, audited exception for exactly one
+  // normally-forbidden operation. It never disables a rule for other commands: the permit names
+  // one pattern, expires, and is revoked after use. Anything else still hits the deny list.
+  const permit = matchOwnerPermit(state, text, now);
+  if (permit.allowed) return allow('owner-permit', { note: permit.note });
+  if (permit.expired) {
+    return deny('permit-expired', `Разрешение владельца на «${permit.pattern}» истекло (${permit.at}). Требуется новое разрешение.`);
+  }
 
   for (const pattern of ALWAYS_DENIED_COMMAND) {
     if (pattern.test(text)) {

@@ -118,6 +118,7 @@ async function main() {
 
   if (group === 'stop') return cmdStop();
   if (group === 'resume') return cmdResume();
+  if (group === 'permit') return cmdPermit();
   if (group === 'override') return cmdOverride(config);
   if (group === 'retry') return cmdRetry(config, action);
   if (group === 'snapshot' && action === 'asset') return cmdSnapshot();
@@ -394,6 +395,38 @@ async function cmdMcpCall(config) {
     appendAudit({ kind: 'ue-call', tool: `${toolset}.${tool}`, ok: false, error: error.message });
     fail(`вызов UE не выполнен: ${error.message}`, 5);
   }
+}
+
+// ── owner permit: one narrow, time-boxed exception (DSH-MATERIAL-01) ─────────
+function cmdPermit() {
+  const state = readState();
+  if (arg('revoke') === true) {
+    const next = updateState((s) => {
+      s.permit = { active: false, pattern: '', reason: 'revoked', expiresAt: null, at: new Date().toISOString() };
+    });
+    appendAudit({ kind: 'permit-revoked' });
+    return out({ permit: next.permit });
+  }
+  const pattern = arg('pattern');
+  const reason = String(arg('reason', ''));
+  const minutes = Number(arg('minutes', 10));
+  if (pattern === undefined) return out({ permit: state.permit ?? null });
+  if (pattern === true) fail('cg permit --pattern "<regex>" --reason "<why>" [--minutes N]');
+  if (!reason) fail('cg permit требует --reason: разрешение без причины не записывается');
+  const expiresAt = new Date(Date.now() + Math.max(1, Math.min(60, minutes)) * 60_000).toISOString();
+  const permit = {
+    active: true,
+    pattern: String(pattern),
+    reason,
+    grantedBy: 'owner',
+    grantedAt: new Date().toISOString(),
+    expiresAt,
+  };
+  updateState((s) => {
+    s.permit = permit;
+  });
+  appendAudit({ kind: 'permit-granted', pattern: permit.pattern, reason, expiresAt });
+  out(permit);
 }
 
 // ── stop / resume / override ──────────────────────────────────────────────────

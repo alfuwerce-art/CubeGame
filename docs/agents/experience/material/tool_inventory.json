@@ -1,0 +1,124 @@
+{
+ "generatedAt": "2026-11-25T21:50:04.276Z",
+ "editorRunning": false,
+ "counts": {
+  "PARTIAL": 7,
+  "AVAILABLE": 8,
+  "UNVERIFIED": 1
+ },
+ "rows": [
+  {
+   "id": "texture-graph-editor",
+   "title": "Texture Graph Editor",
+   "status": "PARTIAL",
+   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "evidence": "modules declared: _unreal_texturegraph, _unreal_texturegrapheditor; плагин загружен; авторских графов пока нет"
+  },
+  {
+   "id": "texture-graph-mcp-toolset",
+   "title": "Texture Graph MCP Toolset",
+   "status": "PARTIAL",
+   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "evidence": "11 tools in the registered toolset; toolset зарегистрирован; вызовы не выполнялись"
+  },
+  {
+   "id": "material-editor",
+   "title": "Material Editor",
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "symbols: MaterialEditingLibrary; executed: surface/materials.json"
+  },
+  {
+   "id": "material-functions",
+   "title": "Material Functions",
+   "status": "PARTIAL",
+   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "evidence": "symbols: MaterialFunction, MaterialFunctionFactoryNew; классы есть, ни одна функция не создана"
+  },
+  {
+   "id": "material-instances",
+   "title": "Material Instances",
+   "status": "PARTIAL",
+   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "evidence": "symbols: MaterialInstanceConstantFactoryNew, MaterialInstanceConstant; экземпляры не создавались"
+  },
+  {
+   "id": "material-layers",
+   "title": "Material Layers",
+   "status": "PARTIAL",
+   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "evidence": "symbols: MaterialLayer, MaterialLayerBlend; не проверялось"
+  },
+  {
+   "id": "texture-asset-editor",
+   "title": "Texture Asset Editor",
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "symbols: TextureFactory, Texture2D; executed: surface/textures.json"
+  },
+  {
+   "id": "uv-editor",
+   "title": "UV Editor",
+   "status": "PARTIAL",
+   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "evidence": "modules declared: _unreal_uveditortools; UV сделаны box-projection через Geometry Script"
+  },
+  {
+   "id": "modeling-tools",
+   "title": "Modeling Tools Editor Mode",
+   "status": "PARTIAL",
+   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "evidence": "symbols: ModelingObjectsCreationAPI, EditorModelingObjectsCreationAPI"
+  },
+  {
+   "id": "geometry-script",
+   "title": "Geometry Script",
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "executed: surface/t02_geometry_script.json"
+  },
+  {
+   "id": "dynamic-mesh",
+   "title": "Dynamic Mesh",
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "symbols: DynamicMesh; executed: surface/t02_geometry_script.json"
+  },
+  {
+   "id": "texture-baking",
+   "title": "Texture Baking",
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "executed: surface/t08_bake.json"
+  },
+  {
+   "id": "nanite-displacement",
+   "title": "Nanite Displacement",
+   "status": "UNVERIFIED",
+   "blockedBy": "редактор основного проекта не запущен: вызовы UE невозможны",
+   "evidence": "скриптовых символов нет; не проверялось"
+  },
+  {
+   "id": "python-scripting",
+   "title": "Python Editor Script Plugin",
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "modules declared: _unreal_python; executed: surface/t02_geometry_script.json"
+  },
+  {
+   "id": "editor-scripting-utilities",
+   "title": "Editor Scripting Utilities",
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "modules declared: _unreal_editorscriptingutilities; executed: surface/materials.json"
+  },
+  {
+   "id": "official-mcp",
+   "title": "Официальный Unreal MCP",
+   "status": "AVAILABLE",
+   "blockedBy": null,
+   "evidence": "executed: surface/t02_geometry_script.json"
+  }
+ ],
+ "textureGraphNodeTypes": 0
+}

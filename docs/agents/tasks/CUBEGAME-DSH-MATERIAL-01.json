@@ -1,0 +1,79 @@
+{
+  "taskId": "CUBEGAME-DSH-MATERIAL-01",
+  "goal": "Master Unreal Engine 5.9 professional texture and material tooling (Texture Graph, Material Editor, Material Functions, Material Instances, baking) on four isolated natural-surface control samples and prove whether the new technology produces better results than the previous Python texture generators",
+  "createdAt": "2026-11-25T21:48:52.852Z",
+  "branch": "deepseek/dsh-hardening-02",
+  "allowedPaths": [
+    "tools/harness/",
+    "docs/",
+    ".dsh/skills/",
+    ".scratch/material/",
+    "LocalArchives/",
+    "Unreal/CubeGame/Tools/material/",
+    "Unreal/CubeGame/Content/CubeGame/Tests/MaterialLab/",
+    "Unreal/CubeGame/Saved/MaterialWork/"
+  ],
+  "forbiddenPaths": [
+    "Unreal/CubeGame/Content/CubeGame/Vegetation/",
+    "Unreal/CubeGame/Content/CubeGame/Maps/",
+    "Unreal/CubeGame/Content/CubeGame/World/",
+    "Unreal/CubeGame/Content/CubeGame/Lighting/",
+    "Unreal/CubeGame/Source/",
+    "Assets/"
+  ],
+  "allowedTools": [],
+  "ue": {
+    "allowedToolsets": [
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools",
+      "EditorToolset.EditorAppToolset",
+      "EditorToolset.MaterialToolset",
+      "EditorToolset.MaterialInstanceToolset",
+      "EditorToolset.TextureToolset",
+      "EditorToolset.AssetToolset",
+      "EditorToolset.StaticMeshToolset",
+      "TextureGraphToolset.TextureGraphTools",
+      "SceneCaptureToolset.SceneCaptureToolset",
+      "ConsoleToolset.ConsoleToolset"
+    ],
+    "allowedTools": [
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools.*",
+      "TextureGraphToolset.TextureGraphTools.*",
+      "EditorToolset.EditorAppToolset.OpenEditorForAsset",
+      "EditorToolset.MaterialToolset.*",
+      "EditorToolset.MaterialInstanceToolset.*",
+      "EditorToolset.TextureToolset.*",
+      "EditorToolset.AssetToolset.FindAssets",
+      "EditorToolset.AssetToolset.GetAssetInfo",
+      "EditorToolset.StaticMeshToolset.GetStaticMeshInfo",
+      "SceneCaptureToolset.SceneCaptureToolset.*",
+      "ConsoleToolset.ConsoleToolset.*"
+    ],
+    "allowedPackages": [
+      "/Game/CubeGame/Tests/MaterialLab/",
+      "/Game/CubeGame/Tests/Vision/",
+      "/Game/CubeGame/Tests/Surface/"
+    ],
+    "allowedLevels": [],
+    "allowLighting": false,
+    "allowForeignProject": false
+  },
+  "protected": {
+    "packagePrefixes": [],
+    "actorClasses": []
+  },
+  "checks": [
+    "node --test tools/harness/material/material.test.mjs",
+    "node --test tools/harness/vision/vision.test.mjs",
+    "node --test tools/harness/surface/surface.test.mjs",
+    "node tools/harness/cg.mjs material tools",
+    "node tools/harness/cg.mjs material compare"
+  ],
+  "stopConditions": [
+    "редактор открыт на чужом проекте",
+    "требуется перезапуск редактора с незасохранённой работой владельца или Codex",
+    "требуется установка стороннего ПО",
+    "требуется изменение существующего дерева или игровых ассетов"
+  ],
+  "visualReview": true,
+  "notes": "Isolated lab only under /Game/CubeGame/Tests/MaterialLab/. Existing tree, its materials, maps, lighting and world generator stay untouched. TextureGraph plugin is already enabled and loaded; no project settings are changed."
+}
