@@ -1,7 +1,7 @@
 # CUBEGAME-DSH-HARDENING-02 — модернизация инфраструктуры художественного моделирования (UE 5.9)
 
 - **Дата:** 2026-11-25, сессия DeepSeek Harness, workspace `D:\Projects\CubeGame`
-- **Ветка:** `deepseek/dsh-hardening-02` (от `deepseek/dsh-hardening-01`, `9e22500`)
+- **Ветка:** `deepseek/dsh-hardening-02`, коммит `c0e8434` (от `deepseek/dsh-hardening-01`, `9e22500`)
 - **Движок:** `5.9.0-60738873+++UE5+Release-5.9`, проект `Unreal/CubeGame/CubeGame.uproject`
 - **Статус:** `PARTIAL`. Не `READY_FOR_OWNER_REVIEW`: см. §10 (открытые дефекты D1–D3,
   отсутствует кадр состояния D, нет замеров GPU/CPU по группам экземпляров).
@@ -338,7 +338,15 @@ Unity-контент, `.uproject`, профиль DSH, права, модель.
 
 ---
 
-## 14. Воспроизведение
+## 15. Состояние среды после работы
+
+- Редактор возвращён на игровую карту: `cg ue status --deep` → уровень `L_CubeWorld`, проект
+  основной, `matchesPinned: true`, PID 28960, движок 5.9.0. Лабораторный уровень сохранён
+  (`L_SurfaceLab.umap`, 1.18 МБ) и открывается по требованию.
+- Грязных карт нет: `get_dirty_map_packages()` пуст.
+- Игровая карта не записывалась: mtime `L_CubeWorld.umap` = 17:22 (до начала задачи в 21:37).
+
+## 16. Воспроизведение
 
 ```powershell
 # реестр и маршрут
