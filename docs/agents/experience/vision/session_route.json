@@ -1,0 +1,60 @@
+{
+ "file": "C:\\Users\\bow\\.dsh\\sessions\\--D-Projects-CubeGame--\\session-9b7e14e3-e83d-4205-8653-b9cfcb7b059c\\session.v4.jsonl.zstd",
+ "records": 2134,
+ "route": {
+  "provider": "deepseek-official",
+  "model": "deepseek-flash",
+  "maxTokens": 256000,
+  "reasoningEffort": "high"
+ },
+ "routeSource": "request/header.data.header.config",
+ "imageBlocks": [],
+ "imageAttachments": [],
+ "imageHandles": 0,
+ "imageBlocksWithDimensions": 0,
+ "offloadedImages": 0,
+ "attachmentRefs": [],
+ "roles": {
+  "session": 1,
+  "permission/preset": 2,
+  "sandbox/mode": 2,
+  "approval/policy": 2,
+  "command/run": 1,
+  "agent/inbox/spliced": 6,
+  "command/done": 1,
+  "turn/start": 2,
+  "step/start": 304,
+  "system/message": 1,
+  "user/message": 18,
+  "request/header": 1,
+  "request/context": 1,
+  "session/title": 1,
+  "session-log-deepseek/delivery-accepted": 304,
+  "assistant/message": 304,
+  "tool/call": 319,
+  "tool/result": 318,
+  "step/end": 303,
+  "job/registered": 120,
+  "job/settled": 119,
+  "deliverables/presented": 1,
+  "workspace/changes": 1,
+  "turn/end": 1,
+  "todo/write": 1
+ },
+ "contextShape": {
+  "keys": [
+   "type",
+   "seq",
+   "time",
+   "data"
+  ],
+  "hasImageLiteral": false,
+  "hasAttachmentId": false
+ },
+ "errors": [],
+ "routeKeys": [
+  "provider",
+  "model",
+  "reasoningEffort"
+ ]
+}

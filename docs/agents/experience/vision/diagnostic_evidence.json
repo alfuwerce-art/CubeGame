@@ -1,0 +1,148 @@
+{
+ "$comment": "CUBEGAME-DSH-VISION-01 §12: диагностические кадры, полученные реальными вызовами. Путь съёмки: OpenEditorForAsset -> ListEditorViewports -> CaptureEditorViewport (рабочий), в отличие от SceneCaptureToolset.Capture и SceneCapture2D+RenderTarget (чёрный кадр). Каждый кадр проверяется pixels.mjs: размер, средняя яркость, разброс, число цветовых корзин.",
+ "captures": [
+  {
+   "state": "A",
+   "file": "docs/reports/media/dsh_hardening_02/A_state_base_geometry_checker.png",
+   "asset": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_Base",
+   "viewMode": "lit (Static Mesh Editor default)",
+   "material": "default checker",
+   "purpose": "крупная воксельная форма без авторского материала",
+   "evidenceOf": "форма и силуэт читаются, внутренние грани удалены",
+   "exists": true,
+   "stats": {
+    "width": 959,
+    "height": 569,
+    "meanLuminance": 157.58,
+    "stdLuminance": 43.66,
+    "distinctColourBuckets": 1123,
+    "nonBlack": true,
+    "nonFlat": true
+   },
+   "valid": true,
+   "reason": ""
+  },
+  {
+   "state": "B",
+   "file": "docs/reports/media/dsh_hardening_02/B_state_detailed_geometry_grey.png",
+   "asset": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_A_Gray",
+   "viewMode": "lit (Static Mesh Editor default)",
+   "material": "single tone grey, no normal map",
+   "purpose": "доказательство реального геометрического рельефа",
+   "evidenceOf": "выступы существуют в геометрии, но читаются как плоские пластины",
+   "exists": true,
+   "stats": {
+    "width": 959,
+    "height": 569,
+    "meanLuminance": 153.25,
+    "stdLuminance": 55.18,
+    "distinctColourBuckets": 1190,
+    "nonBlack": true,
+    "nonFlat": true
+   },
+   "valid": true,
+   "reason": ""
+  },
+  {
+   "state": "C",
+   "file": "docs/reports/media/dsh_hardening_02/C_state_detailed_geometry_material.png",
+   "asset": "/Game/CubeGame/Tests/Surface/Samples/SM_SurfaceFoliage_A",
+   "viewMode": "lit (Static Mesh Editor default)",
+   "material": "M_SurfaceFoliage",
+   "purpose": "влияние материала на читаемость формы",
+   "evidenceOf": "рисунок базового цвета читается как камуфляж, лист не имеет силуэта",
+   "exists": true,
+   "stats": {
+    "width": 959,
+    "height": 569,
+    "meanLuminance": 160,
+    "stdLuminance": 43.05,
+    "distinctColourBuckets": 1452,
+    "nonBlack": true,
+    "nonFlat": true
+   },
+   "valid": true,
+   "reason": ""
+  },
+  {
+   "state": "rejected-v4",
+   "file": "docs/reports/media/vegetation_broadleaf_04/ue_mono_boxtamps_rejected.png",
+   "asset": "SM_CG_GL_Tree_Broadleaf_01_Merged (V4, отклонён владельцем)",
+   "viewMode": "lit",
+   "material": "single tone grey, no normal map",
+   "purpose": "эталон отклонённого метода «случайные прямоугольные штампы»",
+   "evidenceOf": "случайно повёрнутые тонкие плиты разрушают осевую воксельную логику",
+   "exists": true,
+   "stats": {
+    "width": 959,
+    "height": 569,
+    "meanLuminance": 154.65,
+    "stdLuminance": 50.32,
+    "distinctColourBuckets": 1306,
+    "nonBlack": true,
+    "nonFlat": true
+   },
+   "valid": true,
+   "reason": ""
+  },
+  {
+   "state": "reference-foliage",
+   "file": "LocalArchives/references/vegetation/REF-FOLIAGE-01.png",
+   "asset": "REF-FOLIAGE-01",
+   "viewMode": "reference image",
+   "material": "reference",
+   "purpose": "целевая стилистика листвы",
+   "evidenceOf": "лопастные листья из осевых воксельных ступеней, слои с полостями, палитра из света",
+   "exists": true,
+   "stats": {
+    "width": 1254,
+    "height": 1254,
+    "meanLuminance": 108.02,
+    "stdLuminance": 59.84,
+    "distinctColourBuckets": 4096,
+    "nonBlack": true,
+    "nonFlat": true
+   },
+   "valid": true,
+   "reason": ""
+  },
+  {
+   "state": "reference-bark",
+   "file": "LocalArchives/references/vegetation/REF-BARK-01.png",
+   "asset": "REF-BARK-01",
+   "viewMode": "reference image",
+   "material": "reference",
+   "purpose": "целевая фактура коры",
+   "evidenceOf": "продольные сегменты с фасками, приглушённые коричневые оттенки",
+   "exists": true,
+   "stats": {
+    "width": 1254,
+    "height": 1254,
+    "meanLuminance": 68.24,
+    "stdLuminance": 27.01,
+    "distinctColourBuckets": 401,
+    "nonBlack": true,
+    "nonFlat": true
+   },
+   "valid": true,
+   "reason": ""
+  }
+ ],
+ "required": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "notes": [
+  "Состояние D (игровая дистанция) пока не снято: кадр из лабораторного уровня получить не удалось.",
+  "Диагностические режимы BaseColor / WorldNormal / Wireframe доступны в редакторе (ListModes), но кадры этих режимов ещё не сняты."
+ ],
+ "verified": 6,
+ "invalid": [],
+ "missingStates": [
+  "D"
+ ],
+ "readyForGate": false,
+ "generatedAt": "2026-11-25T20:01:42.302Z"
+}

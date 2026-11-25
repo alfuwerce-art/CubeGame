@@ -35,6 +35,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { appendAudit, readState, updateState, writeState } from './lib/state.mjs';
 import { checkpointDir, configPath, repoRoot, normalizePath } from './lib/paths.mjs';
 import { evaluate, recordOutcome, retryKey } from './lib/policy.mjs';
@@ -123,8 +124,93 @@ async function main() {
   if (group === 'restore') return cmdRestore();
   if (group === 'verify' && action === 'protected') return cmdVerifyProtected(config, arg('record') === true);
   if (group === 'surface') return cmdSurface(action);
+  if (group === 'visual') return cmdVisual(action);
   if (group === 'report') return cmdReport();
   return fail('неизвестная команда. См. заголовок файла tools/harness/cg.mjs');
+}
+
+// ── visual infrastructure (CUBEGAME-DSH-VISION-01) ───────────────────────────
+async function cmdVisual(action) {
+  const vision = path.join(repoRoot, 'tools', 'harness', 'vision');
+  const readVision = (name) => {
+    const file = path.join(repoRoot, 'docs', 'agents', 'experience', 'vision', name);
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  };
+  if (action === 'registry') {
+    const { buildRegistry } = await import(pathToFileURL(path.join(vision, 'registry.mjs')).href);
+    const registry = buildRegistry();
+    out({ referenceCount: registry.referenceCount, references: registry.references.map((entry) => ({
+      id: entry.id, size: entry.size, status: entry.status, sha256: entry.sha256.slice(0, 12) })),
+    missing: registry.expectedButMissing.map((entry) => entry.id) });
+    return;
+  }
+  if (action === 'route') {
+    const route = readVision('session_route.json');
+    if (!route) return fail('нет session_route.json: запустите tools/harness/vision/session-route.mjs');
+    out({ route: route.route, records: route.records, imageBlocks: route.imageBlocks.length,
+      imageAttachments: route.imageAttachments.length, offloadedImages: route.offloadedImages,
+      contextShape: route.contextShape, note: 'лог сессии не хранит байты изображений; сами изображения — в хранилище вложений' });
+    return;
+  }
+  if (action === 'blind') {
+    const { execFileSync } = await import('node:child_process');
+    const mode = arg('score') === true ? '--score' : '';
+    const output = execFileSync(process.execPath, [path.join(vision, 'blind-suite.mjs'), mode].filter(Boolean),
+      { encoding: 'utf8' });
+    out(output.trim());
+    return;
+  }
+  if (action === 'reload') {
+    const { loadContext, reloadPlan } = await import(pathToFileURL(path.join(vision, 'persistence.mjs')).href);
+    out({ reload: reloadPlan(loadContext()), rule: 'ссылка на изображение не означает, что модель его видит' });
+    return;
+  }
+  if (action === 'context') {
+    const { loadContext, digest } = await import(pathToFileURL(path.join(vision, 'persistence.mjs')).href);
+    out(digest(loadContext()));
+    return;
+  }
+  if (action === 'plan') {
+    const { loadPlan, planSummary, savePlan, setStage } = await import(pathToFileURL(path.join(vision, 'completion.mjs')).href);
+    let plan = loadPlan();
+    const stageArg = arg('stage');
+    if (typeof stageArg === 'string' && stageArg.includes('=')) {
+      const [id, state] = stageArg.split('=');
+      plan = setStage(plan, id, state.toUpperCase(), String(arg('note', '')));
+      savePlan(plan);
+    }
+    out(planSummary(plan));
+    return;
+  }
+  if (action === 'gate') {
+    const [{ visualGate, loadPlan }, persistence, registryModule, diagnostics] = await Promise.all([
+      import(pathToFileURL(path.join(vision, 'completion.mjs')).href),
+      import(pathToFileURL(path.join(vision, 'persistence.mjs')).href),
+      import(pathToFileURL(path.join(vision, 'registry.mjs')).href),
+      import(pathToFileURL(path.join(vision, 'diagnostics.mjs')).href),
+    ]);
+    const gate = visualGate({
+      plan: loadPlan(),
+      blindResults: readVision('blind_results.json'),
+      criticRun: readVision('critic_run_01.json'),
+      registry: registryModule.buildRegistry(),
+      context: persistence.loadContext(),
+      diagnostics: diagnostics.loadEvidence(),
+    });
+    out(gate);
+    if (gate.status === 'BLOCKED') process.exitCode = 7;
+    return;
+  }
+  if (action === 'audit') {
+    const audit = readVision('dsh_image_path_audit.json');
+    if (!audit) return fail('нет dsh_image_path_audit.json: запустите tools/harness/vision/asar-audit.mjs');
+    const { findings, ...rest } = audit;
+    out({ ...rest, findingCount: findings.length,
+      imageCode: findings.filter((finding) => /read_image-tool|image-content-part|vision-capability/.test(finding.pattern))
+        .slice(0, 6).map((finding) => ({ pattern: finding.pattern, file: finding.file, hits: finding.hitCount })) });
+    return;
+  }
+  return fail('использование: cg visual registry|route|audit|blind|reload|context|plan|gate');
 }
 
 // ── surface infrastructure (CUBEGAME-DSH-HARDENING-02) ───────────────────────

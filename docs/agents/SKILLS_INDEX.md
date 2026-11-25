@@ -32,6 +32,7 @@ frontmatter. Провайдер `dsh-skill-filesystem` сканирует `<proj
 | материалы, карты, цветовое пространство | [`cubegame-ue-material-authoring`](../skills/cubegame-ue-material-authoring/SKILL.md) |
 | визуальные доказательства A–D, диагностика | [`cubegame-ue-visual-diagnostics`](../skills/cubegame-ue-visual-diagnostics/SKILL.md) |
 | сравнение стоимости, упрощение, Nanite | [`cubegame-ue-asset-optimization`](../skills/cubegame-ue-asset-optimization/SKILL.md) |
+| визуальный цикл: референс → кадр → критик → исправление | [`cubegame-visual-loop`](../skills/cubegame-visual-loop/SKILL.md) |
 
 Правило: один-три навыка на задачу, не весь каталог. Документацию открывать по ссылкам из
 навыка, а не целиком. Unity-навыки сохранены как источник наработок (D98) и не описывают
@@ -69,6 +70,10 @@ frontmatter. Провайдер `dsh-skill-filesystem` сканирует `<proj
   инфраструктура поверхности: реестр инструментов, выбор метода, валидаторы, гейт качества.
 - `node --test tools/harness/surface/surface.test.mjs` — 22 проверки, включая отрицательные
   контроли (нарисованный рельеф, схлопнутый силуэт, неверный sRGB, разорванный материал).
+- `node tools/harness/cg.mjs visual registry|route|audit|blind|reload|context|plan|gate` —
+  визуальный контур: реестр референсов, маршрут модели, слепой набор зрения, перезагрузка
+  изображений, контроллер завершения и визуальные ворота.
+- `node --test tools/harness/vision/vision.test.mjs` — 20 проверок визуального контура.
 - `node tools/harness/geometry/validate-mesh.mjs <obj> --json` — валидатор меша.
 - `node tools/harness/policy.test.mjs`-набор — `node --test tools/harness/policy.test.mjs`.
 - `node tools/harness/guard-activation-probe.mjs` — проверка, что слой контроля реально

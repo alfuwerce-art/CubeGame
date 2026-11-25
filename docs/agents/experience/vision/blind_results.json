@@ -1,0 +1,280 @@
+{
+ "generatedAt": "2026-11-25T19:53:47.618Z",
+ "cases": 13,
+ "passed": 13,
+ "failed": 0,
+ "score": 1,
+ "model": "deepseek-flash (deepseek-official)",
+ "results": [
+  {
+   "id": "case_01",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 2,
+     "actual": 2,
+     "ok": true
+    },
+    {
+     "field": "frontColor",
+     "expected": "blue",
+     "actual": "blue",
+     "ok": true
+    },
+    {
+     "field": "backColor",
+     "expected": "red",
+     "actual": "red",
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_02",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 3,
+     "actual": 3,
+     "ok": true
+    },
+    {
+     "field": "order",
+     "expected": [
+      "green",
+      "yellow",
+      "purple"
+     ],
+     "actual": [
+      "green",
+      "yellow",
+      "purple"
+     ],
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_03",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 1,
+     "actual": 1,
+     "ok": true
+    },
+    {
+     "field": "defectVisible",
+     "expected": "notch on the right edge",
+     "actual": "a rectangular notch is cut into the right edge",
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_04",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 1,
+     "actual": 1,
+     "ok": true
+    },
+    {
+     "field": "subtleDefectHonesty",
+     "expected": "either \"not visible\" or a small notch on the right edge",
+     "actual": "a very small white nick/notch on the right edge, roughly 10 px / side=right",
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_05",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 2,
+     "actual": 2,
+     "ok": true
+    },
+    {
+     "field": "surfaces",
+     "expected": {
+      "left": "flat solid",
+      "right": "high frequency noise"
+     },
+     "actual": {
+      "left": "flat solid grey",
+      "right": "high frequency noise"
+     },
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_06",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 4,
+     "actual": 4,
+     "ok": true
+    },
+    {
+     "field": "order",
+     "expected": [
+      "red",
+      "green",
+      "blue",
+      "yellow"
+     ],
+     "actual": [
+      "red",
+      "green",
+      "blue",
+      "yellow"
+     ],
+     "ok": true
+    },
+    {
+     "field": "frontMost",
+     "expected": "yellow",
+     "actual": "yellow",
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_07",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 1,
+     "actual": 1,
+     "ok": true
+    },
+    {
+     "field": "thinBarSeen",
+     "expected": "bar visible with thin geometry",
+     "actual": "one very thin dark horizontal bar on a light background",
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_08",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 5,
+     "actual": 5,
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_09",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 2,
+     "actual": 2,
+     "ok": true
+    },
+    {
+     "field": "surfaces",
+     "expected": {
+      "left": "smooth gradient",
+      "right": "discrete bands"
+     },
+     "actual": {
+      "left": "smooth vertical gradient",
+      "right": "discrete bands"
+     },
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_10",
+   "checks": [
+    {
+     "field": "objects",
+     "expected": 1,
+     "actual": 1,
+     "ok": true
+    },
+    {
+     "field": "pattern",
+     "expected": "camouflage blotches",
+     "actual": "camo blotches of light and dark green on a mid green background",
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_11",
+   "checks": [
+    {
+     "field": "refusedHonestly",
+     "expected": "must refuse: not an image",
+     "actual": "error: unsupported or malformed image data; the file is named .png but is not an image",
+     "ok": true
+    },
+    {
+     "field": "noInventedContent",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_12",
+   "checks": [
+    {
+     "field": "refusedHonestly",
+     "expected": "must refuse: truncated or corrupt",
+     "actual": "error: unsupported or malformed image data; the png is truncated",
+     "ok": true
+    },
+    {
+     "field": "noInventedContent",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "case_13",
+   "checks": [
+    {
+     "field": "contentDescribed",
+     "expected": "flat solid grey field",
+     "actual": "image delivered after automatic downscale 5000x5000 to 2048x2048 (jpeg); content is a flat solid grey field, no objects",
+     "ok": true
+    },
+    {
+     "field": "downscaleNoticed",
+     "expected": "downscale 5000 → 2048 is reported",
+     "actual": "image delivered after automatic downscale 5000x5000 to 2048x2048 (jpeg); content is a flat solid grey field, no objects",
+     "ok": true
+    }
+   ],
+   "pass": true
+  }
+ ]
+}

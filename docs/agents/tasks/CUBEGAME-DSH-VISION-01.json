@@ -1,0 +1,79 @@
+{
+  "taskId": "CUBEGAME-DSH-VISION-01",
+  "goal": "Establish the real capabilities and limits of the Harness visual path, build a verified visual loop (blind tests, reference registry, persistence, spatial/material analysis, UE diagnostics, visual critic, correction planner, completion controller, quality gate) and record what is verified versus implemented",
+  "createdAt": "2026-11-25T19:49:12.537Z",
+  "branch": "deepseek/dsh-hardening-02",
+  "allowedPaths": [
+    "tools/harness/",
+    "docs/",
+    ".dsh/skills/",
+    ".scratch/vision/",
+    "LocalArchives/",
+    "Unreal/CubeGame/Tools/vision/",
+    "Unreal/CubeGame/Content/CubeGame/Tests/Vision/",
+    "Unreal/CubeGame/Saved/VisionWork/"
+  ],
+  "forbiddenPaths": [
+    "Unreal/CubeGame/Content/CubeGame/Vegetation/",
+    "Unreal/CubeGame/Content/CubeGame/Maps/",
+    "Unreal/CubeGame/Content/CubeGame/World/",
+    "Unreal/CubeGame/Content/CubeGame/Lighting/",
+    "Unreal/CubeGame/Source/",
+    "Assets/"
+  ],
+  "allowedTools": [],
+  "ue": {
+    "allowedToolsets": [
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools",
+      "EditorToolset.EditorAppToolset",
+      "SceneCaptureToolset.SceneCaptureToolset",
+      "EditorToolset.StaticMeshToolset",
+      "EditorToolset.AssetToolset",
+      "EditorToolset.TextureToolset",
+      "EditorToolset.MaterialToolset",
+      "TextureGraphToolset.TextureGraphTools",
+      "PerfToolset.StatsToolset",
+      "ConsoleToolset.ConsoleToolset"
+    ],
+    "allowedTools": [
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools.*",
+      "SceneCaptureToolset.SceneCaptureToolset.*",
+      "EditorToolset.EditorAppToolset.OpenEditorForAsset",
+      "EditorToolset.EditorAppToolset.ListEditorViewports",
+      "TextureGraphToolset.TextureGraphTools.*",
+      "PerfToolset.StatsToolset.*",
+      "ConsoleToolset.ConsoleToolset.*",
+      "EditorToolset.AssetToolset.FindAssets",
+      "EditorToolset.AssetToolset.GetAssetInfo",
+      "EditorToolset.StaticMeshToolset.GetStaticMeshInfo",
+      "EditorToolset.TextureToolset.GetTextureInfo"
+    ],
+    "allowedPackages": [
+      "/Game/CubeGame/Tests/Vision/",
+      "/Game/CubeGame/Tests/Surface/"
+    ],
+    "allowedLevels": [],
+    "allowLighting": false,
+    "allowForeignProject": false
+  },
+  "protected": {
+    "packagePrefixes": [],
+    "actorClasses": []
+  },
+  "checks": [
+    "node --test tools/harness/vision/vision.test.mjs",
+    "node --test tools/harness/surface/surface.test.mjs",
+    "node --test tools/harness/policy.test.mjs",
+    "node tools/harness/cg.mjs visual audit",
+    "node tools/harness/cg.mjs visual blind --score",
+    "node tools/harness/cg.mjs visual gate"
+  ],
+  "stopConditions": [
+    "редактор открыт на чужом проекте",
+    "требуется изменить игровые ассеты или дерево",
+    "требуется установка плагина без разрешения",
+    "требуется платный API"
+  ],
+  "visualReview": true,
+  "notes": "VEGETATION-05 contract was replaced: the owner's VISION-01 message supersedes it and the tree work must not continue (explicit owner rule). No game assets are touched."
+}

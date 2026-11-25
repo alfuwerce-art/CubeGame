@@ -1,0 +1,112 @@
+{
+ "taskId": "CUBEGAME-DSH-VISION-01",
+ "createdAt": "2026-11-25T19:59:20.814Z",
+ "stages": [
+  {
+   "id": "references",
+   "title": "актуальные референсы получены и проверены",
+   "mandatory": true,
+   "state": "PASS",
+   "note": "",
+   "attempts": 0,
+   "strategy": "",
+   "updatedAt": "2026-11-25T19:59:20.815Z"
+  },
+  {
+   "id": "capability",
+   "title": "возможности зрения проверены слепым тестом",
+   "mandatory": true,
+   "state": "PASS",
+   "note": "",
+   "attempts": 0,
+   "strategy": "",
+   "startedAt": "2026-11-25T19:59:20.815Z",
+   "updatedAt": "2026-11-25T19:59:20.891Z"
+  },
+  {
+   "id": "method",
+   "title": "метод реализации выбран по измеренной причине",
+   "mandatory": true,
+   "state": "PASS",
+   "note": "",
+   "attempts": 0,
+   "strategy": "",
+   "startedAt": "2026-11-25T19:59:20.892Z",
+   "updatedAt": "2026-11-25T19:59:20.966Z"
+  },
+  {
+   "id": "sample",
+   "title": "изолированный контрольный образец создан",
+   "mandatory": true,
+   "state": "PASS",
+   "note": "",
+   "attempts": 0,
+   "strategy": "",
+   "startedAt": "2026-11-25T19:59:20.966Z",
+   "updatedAt": "2026-11-25T19:59:21.050Z"
+  },
+  {
+   "id": "evidence",
+   "title": "фактические визуальные данные получены (кадры)",
+   "mandatory": true,
+   "state": "PASS",
+   "note": "",
+   "attempts": 0,
+   "strategy": "",
+   "startedAt": "2026-11-25T19:59:21.051Z",
+   "updatedAt": "2026-11-25T19:59:21.410Z"
+  },
+  {
+   "id": "critic",
+   "title": "независимая визуальная оценка выполнена",
+   "mandatory": true,
+   "state": "PASS",
+   "note": "",
+   "attempts": 0,
+   "strategy": "",
+   "startedAt": "2026-11-25T19:59:21.411Z",
+   "updatedAt": "2026-11-25T19:59:21.499Z"
+  },
+  {
+   "id": "defects",
+   "title": "дефекты зафиксированы с причинами",
+   "mandatory": true,
+   "state": "PASS",
+   "note": "",
+   "attempts": 0,
+   "strategy": "",
+   "startedAt": "2026-11-25T19:59:21.501Z",
+   "updatedAt": "2026-11-25T19:59:21.593Z"
+  },
+  {
+   "id": "correction",
+   "title": "локальное исправление выполнено и проверено",
+   "mandatory": true,
+   "state": "IN_PROGRESS",
+   "note": "",
+   "attempts": 0,
+   "strategy": "",
+   "startedAt": "2026-11-25T19:59:21.594Z",
+   "updatedAt": "2026-11-25T19:59:21.685Z"
+  },
+  {
+   "id": "improvement",
+   "title": "улучшение подтверждено повторной оценкой",
+   "mandatory": true,
+   "state": "FAIL",
+   "note": "",
+   "attempts": 0,
+   "strategy": "",
+   "updatedAt": "2026-11-25T19:59:21.785Z"
+  },
+  {
+   "id": "gate",
+   "title": "финальный визуальный гейт пройден",
+   "mandatory": true,
+   "state": "PENDING",
+   "note": "",
+   "attempts": 0,
+   "strategy": ""
+  }
+ ]
+}
