@@ -219,3 +219,10 @@ Unreal/CubeGame/*.VC.db
 Unreal/CubeGame/*.VC.opendb
 Unreal/CubeGame/Plugins/*/Binaries/
 Unreal/CubeGame/Plugins/*/Intermediate/
+
+# --- CubeGame harness runtime state (CUBEGAME-DSH-HARDENING-01) ---
+# Local volatile state of the DSH guard: task contract, UE snapshot, retry budgets,
+# checkpoints, audit log. Rules and templates are versioned in .dsh/guard.config.json.
+.dsh/state/
+.scratch/
+

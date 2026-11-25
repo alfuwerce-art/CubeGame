@@ -190,6 +190,18 @@
               deny:
                 - rogalik_env_check
                 - rogalik_pixel_pipeline
+          # CubeGame operations gate (CUBEGAME-DSH-HARDENING-01). Runs on the native
+          # interception seams of this DSH version:
+          #   tools/pre-execute — deny before dispatch (task scope, UE project,
+          #   protected scenes, stop mode, retry budget);
+          #   ctx.tools.guard() — monotonic fail-closed check on UE mutations;
+          #   tools/post-execute — records outcomes for the retry budget;
+          #   agent/pre-step — reads the owner's newest instruction at each step
+          #   boundary, so "остановись" takes effect for the next tool call.
+          # Rules come from `D:\Projects\CubeGame\.dsh\guard.config.json`; runtime
+          # state from `.dsh\state\`. Without them the gate still refuses UE changes.
+          - id: cubegame-enforce
+            name: '@local/cubegame-dev-preset/enforce'
           - id: tool-plugin-manager
             name: '@deepseek-ai/dsh-plugin-manager/tools'
             disabled: true

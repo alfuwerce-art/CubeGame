@@ -1,0 +1,102 @@
+{
+  "$comment": "CubeGame harness guard configuration (CUBEGAME-DSH-HARDENING-01). Versioned: these are reviewed project rules, not local user data. Volatile runtime state lives in .dsh/state/ and is not committed.",
+  "version": 1,
+  "workspace": "D:\\Projects\\CubeGame",
+  "ue": {
+    "$comment": "The playable project is the git-tracked UE 5.9 project (D98). The other project on this machine (D:\\CubeGame) runs parallel character work and is foreign to this preset.",
+    "project": "D:\\Projects\\CubeGame\\Unreal\\CubeGame\\CubeGame.uproject",
+    "projectRoot": "D:\\Projects\\CubeGame\\Unreal\\CubeGame",
+    "engineVersionFile": "D:\\Epic Games\\UE_5.9\\Engine\\Build\\Build.version",
+    "expectedEngine": { "major": 5, "minor": 9 },
+    "mcpUrl": "http://127.0.0.1:8000/mcp",
+    "foreignProjects": ["D:\\CubeGame"],
+    "readOnlyProjects": ["D:\\Games\\Cube world"]
+  },
+  "protected": {
+    "$comment": "Never mutated by an asset task. Package prefixes are matched against every /Game/... string in tool arguments; actor classes against actor/object tool calls. Exception: a level listed in ue.allowedLevels for the active contract, and only for the properties the contract explicitly allows.",
+    "packagePrefixes": [
+      "/Game/ThirdPerson/",
+      "/Game/Variant_Combat/",
+      "/Game/Variant_Platforming/",
+      "/Game/Variant_SideScrolling/",
+      "/Game/Characters/",
+      "/Game/ElfRanger",
+      "/Game/ElfFemaleBase",
+      "/Game/Input/",
+      "/Game/LevelPrototyping/",
+      "/Game/CubeGame/Maps/",
+      "/Game/CubeGame/World/",
+      "/Game/CubeGame/Lighting/"
+    ],
+    "actorClasses": [
+      "DirectionalLight",
+      "PointLight",
+      "SpotLight",
+      "RectLight",
+      "SkyLight",
+      "SkyAtmosphere",
+      "ExponentialHeightFog",
+      "VolumetricCloud",
+      "SkySphere",
+      "PostProcessVolume",
+      "WorldSettings"
+    ],
+    "propertyHints": [
+      "exposure",
+      "Exposure",
+      "lighting",
+      "Lighting",
+      "lumen",
+      "Lumen",
+      "sky",
+      "Sky",
+      "defaultEngine",
+      "DefaultEngine",
+      "rendererSettings",
+      "RendererSettings"
+    ]
+  },
+  "ueToolsets": {
+    "$comment": "Classification for the single indirect MCP surface (call_tool). Read-only by name is not enough: default is deny, and a contract must allow a toolset explicitly. `execute` covers arbitrary-code and shell-like toolsets.",
+    "readNamePattern": "^(Get|List|Is|Find|Trace|Describe|Search|Diff|Read|Screen|World|GetDocked)",
+    "executeToolsets": [
+      "editor_toolset.toolsets.python_scripting.PythonScriptingTools",
+      "FileSystemToolset.FileSystemToolset",
+      "ConsoleToolset.ConsoleToolset",
+      "PluginToolset.PluginToolset",
+      "ConfigSettingsToolset.ConfigSettingsToolset",
+      "LiveCodingToolset.LiveCodingToolset",
+      "FabToolset.FabToolset",
+      "MediaToolset.MediaToolset",
+      "CheatsToolset.CheatsToolset",
+      "InputToolset.InputToolset"
+    ],
+    "alwaysDeniedTools": [
+      "EditorToolset.EditorAppToolset.ExitEditor",
+      "EditorToolset.LevelToolset.LoadLevel",
+      "EditorToolset.LevelToolset.CreateLevel",
+      "EditorToolset.LevelToolset.RemoveFromScene",
+      "EditorToolset.LevelToolset.ReplaceActorsWithClass",
+      "EditorToolset.LevelToolset.ReplaceActorsWithAsset"
+    ]
+  },
+  "budgets": {
+    "$comment": "Auxiliary-operation budgets (ETAP 8). Not a development time limit for the main task.",
+    "identicalFailureLimit": 2,
+    "primaryDiagnosticsSeconds": 300,
+    "alternativeMethodSeconds": 600,
+    "ueSnapshotMaxAgeSeconds": 45
+  },
+  "stop": {
+    "$comment": "Deterministic owner phrases that switch the environment to stop mode at the next step boundary. Anchored at the start of a message line to avoid matching quoted task text. No \\b: JavaScript word boundaries are ASCII-only and never match after a Cyrillic letter.",
+    "patterns": [
+      "^\\s*стоп(?![а-яa-z])",
+      "^\\s*stop(?![a-z])",
+      "^\\s*остановись",
+      "^\\s*больше ничего не делай",
+      "^\\s*не снимай",
+      "^\\s*ничего не делай"
+    ],
+    "allowWhileStopped": ["skill", "todo_write", "ask_user_question", "present", "get_goal", "update_goal"]
+  }
+}

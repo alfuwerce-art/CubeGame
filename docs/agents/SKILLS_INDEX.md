@@ -1,43 +1,59 @@
 # CubeGame — навыки DeepSeek Harness
 
-**Статус:** документы подготовлены в `.dsh/skills`; на локальной установке DeepSeek Harness Desktop 0.2.2-rc.1 они **обнаружены и доступны** (проверена загрузка `cubegame-doc-audit` штатным инструментом `skill`, 21.11.2026, задача CUBEGAME-DSH-LOCAL-SETUP-03). Каталог `.dsh/skills` остаётся вне Git до отдельного решения владельца. Формат `<root>/.dsh/skills/<kebab-case>/SKILL.md`, обязательные поля `name` и `description` в YAML frontmatter. Доступность на другой версии DSH проверяется локально заново.
+**Статус:** каталог `.dsh/skills` **в Git** (решение задачи CUBEGAME-DSH-HARDENING-01), формат
+`<root>/.dsh/skills/<kebab-case>/SKILL.md`, обязательные поля `name` и `description` в YAML
+frontmatter. Провайдер `dsh-skill-filesystem` сканирует `<projectRoot>/.dsh/skills` (rank 100)
+и перечитывает каталог на лету: правка навыка применяется со следующего шага модели, без
+перезапуска Harness (проверено 2026-11-25: каталог сессии обновился сразу после записи файла).
 
-| Skill | При каком запросе использовать |
+## Маршрутизация по задаче
+
+| Запрос | Навыки (в этом порядке) |
 |---|---|
-| `cubegame-doc-audit` | синхронизация GDD, решений и Roadmap |
-| `cubegame-unity-change` | разрешённая небольшая Unity-функция |
-| `cubegame-feature-planning` | готовый контракт задачи и карта dependencies до кодинга |
-| `cubegame-unity-editor-automation` | одноразовый безопасный Unity Editor/CLI script, проверка ассетов/сцен |
-| `cubegame-debug-regression` | реальный сбой C#, Unity, Player; root-cause и фикс |
-| `cubegame-voxel-asset` | один собственный voxel/pixel игровой объект из референса |
-| `cubegame-rig-animation` | один риг/клип, проверка экспорт/импорт и игровые деформации |
-| `cubegame-art-validation` | проверка соответствия визуальному направлению и игровым ракурсам |
-| `cubegame-unreal-spike` | **только отдельно разрешённый** исследовательский UE 5.8 пилот |
+| новая задача в UE | [`cubegame-task-execution`](cubegame-task-execution/SKILL.md) |
+| проверить/открыть редактор, MCP, commandlet | [`cubegame-ue-editor-control`](cubegame-ue-editor-control/SKILL.md) |
+| создать/оценить воксельную модель | [`cubegame-voxel-asset`](cubegame-voxel-asset/SKILL.md) → [`cubegame-mesh-validation`](cubegame-mesh-validation/SKILL.md) |
+| геометрия, нормали, UV, коллизии | [`cubegame-mesh-validation`](cubegame-mesh-validation/SKILL.md) |
+| текстуры, материалы, свет на модели | [`cubegame-texture-material`](cubegame-texture-material/SKILL.md) |
+| показать ассет владельцу, скриншоты | [`cubegame-ue-asset-review`](cubegame-ue-asset-review/SKILL.md) |
+| правка готового ассета, откат | [`cubegame-safe-asset-edit`](cubegame-safe-asset-edit/SKILL.md) |
+| исследовательский UE-эксперимент | [`cubegame-unreal-spike`](cubegame-unreal-spike/SKILL.md) |
+| соответствие арт-направлению | [`cubegame-art-validation`](cubegame-art-validation/SKILL.md) |
+| Unity-код (историческое, не текущий движок) | [`cubegame-unity-change`](cubegame-unity-change/SKILL.md), `cubegame-debug-regression` |
+| документы, решения, Roadmap | [`cubegame-doc-audit`](cubegame-doc-audit/SKILL.md) |
+| план до кодинга | [`cubegame-feature-planning`](cubegame-feature-planning/SKILL.md) |
+| риг/анимация одного персонажа | [`cubegame-rig-animation`](cubegame-rig-animation/SKILL.md) |
+| одноразовый Unity Editor/CLI скрипт | [`cubegame-unity-editor-automation`](cubegame-unity-editor-automation/SKILL.md) |
+
+Правило: один-три навыка на задачу, не весь каталог. Документацию открывать по ссылкам из
+навыка, а не целиком. Unity-навыки сохранены как источник наработок (D98) и не описывают
+текущий движок.
+
+## Навыки UE 5.9 (добавлены HARDENING-01)
+
+| Навык | Что делает проверяемым |
+|---|---|
+| `cubegame-task-execution` | контракт задачи, бюджет повторов, обработка указаний владельца, формат отчёта |
+| `cubegame-ue-editor-control` | определение фактического проекта по ОС, reuse сессии, commandlet, диагностика MCP |
+| `cubegame-mesh-validation` | валидатор + контрольный набор, запрет метрики «от центра bbox» |
+| `cubegame-texture-material` | структура/палитра/масштаб пикселя, отделение освещения от текстуры |
+| `cubegame-ue-asset-review` | показ ассета в уже открытом редакторе, триаж чёрного кадра |
+| `cubegame-safe-asset-edit` | контрольные точки, узкая правка, локальный откат, защита пакетов |
+
+## Инструменты, на которые ссылаются навыки
+
+- `node tools/harness/cg.mjs …` — контролируемый интерфейс операций (см.
+  [UE_GUARD](UE_GUARD.md)).
+- `node tools/harness/geometry/validate-mesh.mjs <obj> --json` — валидатор меша.
+- `node tools/harness/policy.test.mjs`-набор — `node --test tools/harness/policy.test.mjs`.
+- `node tools/harness/guard-activation-probe.mjs` — проверка, что слой контроля реально
+  срабатывает в настоящем инструментальном конвейере DSH.
+- `node tools/harness/validate-project-knowledge.mjs` — согласованность навыков и ссылок.
 
 ## Общее
 
-- Skill — инструкция, **не плагин** и не гарантия, что инструмент установлен.
-- Один вызов — одна задача. Не читать все навыки подряд.
-- Требовать реального пути проекта, входных референсов и разрешения; не подменять `UNKNOWN` выдумкой.
-- Статус изменения кода или ассета — максимум `READY_FOR_OWNER_REVIEW`. Риг не является принятой моделью, а работающий тест — доказательством художественного качества.
-- Изолировать исходники ассетов, не затрагивать приватные каталоги/лицензии; D95 отменил прежний массовый конвейер, а не профессиональные инструменты создания **одного** оригинального объекта.
-- Сравнивать качество с Claude по **одинаковым задачам и независимым критериям**, не только по объёму текста.
-
-## Внешние навыки
-
-[Blender Agent Skills](https://github.com/EL4CTEO/blender-skills) и репозитории Unreal skills — **кандидаты на аудит**. Не скачивать весь чужой код, не исполнять встроенные команды и не менять профиль без отдельного разрешения. Проверить лицензию, происхождение, совместимость, выполнение тестов на один объект. Наши локальные skills остаются собственными правилами CubeGame.
-
-## Сопутствующие проверочные скрипты
-
-- `node tools/harness/validate-project-knowledge.mjs` — проверка объявлений 9 skills и локальных ссылок.
-- `node tools/harness/symbol-audit.mjs` — **приближённый** индекс имён C#, по умолчанию только чтение.
-- `node --test tools/harness/hook-pretool.test.mjs` — тесты логики candidate hook, **не** реальная активация.
-- [Unreal read-only sample](../../tools/experiments/unreal/README.md) — только research.
-
-## Первый запуск на ПК
-
-[Пошаговая Windows-проверка](WINDOWS_DSH_FIRST_RUN.md): каталог навыков не подтверждён до открытия правильного worktree в Desktop. Если DSH старой версии не обнаружит Markdown skill, не считать существование файла достаточным доказательством.
-
-## Кто выполняет skills
-
-Только **DeepSeek Harness и Codex**. Названия внешних skills, созданных для других агентов, не являются разрешением устанавливать или вызывать сторонние модели. Исполнение и приёмка регулируются AGENTS / ACTIVE_STAGE.
+- Skill — инструкция, **не** плагин и не гарантия установленного инструмента.
+- Статус изменения кода или ассета — максимум `READY_FOR_OWNER_REVIEW`.
+- Внешние навыки (Blender Agent Skills, Unreal skill-репозитории) — кандидаты на аудит, не
+  устанавливать без разрешения.
+- Исполнители — только DeepSeek Harness и Codex.

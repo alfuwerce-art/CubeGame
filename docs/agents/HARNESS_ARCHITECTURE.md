@@ -48,6 +48,31 @@
 - DSH skill provider: https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md .
 - DSH Claude hook bridge: https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/hooks/hooks-claude-code/src/index.ts . У bridge конфиг может быть process-wide и не обнаруживается автоматически по проекту.
 
+## 6a. Реализовано в CUBEGAME-DSH-HARDENING-01 (2026-11-25)
+
+Ниже — факты о фактически установленной версии DSH 0.2.2-rc.1, а не предположения, и то,
+что уже подключено к пресету `cubegame-dev`. Подробности и пределы: [UE_GUARD](UE_GUARD.md).
+
+- **Хуков-файлов в этой версии нет.** `PreToolUse`/`PostToolUse`, `hooks.json`, поле
+  `hooks` в профиле отсутствуют; пакеты-мосты `dsh-hooks-claude-code`/`-codex` не
+  установлены. Поэтому `.dsh/hooks.example.json` остаётся неактивным образцом, а реальный
+  pre-tool контроль реализован Cordis-плагином пресета.
+- **Нативные точки перехвата** (`@deepseek-ai/dsh-tools`): `tools/pre-execute`
+  (allow/deny/ask/cancel), `ctx.tools.guard()` (монотонный синхронный запрет),
+  `tools/execute`, `tools/post-execute`, `tools/result`, `ctx.tools.restrict()`, а также
+  `agent/pre-step` для указаний владельца на границе шага.
+- **Что подключено к пресету:** `cubegame-tool-guard` (скрытие чужих инструментов) и
+  `cubegame-enforce` (область задачи, проект UE, защищённые сцены, остановка, бюджет
+  повторов, журнал решений).
+- **Правила и состояние:** `.dsh/guard.config.json` (версионируется) и `.dsh/state/`
+  (локально, вне Git). Контракты задач — `docs/agents/tasks/`.
+- **Навыки** читаются из `<projectRoot>/.dsh/skills` (rank 100) и перечитываются на лету:
+  добавление навыка видно со следующего шага без перезапуска Harness (проверено).
+- **Ограничения:** отмена выполняющегося вызова кооперативная (мгновенной остановки нет);
+  аргументы вызова нельзя переписать в `tools/pre-execute`; sandbox-режим
+  (`danger-full-access`) — решение владельца D97, слой контроля его не меняет и не
+  является изоляцией ОС.
+
 ## 7. Развитие системы по трём видео (D96)
 
 - [Сравнение и исходные подходы](AI_WORKFLOW_COMPARISON.md): Concept → GDD → Art → Architecture → Roadmap; сохранение контекста через Git, не через многократное копирование промпта.

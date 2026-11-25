@@ -1,0 +1,411 @@
+#!/usr/bin/env node
+/**
+ * cg — the CubeGame controlled operations interface.
+ *
+ * Why a CLI on top of the DSH hooks: the native gate decides allow/deny for tool
+ * calls, but it cannot produce UE *facts* (which project the editor has open) nor keep
+ * local state (task contract, checkpoints, retry budgets) that survives compaction and
+ * a Harness restart. `cg` owns that half, and every mutating UE operation the agent
+ * performs through this interface is re-checked by the same `evaluate()` the plugin
+ * runs — one rule set, two entry points.
+ *
+ * Verbs:
+ *   cg state                      compact digest of task state (safe to paste back)
+ *   cg task start --json <file>   activate a task contract
+ *   cg task show                  print the active contract
+ *   cg task end                   clear the active contract
+ *   cg ue status [--deep]         probe the running editor and update the snapshot
+ *   cg mcp call --toolset A --tool B [--args '<json>'] [--dry-run] [--wait]
+ *   cg stop --reason <text>       enable stop mode (owner instruction)
+ *   cg resume                     clear stop mode
+ *   cg override --text <text>     record an owner instruction through the plugin path
+ *   cg retry list | cg retry grant --tool <name> --args <json> --hypothesis <text>
+ *   cg snapshot asset --path <p> [--note <text>]
+ *   cg restore --checkpoint <id>
+ *   cg verify protected --record | --check
+ *   cg report                     counters, denials, checkpoints
+ */
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { appendAudit, readState, updateState, writeState } from './lib/state.mjs';
+import { checkpointDir, configPath, repoRoot, normalizePath } from './lib/paths.mjs';
+import { evaluate, recordOutcome, retryKey } from './lib/policy.mjs';
+import { makeContract, saveContractFile, validateContract } from './lib/task-contract.mjs';
+import { probeUe } from './lib/ue-process.mjs';
+import { createMcpClient } from './lib/mcp-client.mjs';
+
+const out = (value) => console.log(typeof value === 'string' ? value : JSON.stringify(value, null, 1));
+const fail = (message, code = 1) => {
+  console.error(`cg: ${message}`);
+  process.exit(code);
+};
+
+function loadConfig() {
+  try {
+    return JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  } catch (error) {
+    fail(`не удалось прочитать ${configPath}: ${error.message}`, 3);
+  }
+}
+
+function arg(name, fallback = undefined) {
+  const index = process.argv.indexOf(`--${name}`);
+  if (index < 0) return fallback;
+  const value = process.argv[index + 1];
+  return value === undefined || value.startsWith('--') ? true : value;
+}
+
+function readJsonFile(file) {
+  // PowerShell's `Set-Content -Encoding utf8` writes a BOM; JSON.parse rejects it.
+  const text = fs.readFileSync(path.resolve(repoRoot, file), 'utf8').replace(/^\uFEFF/, '');
+  return JSON.parse(text);
+}
+
+function readJsonArg(name) {
+  const fileArg = arg('args-file') ?? arg(`${name}-file`);
+  if (fileArg !== undefined && fileArg !== true) return readJsonFile(String(fileArg));
+  const value = arg(name);
+  if (value === undefined) return {};
+  if (value === true) fail(`--${name} требует значение или --${name}-file <file.json>`);
+  if (value.startsWith('@')) return readJsonFile(value.slice(1));
+  if (fs.existsSync(path.resolve(repoRoot, value))) return readJsonFile(value);
+  try {
+    return JSON.parse(value);
+  } catch (error) {
+    fail(
+      `не удалось разобрать --${name}: ${error.message}. ` +
+        'В PowerShell кавычки съедаются — передайте файл: --args-file .scratch/args.json',
+    );
+  }
+}
+
+async function main() {
+  const [group, action] = process.argv.slice(2);
+  const config = loadConfig();
+
+  if (group === 'state') return cmdState();
+
+  if (group === 'task') {
+    if (action === 'start') return cmdTaskStart(config);
+    if (action === 'show') return cmdTaskShow();
+    if (action === 'end') {
+      const state = updateState((s) => {
+        s.contract = null;
+      });
+      return out({ ok: true, contract: state.contract });
+    }
+    return fail('использование: cg task start --json <file> | show | end');
+  }
+
+  if (group === 'ue' && action === 'status') return cmdUeStatus(config);
+
+  if (group === 'mcp' && action === 'call') return cmdMcpCall(config);
+
+  if (group === 'stop') return cmdStop();
+  if (group === 'resume') return cmdResume();
+  if (group === 'override') return cmdOverride(config);
+  if (group === 'retry') return cmdRetry(config, action);
+  if (group === 'snapshot' && action === 'asset') return cmdSnapshot();
+  if (group === 'restore') return cmdRestore();
+  if (group === 'verify' && action === 'protected') return cmdVerifyProtected(config, arg('record') === true);
+  if (group === 'report') return cmdReport();
+  return fail('неизвестная команда. См. заголовок файла tools/harness/cg.mjs');
+}
+
+// ── state ─────────────────────────────────────────────────────────────────────
+function cmdState() {
+  const state = readState();
+  out({
+    contract: state.contract ? { taskId: state.contract.taskId, goal: state.contract.goal, allowedPaths: state.contract.allowedPaths, ue: state.contract.ue } : null,
+    owner: state.owner,
+    stop: state.stop,
+    ue: {
+      at: state.ue?.at ?? null,
+      project: state.ue?.project ?? null,
+      matchesPinned: state.ue?.matchesPinned ?? false,
+      level: state.ue?.level ?? null,
+      engine: state.ue?.engine?.version ?? null,
+      error: state.ue?.error ?? '',
+    },
+    counters: state.counters,
+    lastDenials: (state.denials ?? []).slice(-5),
+  });
+}
+
+// ── task contract ─────────────────────────────────────────────────────────────
+function cmdTaskStart(config) {
+  const input = readJsonArg('json');
+  const contract = makeContract(input);
+  const problems = validateContract(contract);
+  if (problems.length > 0) fail(`контракт не принят: ${problems.join('; ')}`);
+  if (!contract.branch) contract.branch = currentBranch();
+  const state = updateState((s) => {
+    s.contract = contract;
+    s.denials = [];
+  });
+  const file = saveContractFile(contract);
+  appendAudit({ kind: 'task-start', taskId: contract.taskId, file });
+  out({
+    ok: true,
+    taskId: contract.taskId,
+    contractFile: path.relative(repoRoot, file),
+    pinnedProject: config.ue.project,
+    allowedPaths: state.contract.allowedPaths,
+    ue: state.contract.ue,
+  });
+}
+
+function cmdTaskShow() {
+  const state = readState();
+  if (!state.contract) return out({ contract: null });
+  out(state.contract);
+}
+
+function currentBranch() {
+  try {
+    return fs
+      .readFileSync(path.join(repoRoot, '.git', 'HEAD'), 'utf8')
+      .trim()
+      .replace('ref: refs/heads/', '');
+  } catch {
+    return '';
+  }
+}
+
+// ── UE status ─────────────────────────────────────────────────────────────────
+async function cmdUeStatus(config) {
+  const snapshot = await probeUe(config, { deep: arg('deep') === true });
+  updateState((s) => {
+    s.ue = snapshot;
+  });
+  out({
+    pinnedProject: snapshot.pinnedProject,
+    connectedProject: snapshot.project,
+    matchesPinned: snapshot.matchesPinned,
+    foreignProject: snapshot.foreignProject,
+    mcpPid: snapshot.mcpPid,
+    engine: snapshot.engine?.version ?? null,
+    level: snapshot.level,
+    editors: snapshot.editors.map((entry) => ({ pid: entry.pid, uproject: entry.uproject })),
+    error: snapshot.error,
+    verdict: snapshot.matchesPinned ? 'OK: подключён основной проект' : 'BLOCKED: изменяющие операции UE запрещены',
+  });
+}
+
+// ── guarded MCP call ──────────────────────────────────────────────────────────
+async function cmdMcpCall(config) {
+  const toolset = arg('toolset');
+  const tool = arg('tool');
+  if (!toolset || !tool) fail('использование: cg mcp call --toolset <Toolset> --tool <Tool> [--args json]');
+  const args = readJsonArg('args');
+  const state = readState();
+  const call = { tool: 'mcp__unreal__call_tool', args: { toolset_name: toolset, tool_name: tool, arguments: args } };
+
+  const decision = evaluate(call, { config, state });
+  if (decision.decision === 'deny') {
+    updateState((s) => {
+      s.counters = { ...(s.counters ?? {}), blocked: (s.counters?.blocked ?? 0) + 1 };
+      s.denials = [...(s.denials ?? []), { at: new Date().toISOString(), tool: `${toolset}.${tool}`, kind: decision.kind, reason: decision.reason }].slice(-50);
+    });
+    appendAudit({ kind: 'deny', source: 'cg', tool: `${toolset}.${tool}`, rule: decision.kind, reason: decision.reason });
+    out({ blocked: true, rule: decision.kind, reason: decision.reason });
+    process.exitCode = 4;
+    return;
+  }
+  if (arg('dry-run') === true) return out({ blocked: false, rule: decision.kind, dryRun: true });
+
+  const client = createMcpClient({ url: config.ue.mcpUrl, clientName: 'cubegame-cg' });
+  try {
+    const result = await client.callTool('call_tool', { toolset_name: toolset, tool_name: tool, arguments: args });
+    updateState((s) => recordOutcome(s, call, false));
+    appendAudit({ kind: 'ue-call', tool: `${toolset}.${tool}`, ok: true });
+    out(result);
+  } catch (error) {
+    updateState((s) => recordOutcome(s, call, true));
+    appendAudit({ kind: 'ue-call', tool: `${toolset}.${tool}`, ok: false, error: error.message });
+    fail(`вызов UE не выполнен: ${error.message}`, 5);
+  }
+}
+
+// ── stop / resume / override ──────────────────────────────────────────────────
+function cmdStop() {
+  const reason = String(arg('reason', 'остановка по указанию владельца'));
+  updateState((s) => {
+    s.stop = { active: true, reason, at: new Date().toISOString() };
+  });
+  appendAudit({ kind: 'stop', reason });
+  out({ stop: { active: true, reason } });
+}
+
+function cmdResume() {
+  updateState((s) => {
+    s.stop = { active: false, reason: '', at: new Date().toISOString() };
+  });
+  appendAudit({ kind: 'resume' });
+  out({ stop: { active: false } });
+}
+
+function cmdOverride(config) {
+  const text = String(arg('text', ''));
+  if (!text) fail('использование: cg override --text "указание владельца"');
+  const patterns = (config.stop?.patterns ?? []).map((pattern) => new RegExp(pattern, 'im'));
+  const stopped = patterns.some((pattern) => pattern.test(text));
+  updateState((s) => {
+    s.owner = { text, at: new Date().toISOString(), source: 'cg override' };
+    if (stopped) s.stop = { active: true, reason: text.slice(0, 200), at: new Date().toISOString() };
+  });
+  appendAudit({ kind: 'owner-instruction', text: text.slice(0, 400), stop: stopped });
+  out({ recorded: true, stopTriggered: stopped });
+}
+
+// ── retry budget ──────────────────────────────────────────────────────────────
+function cmdRetry(config, action) {
+  if (action === 'list') {
+    const state = readState();
+    return out(Object.entries(state.retry?.ops ?? {}).map(([key, entry]) => ({ key, ...entry })));
+  }
+  if (action === 'grant') {
+    const tool = String(arg('tool', 'mcp__unreal__call_tool'));
+    const args = readJsonArg('args');
+    const hypothesis = String(arg('hypothesis', ''));
+    if (!hypothesis) fail('cg retry grant требует --hypothesis: без новой гипотезы повтор запрещён');
+    const key = retryKey({ tool, args });
+    const state = updateState((s) => {
+      s.retry = s.retry ?? { ops: {} };
+      s.retry.ops[key] = { ...(s.retry.ops[key] ?? {}), allowNext: 1, hypothesis, hypothesisAt: new Date().toISOString(), failures: 0 };
+    });
+    appendAudit({ kind: 'retry-grant', key, hypothesis });
+    return out({ granted: true, key, entry: state.retry.ops[key] });
+  }
+  return fail('использование: cg retry list | cg retry grant --tool <name> --args <json> --hypothesis <text>');
+}
+
+// ── asset checkpoints ─────────────────────────────────────────────────────────
+const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+
+function resolveTarget(filePath) {
+  const absolute = path.win32.isAbsolute(filePath) ? filePath : path.win32.resolve(repoRoot, filePath);
+  return absolute;
+}
+
+function cmdSnapshot() {
+  const raw = arg('path');
+  if (!raw || raw === true) fail('использование: cg snapshot asset --path <file-or-dir> [--note <text>]');
+  const target = resolveTarget(String(raw));
+  if (!fs.existsSync(target)) fail(`нет такого пути: ${target}`);
+  const id = `${new Date().toISOString().replace(/[:.]/g, '-')}-${crypto.randomBytes(3).toString('hex')}`;
+  const dir = path.join(checkpointDir, id);
+  fs.mkdirSync(dir, { recursive: true });
+  const files = [];
+  const collect = (item) => {
+    const stat = fs.statSync(item);
+    if (stat.isDirectory()) for (const child of fs.readdirSync(item)) collect(path.join(item, child));
+    else files.push(item);
+  };
+  collect(target);
+  const manifest = { id, at: new Date().toISOString(), target, note: String(arg('note', '')), files: [] };
+  for (const file of files) {
+    const relative = path.relative(target, file);
+    const copy = path.join(dir, 'files', relative === '' ? path.basename(file) : relative);
+    fs.mkdirSync(path.dirname(copy), { recursive: true });
+    fs.copyFileSync(file, copy);
+    manifest.files.push({ path: file, relative, sha256: sha256(file), bytes: fs.statSync(file).size });
+  }
+  const state = readState();
+  manifest.contract = state.contract?.taskId ?? null;
+  manifest.ue = { project: state.ue?.project ?? null, level: state.ue?.level ?? null, at: state.ue?.at ?? null };
+  fs.writeFileSync(path.join(dir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  appendAudit({ kind: 'checkpoint', id, target, files: manifest.files.length });
+  out({ checkpoint: id, target, files: manifest.files.length, dir: path.relative(repoRoot, dir) });
+}
+
+function cmdRestore() {
+  const id = arg('checkpoint');
+  if (!id || id === true) fail('использование: cg restore --checkpoint <id>');
+  const dir = path.join(checkpointDir, String(id));
+  const manifestPath = path.join(dir, 'manifest.json');
+  if (!fs.existsSync(manifestPath)) fail(`контрольная точка не найдена: ${id}`);
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const restored = [];
+  for (const entry of manifest.files) {
+    // Restore only the files recorded in this checkpoint, never a directory sweep and
+    // never a git-wide operation: a local failure must not spill into other assets.
+    const copy = path.join(dir, 'files', entry.relative === '' ? path.basename(entry.path) : entry.relative);
+    if (!fs.existsSync(copy)) fail(`в контрольной точке отсутствует файл ${entry.relative}`);
+    fs.mkdirSync(path.dirname(entry.path), { recursive: true });
+    fs.copyFileSync(copy, entry.path);
+    restored.push({ path: entry.path, sha256: sha256(entry.path), matchesOriginal: sha256(entry.path) === entry.sha256 });
+  }
+  appendAudit({ kind: 'restore', checkpoint: id, files: restored.length });
+  out({ restored: restored.length, files: restored });
+}
+
+// ── protected verification ────────────────────────────────────────────────────
+function protectedFiles(config) {
+  const roots = [config.ue.projectRoot, repoRoot].map((entry) => path.win32.normalize(entry));
+  const prefixes = config.protected.packagePrefixes.map((pkg) => pkg.replace(/^\/Game\//, '').toLowerCase());
+  const found = [];
+  for (const root of roots) {
+    const contentDir = path.join(root, 'Content');
+    if (!fs.existsSync(contentDir)) continue;
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(umap|uasset)$/i.test(entry.name)) {
+          const relative = normalizePath(path.relative(contentDir, full));
+          if (prefixes.some((prefix) => relative.startsWith(prefix))) found.push({ root, path: full, relative });
+        }
+      }
+    };
+    walk(contentDir);
+  }
+  return found;
+}
+
+function cmdVerifyProtected(config, record) {
+  const state = readState();
+  const files = protectedFiles(config);
+  const baselinePath = path.join(repoRoot, '.dsh', 'state', 'protected-baseline.json');
+  if (record) {
+    const baseline = { at: new Date().toISOString(), files: files.map((file) => ({ path: file.path, relative: file.relative, sha256: sha256(file.path) })) };
+    fs.mkdirSync(path.dirname(baselinePath), { recursive: true });
+    fs.writeFileSync(baselinePath, `${JSON.stringify(baseline, null, 2)}\n`, 'utf8');
+    appendAudit({ kind: 'protected-baseline', files: baseline.files.length });
+    return out({ recorded: baseline.files.length, baseline: path.relative(repoRoot, baselinePath) });
+  }
+  if (!fs.existsSync(baselinePath)) fail('нет базовой линии защищённых пакетов: сначала cg verify protected --record');
+  const baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+  const changed = [];
+  for (const entry of baseline.files) {
+    if (!fs.existsSync(entry.path)) {
+      changed.push({ path: entry.relative, change: 'missing' });
+      continue;
+    }
+    const current = sha256(entry.path);
+    if (current !== entry.sha256) changed.push({ path: entry.relative, change: 'modified', was: entry.sha256.slice(0, 12), now: current.slice(0, 12) });
+  }
+  appendAudit({ kind: 'protected-check', changed: changed.length });
+  out({ baselineAt: baseline.at, files: baseline.files.length, changed });
+  if (changed.length > 0) process.exitCode = 6;
+  void state;
+}
+
+// ── report ────────────────────────────────────────────────────────────────────
+function cmdReport() {
+  const state = readState();
+  const checkpoints = fs.existsSync(checkpointDir) ? fs.readdirSync(checkpointDir).sort() : [];
+  out({
+    task: state.contract?.taskId ?? null,
+    counters: state.counters,
+    blocked: (state.denials ?? []).slice(-10),
+    retries: Object.entries(state.retry?.ops ?? {}).filter(([, entry]) => entry.failures > 0).map(([key, entry]) => ({ key, failures: entry.failures })),
+    checkpoints: checkpoints.slice(-5),
+    ue: { project: state.ue?.project ?? null, matchesPinned: state.ue?.matchesPinned ?? false },
+    host: { platform: os.platform(), node: process.version },
+  });
+}
+
+await main();
