@@ -235,12 +235,21 @@ async def build_one(name, recipe):
     for node, label, value in ((dark, "Dark", recipe["palette"]["dark"]), (light, "Light", recipe["palette"]["light"])):
         pin = first_input(pins, label)
         await set_pin(node, pin, value)
-    colour = await add(graph, "Blend", x + 1700, 450)
-    await connect(graph, dark, first_output(pins, "Dark"), colour, "Background")
-    await connect(graph, light, first_output(pins, "Light"), colour, "Foreground")
-    await connect(graph, levels, "Output", colour, "Mask")
-    await set_pin(colour, "Opacity", 1.0)
-    await set_pin(colour, "bIgnoreAlpha", False)
+    # Verified failure: Blend(Background=Dark, Foreground=Light, Mask=height) with Opacity=1
+    # returned the plain light colour (exported BaseColor had std 0, one colour). Colour therefore
+    # comes from math that cannot collapse: dark + height * light.
+    colour_mul = await add(graph, "Multiply", x + 1600, 450)
+    colour_pins = await graph_pins(graph)
+    mul_inputs = [name for name, _ in colour_pins.get("Multiply", {}).get("in", []) if name not in ("BaseOutputSettings",)]
+    if len(mul_inputs) >= 2:
+        await connect(graph, levels, "Output", colour_mul, mul_inputs[0])
+        await connect(graph, light, first_output(pins, "Light"), colour_mul, mul_inputs[1])
+    colour = await add(graph, "Add", x + 1850, 450)
+    add_pins = await graph_pins(graph)
+    add_inputs = [name for name, _ in add_pins.get("Add", {}).get("in", []) if name not in ("BaseOutputSettings",)]
+    if len(add_inputs) >= 2:
+        await connect(graph, colour_mul, "Output", colour, add_inputs[0])
+        await connect(graph, dark, first_output(pins, "Dark"), colour, add_inputs[1])
     # 10. roughness from height (crevices rougher)
     rough = await add(graph, "Grayscale", x + 1700, 700)
     await connect(graph, levels, "Output", rough, "Input")
