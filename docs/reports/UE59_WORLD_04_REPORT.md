@@ -138,4 +138,6 @@
 - Финальный размер вокселя и радиус не утверждаются агентом — решение за владельцем.
 
 ## 6. Ветка и коммит
-<!-- GIT -->
+- **Рабочая ветка:** `deepseek/dsh-hardening-02` (запушена в `origin`: https://github.com/alfuwerce-art/CubeGame/tree/deepseek/dsh-hardening-02; merge в `main` не выполнялся).
+- **Коммит с работой WORLD_02–04:** `804a06d38b2f09cb087217ae3bca2fa16dfbed37` (исходники `Unreal/CubeGame/Source`, материал `M_CubeReviewDisplay`, манекены `ElfRangerMannequin`, документация WORLD_02/03/04, скриншоты, `PROJECT_MEMORY.md`). Коммит с фиксацией SHA в документации — следующий в ветке.
+- **Проверка состояния:** `git push -u origin deepseek/dsh-hardening-02` прошёл без force; посторонние незакоммиченные файлы (MaterialLab, Vegetation, `ElfRangerVisual`, `.codex/`, `.tmp/`, `LocalArchives/`, правки `.gitignore`/`.uproject`/карт и т.п.) в коммит не включены и остались в рабочем дереве.

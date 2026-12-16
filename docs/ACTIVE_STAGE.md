@@ -6,7 +6,7 @@
   вокселя (100 … 3.33 uu, 63 скриншота); тур/полёт 2.5 uu, полёты 10 с, длительное перемещение
   и проба коллизий в 04 не выполнялись — замеры остановлены владельцем (см. отчёт §2.3–2.4).
   Окончательный размер вокселя утверждает владелец; дефолт — 4 uu (Sub 25, радиус 1).
-- **Ветка:** `deepseek/dsh-hardening-02`, workspace `D:\Projects\CubeGame`; коммит и push ветки — см. отчёт §6.
+- **Ветка:** `deepseek/dsh-hardening-02`, workspace `D:\Projects\CubeGame`; коммит `804a06d38b2f09cb087217ae3bca2fa16dfbed37` (WORLD_02–04: код, тесты, docs, медиа), ветка запушена в `origin` (см. отчёт §6).
 - **Основание:** поручение владельца «CubeGame — доработка процедурной генерации мира» (2026-12-16);
   продолжение [UE59_WORLD_03](stages/UE59_WORLD_03_STAGE.md); [D98](decisions/D98-ue59-target-engine-and-procedural-world.md)
 - **Стадия:** [UE59_WORLD_04_STAGE](stages/UE59_WORLD_04_STAGE.md)
