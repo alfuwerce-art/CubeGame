@@ -21,6 +21,22 @@ public:
 	int32 Bottom = 0;
 	int32 Count = 0;
 
+	// --- generator metadata (filled by GenerateColumnVoxels; the fine render grid reads these)
+	float RockWeight = 0.0f;
+	float MountainWeight = 0.0f;
+	/** Native top surface word (V1): blended surface colour + surface material. */
+	uint32 SurfaceWord = 0;
+	/** Native band word (V0): soil/rock blend under the surface. */
+	uint32 BandWord = 0;
+	/** Stone tint used by the fine grid for steep faces and rock blends. */
+	uint32 RockWord = 0;
+	/** Material word written at the cave floor (valid when bCaveOpen). */
+	uint32 CaveFloorWord = 0;
+	bool bCaveOpen = false;
+	float CaveTopY = 0.0f;
+	float CaveBottomY = 0.0f;
+	int32 CaveCoverFlags = 0;
+
 	const TArray<uint32>& GetVoxels() const { return Voxels; }
 	int32 Num() const { return Count; }
 

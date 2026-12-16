@@ -5,6 +5,8 @@
 #include "Engine/Engine.h"
 #include "Engine/Font.h"
 #include "Engine/World.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 void ACubeWorldHUD::DrawHUD()
 {
@@ -38,6 +40,12 @@ void ACubeWorldHUD::DrawHUD()
 		Y += 18.0f;
 	}
 
-	const FString Help = TEXT("WASD fly  Q/E down/up  mouse look  Shift boost  ~ console: CubeWorld.Seed / CubeWorld.Radius / CubeWorld.Tour / CubeWorld.Repro");
+	const FString Help = TEXT("WASD fly  Q/E down/up  mouse look  Shift boost  ~ console: CubeWorld.Seed / CubeWorld.Radius / CubeWorld.VoxelSize / CubeWorld.Tour / CubeWorld.Repro");
 	DrawText(Help, FLinearColor(0.75f, 0.85f, 0.95f, 0.9f), 24.0f, Canvas->ClipY - 40.0f, Font, 1.05f);
+
+	if (FParse::Param(FCommandLine::Get(), TEXT("CubeReview")))
+	{
+		const FString ReviewLine = TEXT("REVIEW: 1 = 100 uu   2 = 50 uu   3 = 25 uu   4 = 12.5 uu   5 = 10 uu   6 = 8.33 uu   7 = 5 uu   8 = 4 uu   9 = 3.33 uu   0 = 2.5 uu   mannequins = voxel male + female (idle)");
+		DrawText(ReviewLine, FLinearColor(1.0f, 0.9f, 0.45f, 1.0f), 24.0f, Canvas->ClipY - 62.0f, Font, 1.1f);
+	}
 }

@@ -30,8 +30,18 @@ class CUBEGAME_API UCubeWorldSubsystem : public UTickableWorldSubsystem
 public:
 	static constexpr int32 DefaultSeed = 20261125;
 	static constexpr int32 DefaultStreamRadius = 6;
+	/** Default render-voxel subdivision: 25 → 4 uu voxels (1/25 of a native metre). Owner approves the final size. */
+	static constexpr int32 DefaultVoxelSubdiv = 25;
 	static constexpr int32 MaxConcurrentBuilds = 4;
-	static constexpr int32 MaxUploadsPerFrame = 4;
+	static constexpr int32 MaxUploadsPerFrame = 8;
+	static constexpr double DefaultUploadBudgetMs = 2.5;
+	/** Chunks within this Chebyshev distance from the player chunk get cooked complex collision. */
+	static constexpr int32 CollisionRadiusChunks = 1;
+	/** Rough cap of streamed fine render columns at the automatic (non-explicit) radius. */
+	static constexpr double MaxAutoStreamColumns = 420000.0;
+
+	/** Automatic streaming radius for a subdivision: keeps streamed geometry/memory bounded at fine voxel sizes. */
+	static int32 DefaultRadiusForSubdiv(int32 Subdiv);
 
 	// --- UWorldSubsystem
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
@@ -52,6 +62,14 @@ public:
 	int32 GetBuiltThisSession() const { return BuiltChunks; }
 	double GetAverageBuildMilliseconds() const;
 
+	// --- render-voxel size
+	int32 GetVoxelSubdiv() const { return VoxelSubdiv; }
+	float GetVoxelSizeUU() const { return CubeWorldLayout::PixelSizeUU(VoxelSubdiv); }
+	/** Switches the render-voxel subdivision (1..40 → 100..2.5 uu) and restreams the world. */
+	void SetVoxelSubdiv(int32 NewSubdiv);
+	/** Switches by voxel edge in Unreal units (100 / 50 / 25 / 12.5 / 10 / 8.33 / 5 / 4 / 3.33 / 2.5 ...); returns false for invalid sizes. */
+	bool SetVoxelSizeUU(float SizeUU);
+
 	FCubeTerrainGenerator* GetGenerator() const { return Generator.Get(); }
 
 	// --- world <-> voxel space
@@ -65,6 +83,7 @@ public:
 	FString GetStatusText() const;
 	uint64 ComputeChunkHash(int32 ChunkX, int32 ChunkZ, int32& OutQuads, int32& OutVertices) const;
 	void RunDeterminismCheck();
+	FIntPoint ComputeReproChunk() const;
 
 	/** Schedules the determinism check for the moment the streamed world has enough chunks uploaded. */
 	void RequestDelayedDeterminismCheck();
@@ -74,6 +93,7 @@ public:
 	void LogViewDiagnostics(const TCHAR* Reason);
 	void StartTour();
 	bool IsTourActive() const { return bTourActive; }
+	bool ShouldShowTourMannequins() const;
 
 private:
 	struct FPendingBuild
@@ -84,6 +104,8 @@ private:
 
 	void CreateGenerator();
 	void WaitForPendingBuilds();
+	void CleanupOrphanedBuilds();
+	void DestroyAllChunks();
 	void UpdateStreaming(const FIntPoint& PlayerChunk);
 	void StartBuild(const FIntPoint& Coord);
 	void UploadFinishedBuilds();
@@ -99,6 +121,9 @@ private:
 	/** Seed and streaming configuration. */
 	int32 Seed = DefaultSeed;
 	int32 StreamRadius = DefaultStreamRadius;
+	bool bRadiusExplicit = false;
+	int32 VoxelSubdiv = DefaultVoxelSubdiv;
+	double UploadBudgetMs = DefaultUploadBudgetMs;
 
 	TUniquePtr<FCubeTerrainGenerator> Generator;
 
@@ -112,6 +137,8 @@ private:
 	TObjectPtr<UMaterialInterface> WaterMaterial;
 
 	TArray<FPendingBuild> PendingBuilds;
+	/** Builds dropped while still running (player moved away); kept alive so generator lifetime stays valid, never waited on in Tick. */
+	TArray<TFuture<FCubeChunkMeshData>> OrphanedBuilds;
 	TSet<FIntPoint> RequestedCoords;
 
 	FIntPoint LastPlayerChunk = FIntPoint(TNumericLimits<int32>::Max(), TNumericLimits<int32>::Max());
@@ -133,10 +160,18 @@ private:
 	int32 PeakChunkCount = 0;
 	int64 PeakVertices = 0;
 	int32 LastLoggedChunkCount = 0;
+	int32 DiscardedBuilds = 0;
+	double MaxFrameMs = 0.0;
+	double WindowMaxFrameMs = 0.0;
+	double MaxBuildMs = 0.0;
+	double MaxUploadMs = 0.0;
 
 	// --- automated screenshot tour
 	bool bTourActive = false;
+	bool bSuppressShots = false;
 	int32 TourStopIndex = 0;
 	double TourStopTime = 0.0;
 	int32 TourShotsTaken = 0;
+	FVector TourStopCameraLocation = FVector::ZeroVector;
+	bool bTourStopCameraValid = false;
 };

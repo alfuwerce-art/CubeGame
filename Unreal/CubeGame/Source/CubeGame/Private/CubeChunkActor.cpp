@@ -11,7 +11,9 @@ ACubeChunkActor::ACubeChunkActor()
 	RootComponent = ProceduralMesh;
 
 	ProceduralMesh->bUseComplexAsSimpleCollision = true;
-	ProceduralMesh->bUseAsyncCooking = false;
+	// Collision cooking of a fine chunk (thousands of triangles) runs on the async cook path in game worlds instead of
+	// stalling the game thread inside CreateMeshSection.
+	ProceduralMesh->bUseAsyncCooking = true;
 	ProceduralMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 	ProceduralMesh->SetCollisionObjectType(ECC_WorldStatic);
 	ProceduralMesh->SetCollisionResponseToAllChannels(ECR_Block);
@@ -20,18 +22,23 @@ ACubeChunkActor::ACubeChunkActor()
 	ProceduralMesh->SetMobility(EComponentMobility::Movable);
 }
 
-void ACubeChunkActor::ApplyMesh(const FCubeChunkMeshData& Data, UMaterialInterface* OpaqueMaterial, UMaterialInterface* WaterMaterial)
+void ACubeChunkActor::ApplyMesh(const FCubeChunkMeshData& Data, UMaterialInterface* OpaqueMaterial, UMaterialInterface* WaterMaterial,
+	bool bCreateCollision)
 {
 	ChunkCoord = FIntPoint(Data.ChunkX, Data.ChunkZ);
 	QuadCount = Data.NumQuads();
 	VoxelHash = Data.VoxelHash;
 	BuildMilliseconds = Data.BuildMilliseconds;
 	OpenCaves = Data.OpenCaves;
+	bHasCollision = bCreateCollision;
 
 	if (!ProceduralMesh)
 	{
 		return;
 	}
+
+	// Complex collision cooking walks every triangle, so only chunks around the player pay for it.
+	ProceduralMesh->SetCollisionEnabled(bCreateCollision ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 
 	if (OpaqueMaterial && AppliedOpaqueMaterial != OpaqueMaterial)
 	{
@@ -58,7 +65,7 @@ void ACubeChunkActor::ApplyMesh(const FCubeChunkMeshData& Data, UMaterialInterfa
 		}
 
 		ProceduralMesh->CreateMeshSection_LinearColor(0, Data.Opaque.Positions, Data.Opaque.Triangles, Data.Opaque.Normals,
-			EmptyUVs, Colors, EmptyTangents, true);
+			EmptyUVs, Colors, EmptyTangents, bCreateCollision);
 	}
 	else
 	{

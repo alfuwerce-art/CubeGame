@@ -89,6 +89,23 @@ namespace
 		}
 	}
 
+	void ConsoleVoxelSize(const TArray<FString>& Args, UWorld* World)
+	{
+		UCubeWorldSubsystem* Subsystem = GetSubsystem(World);
+		if (!Subsystem)
+		{
+			return;
+		}
+
+		if (Args.Num() == 0)
+		{
+			UE_LOG(LogCubeWorld, Display, TEXT("CUBE_CMD voxel_uu=%.2f subdiv=%d supported=100,50,25,12.5,10,8.33,5,4,3.33,2.5"), Subsystem->GetVoxelSizeUU(), Subsystem->GetVoxelSubdiv());
+			return;
+		}
+
+		Subsystem->SetVoxelSizeUU(FCString::Atof(*Args[0]));
+	}
+
 	void ConsoleSpeed(const TArray<FString>& Args, UWorld* World)
 	{
 		if (!World || Args.Num() == 0)
@@ -139,6 +156,11 @@ namespace
 		TEXT("CubeWorld.Tour"),
 		TEXT("CubeWorld.Tour — fly the inspection camera through the tour stops and capture screenshots."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&ConsoleTour));
+
+	FAutoConsoleCommandWithWorldAndArgs GCubeWorldVoxelSize(
+		TEXT("CubeWorld.VoxelSize"),
+		TEXT("CubeWorld.VoxelSize [100|50|25|12.5|10|8.33|5|4|3.33|2.5] — print or set the render-voxel edge in Unreal units (restreams the world)."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&ConsoleVoxelSize));
 
 	FAutoConsoleCommandWithWorldAndArgs GCubeWorldSpeed(
 		TEXT("CubeWorld.Speed"),

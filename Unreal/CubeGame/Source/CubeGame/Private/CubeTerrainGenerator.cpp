@@ -80,8 +80,10 @@ namespace
 	}
 }
 
-FCubeTerrainGenerator::FCubeTerrainGenerator(int32 InSeed)
+FCubeTerrainGenerator::FCubeTerrainGenerator(int32 InSeed, int32 InSubdiv, bool bInCaveCarving)
 	: Seed(InSeed)
+	, VoxelSubdiv(CubeWorldLayout::NormalizeVoxelSubdiv(InSubdiv))
+	, bCaveCarvingEnabled(bInCaveCarving)
 	, Seeds(static_cast<uint32>(InSeed))
 	, Climate(Seeds, CubeWorldLayout::StartVoxel, CubeWorldLayout::StartVoxel)
 	, Colors(*this)
@@ -428,7 +430,11 @@ float FCubeTerrainGenerator::MountainCore(int32 X, int32 Z) const
 
 float FCubeTerrainGenerator::Mountain(int32 X, int32 Z) const
 {
-	return MountainCore(X, Z);
+	// Owner review: the first biome had too many mountains. Only the strongest core values survive a smoothstep
+	// threshold and the height scale is halved, so mountains become isolated rocky rises instead of ranges.
+	const float Raw = MountainCore(X, Z);
+	const float Rare = Smooth(Clamp01((Raw - 0.66f) / 0.34f));
+	return Rare * 0.5f;
 }
 
 float FCubeTerrainGenerator::Base(int32 X, int32 Z) const
@@ -593,6 +599,325 @@ FCubeTerrainColumn FCubeTerrainGenerator::Column(int32 X, int32 Z) const
 	return Result;
 }
 
+float FCubeTerrainGenerator::MacroHeightAt(int32 X, int32 Z, float BaseHeight, float M) const
+{
+	// Same expression as Column(): the float height that Column() truncates to Surface.
+	const double Dx = X;
+	const double Dz = Z;
+
+	const float A = N(Dx * 0.04 + 432.0, Dz * 0.04 + 432.0);
+	const float B = N(Dx * 0.08 + 432.0, Dz * 0.08 + 432.0);
+	float R1 = 1.0f - FMath::Abs(A + B * 0.05f);
+	R1 = 1.0f - R1 * R1 * R1;
+	const float T1 = R1 * R1;
+
+	const double C = N(Dx * 0.08 + 4234.0, Dz * 0.08 + 234.0) * 0.05;
+	const float D = N(Dx * 0.05 + 423432.0, Dz * 0.05 + 54352.0);
+	float R2 = static_cast<float>(1.0 - FMath::Abs(C + D));
+	R2 = 1.0f - R2 * R2 * R2;
+	const float T2 = R2 * R2 + T1;
+
+	const float MT = M * T2;
+	const float Nv = N(Dx * 0.01 + 34432.0, Dz * 0.01 + 8992.0);
+	return (Nv + 1.5f) * 60.0f * M + MT * 8.0f + BaseHeight;
+}
+
+float FCubeTerrainGenerator::ContinuousHeight(int32 X, int32 Z) const
+{
+	return MacroHeightAt(X, Z, Base(X, Z), Mountain(X, Z));
+}
+
+float FCubeTerrainGenerator::MacroBilinear(double Px, double Pz) const
+{
+	const int32 X0 = static_cast<int32>(FMath::FloorToDouble(Px));
+	const int32 Z0 = static_cast<int32>(FMath::FloorToDouble(Pz));
+	const float Tx = static_cast<float>(Px - static_cast<double>(X0));
+	const float Tz = static_cast<float>(Pz - static_cast<double>(Z0));
+	const float H00 = ContinuousHeight(X0, Z0);
+	const float H10 = ContinuousHeight(X0 + 1, Z0);
+	const float H01 = ContinuousHeight(X0, Z0 + 1);
+	const float H11 = ContinuousHeight(X0 + 1, Z0 + 1);
+	return Bilinear(H00, H10, H01, H11, Tx, Tz);
+}
+
+// ------------------------------------------------------------------ relief refinement
+
+namespace
+{
+	FORCEINLINE float Smooth01(float T)
+	{
+		T = FMath::Clamp(T, 0.0f, 1.0f);
+		return T * T * (3.0f - 2.0f * T);
+	}
+
+	/** Domain warp shared by the relief masks and layers. */
+	FORCEINLINE void ReliefWarp(double Px, double Pz, double SeedOffset, double& OutWx, double& OutWz)
+	{
+		OutWx = Px + 13.0 * N(Px * 0.021 + 11.0 + SeedOffset * 0.0007, Pz * 0.021 + 37.0 + SeedOffset * 0.0011);
+		OutWz = Pz + 13.0 * N(Px * 0.021 + 131.0 + SeedOffset * 0.0013, Pz * 0.021 + 71.0 + SeedOffset * 0.0017);
+	}
+}
+
+FCubeReliefWeights FCubeTerrainGenerator::ComputeReliefWeights(double Px, double Pz, float MountainWeight) const
+{
+	const double S = static_cast<double>(Seeds.GetWorldSeed());
+	double Wx = 0.0;
+	double Wz = 0.0;
+	ReliefWarp(Px, Pz, S, Wx, Wz);
+
+	// Regional province selector: three low-frequency octaves (~500 / 190 / 75 m) form large contiguous landscape
+	// provinces instead of a fine patchwork. It behaves like an elevation gradient: lowlands at the bottom, extensive
+	// plains on the lower shoulder, gentle hills on the upper shoulder, uplands at the top; the smoothstep weights overlap
+	// so neighbouring provinces always blend through a wide transition belt.
+	const float Regional =
+		0.58f * N(Wx * 0.0019 + 310.0 + S * 0.002, Wz * 0.0019 + 520.0 + S * 0.003)
+		+ 0.27f * N(Wx * 0.0053 + 630.0 + S * 0.004, Wz * 0.0053 + 830.0 + S * 0.005)
+		+ 0.15f * N(Wx * 0.0130 + 950.0 + S * 0.006, Wz * 0.0130 + 1150.0 + S * 0.007);
+
+	FCubeReliefWeights W;
+	W.Lowland = Smooth01((-0.20f - Regional) / 0.16f);
+	W.Upland = Smooth01((Regional - 0.34f) / 0.14f);
+	const float HillBand = Smooth01((Regional - 0.08f) / 0.14f);
+	W.Hills = FMath::Clamp(HillBand * (1.0f - W.Lowland - W.Upland), 0.0f, 1.0f);
+	W.Plain = FMath::Clamp(1.0f - HillBand - W.Lowland, 0.0f, 1.0f);
+
+	// Dry river valleys: broad winding depressions along the zero contours of a low-frequency noise. They cross plains,
+	// lowlands and hills, fade out on uplands and are suppressed around mountain massifs.
+	const float ValleyField = Smooth01((N(Wx * 0.0028 + 3300.0 + S * 0.010, Wz * 0.0028 + 3500.0 + S * 0.011) + 0.30f) / 0.55f);
+	const float ValleyNoise = N(Wx * 0.0062 + 3700.0 + S * 0.012, Wz * 0.0062 + 3900.0 + S * 0.013)
+		+ 0.26f * N(Wx * 0.0155 + 4100.0 + S * 0.014, Wz * 0.0155 + 4300.0 + S * 0.015);
+	const float ValleyCore = 1.0f - Smooth01((FMath::Abs(ValleyNoise) - 0.015f) / 0.11f);
+	const float ValleyOpen = FMath::Clamp(1.0f - 0.85f * W.Upland, 0.0f, 1.0f)
+		* (1.0f - Smooth01((MountainWeight - 0.05f) / 0.25f));
+	W.Valley = FMath::Clamp(ValleyCore * ValleyField * ValleyOpen, 0.0f, 1.0f);
+
+	// Ravines and gullies follow the zero contours of a warped noise inside zones allowed by the low-frequency
+	// presence mask; they are mostly a hilly/upland feature and are damped on plains and lowlands.
+	const float Zone = Smooth01((N(Wx * 0.0085 + 2100.0 + S * 0.010, Wz * 0.0085 + 2300.0 + S * 0.011) + 0.05f) / 0.42f);
+	const float RavineNoise = N(Wx * 0.019 + 1300.0 + S * 0.006, Wz * 0.019 + 1500.0 + S * 0.007)
+		+ 0.24f * N(Wx * 0.047 + 1700.0 + S * 0.008, Wz * 0.047 + 1900.0 + S * 0.009);
+	const float RavineCore = 1.0f - Smooth01((FMath::Abs(RavineNoise) - 0.035f) / 0.16f);
+	const float GullyNoise = N(Wx * 0.06 + 2700.0 + S * 0.011, Wz * 0.06 + 2900.0 + S * 0.012);
+	const float GullyCore = 1.0f - Smooth01((FMath::Abs(GullyNoise) - 0.03f) / 0.12f);
+	const float RavineZone = Zone * FMath::Clamp(1.0f - 0.65f * W.Plain - 0.35f * W.Lowland, 0.0f, 1.0f);
+	W.Ravine = FMath::Clamp((RavineCore + GullyCore * 0.25f) * RavineZone, 0.0f, 1.0f);
+	W.Mountain = FMath::Clamp(MountainWeight * 1.15f, 0.0f, 1.0f);
+	return W;
+}
+
+float FCubeTerrainGenerator::ReliefBase(double Px, double Pz, float MacroHeight, float MountainWeight) const
+{
+	const double S = static_cast<double>(Seeds.GetWorldSeed());
+	const FCubeReliefWeights W = ComputeReliefWeights(Px, Pz, MountainWeight);
+	double Wx = 0.0;
+	double Wz = 0.0;
+	ReliefWarp(Px, Pz, S, Wx, Wz);
+
+	float R = 0.0f;
+	if (W.Plain > 0.001f)
+	{
+		// Plains: extensive, very gentle undulation with a soft second octave.
+		const float N1 = N(Wx * 0.012 + 4000.0 + S * 0.014, Wz * 0.012 + 4200.0 + S * 0.015);
+		const float N2 = N(Wx * 0.036 + 4400.0 + S * 0.016, Wz * 0.036 + 4600.0 + S * 0.017);
+		R += W.Plain * (1.45f * N1 + 0.42f * N2);
+	}
+	if (W.Hills > 0.001f)
+	{
+		// Hills: smooth rolling hills with a wider wavelength and a finer shoulder octave.
+		const float N1 = N(Wx * 0.020 + 2500.0 + S * 0.018, Wz * 0.020 + 2700.0 + S * 0.019);
+		const float N2 = N(Wx * 0.050 + 2600.0 + S * 0.020, Wz * 0.050 + 2800.0 + S * 0.021);
+		R += W.Hills * (4.6f * N1 + 1.25f * N2);
+	}
+	if (W.Upland > 0.001f)
+	{
+		// Uplands: broad swell plus gentle crests (ridged noise) and a small detail octave.
+		const float N1 = N(Wx * 0.0095 + 3100.0 + S * 0.022, Wz * 0.0095 + 3300.0 + S * 0.023);
+		const float Ridge = 1.0f - FMath::Abs(N(Wx * 0.021 + 3200.0 + S * 0.024, Wz * 0.021 + 3400.0 + S * 0.025));
+		const float N2 = N(Wx * 0.047 + 3500.0 + S * 0.026, Wz * 0.047 + 3600.0 + S * 0.027);
+		R += W.Upland * (8.0f * N1 + 2.8f * (Ridge - 0.62f) + 1.1f * N2);
+	}
+	if (W.Lowland > 0.001f)
+	{
+		// Lowlands: broad shallow basins with soft internal undulation.
+		const float N1 = N(Wx * 0.024 + 5100.0 + S * 0.028, Wz * 0.024 + 5300.0 + S * 0.029);
+		const float N2 = N(Wx * 0.060 + 5500.0 + S * 0.030, Wz * 0.060 + 5700.0 + S * 0.031);
+		R -= W.Lowland * (5.2f + 2.0f * N1 + 0.7f * N2);
+	}
+	if (W.Valley > 0.001f)
+	{
+		// Valleys: carved low-frequency channels whose depth varies gently along their course.
+		const float Along = 0.75f + 0.25f * N(Wx * 0.011 + 5800.0 + S * 0.032, Wz * 0.011 + 6000.0 + S * 0.033);
+		R -= W.Valley * 8.0f * Along;
+	}
+	if (W.Ravine > 0.001f)
+	{
+		R -= W.Ravine * 7.0f;
+	}
+	if (W.Mountain > 0.001f)
+	{
+		// Mountain crags: sharp ridges on top of the ported mountain dome.
+		const float Ridge = 1.0f - FMath::Abs(N(Wx * 0.036 + 6100.0 + S * 0.030, Wz * 0.036 + 6300.0 + S * 0.031));
+		const float N2 = N(Wx * 0.09 + 6500.0 + S * 0.032, Wz * 0.09 + 6700.0 + S * 0.033);
+		R += W.Mountain * (3.4f * (Ridge - 0.58f) + 1.4f * N2);
+	}
+
+	return R;
+}
+
+float FCubeTerrainGenerator::MicroDetail(double Px, double Pz) const
+{
+	// Voxel-pixel micro detail present in every landform: evaluated per render column (not interpolated on the native
+	// grid) so the surface keeps an irregular sub-metre roughness instead of regular contour steps.
+	const double S = static_cast<double>(Seeds.GetWorldSeed());
+	const float M1 = N(Px * 0.17 + 7100.0 + S * 0.034, Pz * 0.17 + 7300.0 + S * 0.035);
+	const float M2 = N(Px * 0.43 + 7500.0 + S * 0.036, Pz * 0.43 + 7700.0 + S * 0.037);
+	return 0.42f * M1 + 0.20f * M2;
+}
+
+float FCubeTerrainGenerator::Relief(double Px, double Pz, float MacroHeight, float MountainWeight) const
+{
+	return (ReliefBase(Px, Pz, MacroHeight, MountainWeight) + MicroDetail(Px, Pz)) * CoastFade(MacroHeight);
+}
+
+float FCubeTerrainGenerator::NativeHeightAt(int32 X, int32 Z, float BaseValue, float MountainValue) const
+{
+	const float Macro = MacroHeightAt(X, Z, BaseValue, MountainValue);
+	return Macro + Relief(static_cast<double>(X), static_cast<double>(Z), Macro, MountainValue);
+}
+
+float FCubeTerrainGenerator::TotalHeight(double Px, double Pz) const
+{
+	const int32 X0 = static_cast<int32>(FMath::FloorToDouble(Px));
+	const int32 Z0 = static_cast<int32>(FMath::FloorToDouble(Pz));
+	const float Tx = static_cast<float>(Px - static_cast<double>(X0));
+	const float Tz = static_cast<float>(Pz - static_cast<double>(Z0));
+	float Low[4];
+	float Macro[4];
+	int32 Index = 0;
+	for (int32 Dz = 0; Dz <= 1; ++Dz)
+	{
+		for (int32 Dx = 0; Dx <= 1; ++Dx, ++Index)
+		{
+			const int32 X = X0 + Dx;
+			const int32 Z = Z0 + Dz;
+			const float BaseValue = Base(X, Z);
+			const float MountainValue = Mountain(X, Z);
+			const float MacroValue = MacroHeightAt(X, Z, BaseValue, MountainValue);
+			Macro[Index] = MacroValue;
+			Low[Index] = MacroValue
+				+ ReliefBase(static_cast<double>(X), static_cast<double>(Z), MacroValue, MountainValue) * CoastFade(MacroValue);
+		}
+	}
+	const float LowHeight = Bilinear(Low[0], Low[1], Low[2], Low[3], Tx, Tz);
+	const float MacroHeight = Bilinear(Macro[0], Macro[1], Macro[2], Macro[3], Tx, Tz);
+	return LowHeight + MicroDetail(Px, Pz) * CoastFade(MacroHeight);
+}
+
+int32 FCubeTerrainGenerator::FineSurfaceTop(int32 FineX, int32 FineZ) const
+{
+	const double Px = static_cast<double>(FineX) / static_cast<double>(VoxelSubdiv);
+	const double Pz = static_cast<double>(FineZ) / static_cast<double>(VoxelSubdiv);
+	const float HeightNative = TotalHeight(Px, Pz);
+	const int32 Sub = VoxelSubdiv;
+	return static_cast<int32>(FMath::FloorToFloat(HeightNative * static_cast<float>(Sub))) + 2 * Sub - 1;
+}
+
+FCubeTerrainSample FCubeTerrainGenerator::SampleTerrain(double Px, double Pz) const
+{
+	const int32 Nx = static_cast<int32>(FMath::FloorToDouble(Px));
+	const int32 Nz = static_cast<int32>(FMath::FloorToDouble(Pz));
+
+	FCubeTerrainSample Sample;
+	Sample.Temperature = Temperature(Nx, Nz);
+	Sample.Humidity = Humidity(Nx, Nz);
+	Sample.Rare = RareCellTerm(Nx, Nz);
+	Sample.Mountain = Mountain(Nx, Nz);
+	Sample.MacroHeight = MacroBilinear(Px, Pz);
+	Sample.Weights = ComputeReliefWeights(Px, Pz, Sample.Mountain);
+	Sample.Height = TotalHeight(Px, Pz);
+	Sample.Relief = Sample.Height - Sample.MacroHeight;
+	Sample.SurfaceVoxel = static_cast<int32>(FMath::FloorToFloat(Sample.Height));
+
+	const double E = 0.6;
+	const float Gx = (TotalHeight(Px + E, Pz) - TotalHeight(Px - E, Pz)) / static_cast<float>(2.0 * E);
+	const float Gz = (TotalHeight(Px, Pz + E) - TotalHeight(Px, Pz - E)) / static_cast<float>(2.0 * E);
+	Sample.Slope = FMath::Sqrt(Gx * Gx + Gz * Gz);
+	Sample.bSteep = Sample.Slope > 0.65f;
+
+	if (Sample.Height < -1.0f)
+	{
+		Sample.Landform = ECubeLandform::Water;
+	}
+	else if (Sample.Height < 1.5f)
+	{
+		Sample.Landform = ECubeLandform::Shore;
+	}
+	else if (Sample.Weights.Ravine > 0.40f)
+	{
+		Sample.Landform = ECubeLandform::Ravine;
+	}
+	else if (Sample.Weights.Valley > 0.55f)
+	{
+		Sample.Landform = ECubeLandform::Valley;
+	}
+	else if (Sample.Mountain > 0.50f)
+	{
+		Sample.Landform = ECubeLandform::Mountain;
+	}
+	else if (Sample.Weights.Lowland > 0.50f)
+	{
+		Sample.Landform = ECubeLandform::Lowland;
+	}
+	else if (Sample.Weights.Upland > 0.50f)
+	{
+		Sample.Landform = ECubeLandform::Upland;
+	}
+	else if (Sample.Weights.Plain > 0.50f)
+	{
+		Sample.Landform = ECubeLandform::Plain;
+	}
+	else
+	{
+		Sample.Landform = ECubeLandform::Hill;
+	}
+	return Sample;
+}
+
+void FCubeTerrainGenerator::ComputeFineWords(const FCubeColumn& Native, int32 FineX, int32 FineZ, float Slope, uint32& OutTopWord, uint32& OutBandWord) const
+{
+	const double S = static_cast<double>(Seeds.GetWorldSeed());
+	const float Fx = static_cast<float>(FineX);
+	const float Fz = static_cast<float>(FineZ);
+	// Two cheap per-voxel noise samples give every render voxel its own shade — the voxel-pixel look at 50/25 uu.
+	const float A = N(static_cast<double>(Fx) * 0.37 + 543.0 + S * 0.038, static_cast<double>(Fz) * 0.37 + 918.0 + S * 0.039);
+	const float B = N(static_cast<double>(Fx) * 0.11 + 173.0 + S * 0.040, static_cast<double>(Fz) * 0.11 + 391.0 + S * 0.041);
+
+	const float RockMix = Smooth01((Slope - 0.85f) / 0.7f);
+	const uint32 Surface = Native.SurfaceWord;
+	const uint32 Rock = Native.RockWord;
+	const float Inv = 1.0f - RockMix;
+	const float R0 = CubeVoxel::R(Surface) * Inv + CubeVoxel::R(Rock) * RockMix;
+	const float G0 = CubeVoxel::G(Surface) * Inv + CubeVoxel::G(Rock) * RockMix;
+	const float B0 = CubeVoxel::B(Surface) * Inv + CubeVoxel::B(Rock) * RockMix;
+	int32 Material = CubeVoxel::Material(Surface);
+	if (Slope > 1.15f)
+	{
+		Material = static_cast<int32>(CubeVoxel::EMaterial::Stone);
+	}
+	const int32 TR = static_cast<int32>(FMath::Clamp(R0 * (1.0f + 0.085f * A + 0.045f * B), 0.0f, 255.0f));
+	const int32 TG = static_cast<int32>(FMath::Clamp(G0 * (1.0f + 0.070f * A + 0.060f * B), 0.0f, 255.0f));
+	const int32 TB = static_cast<int32>(FMath::Clamp(B0 * (1.0f + 0.055f * A + 0.035f * B), 0.0f, 255.0f));
+	OutTopWord = CubeVoxel::Pack(TR, TG, TB, Material);
+
+	const uint32 Band = Native.BandWord;
+	const float BandShade = 1.0f + 0.05f * (-A) + 0.04f * B;
+	OutBandWord = CubeVoxel::Pack(
+		static_cast<int32>(FMath::Clamp(CubeVoxel::R(Band) * BandShade, 0.0f, 255.0f)),
+		static_cast<int32>(FMath::Clamp(CubeVoxel::G(Band) * BandShade, 0.0f, 255.0f)),
+		static_cast<int32>(FMath::Clamp(CubeVoxel::B(Band) * BandShade, 0.0f, 255.0f)),
+		CubeVoxel::Flags(Band));
+}
+
 // ------------------------------------------------------------------ voxel columns
 
 void FCubeTerrainGenerator::Write(const FCubeTerrainGenerator& Terrain, FCubeColumn& Column, int32 X, int32 Z, int32 Y, uint32 Value)
@@ -676,11 +1001,11 @@ bool FCubeTerrainGenerator::GenerateColumnVoxels(int32 X, int32 Z, float BaseVal
 		MDScaled = 1.0f;
 	}
 
+	float RR = 0.0f, RG = 0.0f, RB = 0.0f;
+	Cols.RockColor(X, Z, Surf, Out.Humidity, Out.Rare, RR, RG, RB);
 	uint32 V0 = 0;
 	if (!bSteep)
 	{
-		float RR = 0.0f, RG = 0.0f, RB = 0.0f;
-		Cols.RockColor(X, Z, Surf, Out.Humidity, Out.Rare, RR, RG, RB);
 		const float KM = 1.0f - MDScaled;
 		const float Half = MDScaled * 0.5f;
 		V0 = CubeVoxel::Pack(
@@ -694,10 +1019,29 @@ bool FCubeTerrainGenerator::GenerateColumnVoxels(int32 X, int32 Z, float BaseVal
 		V0 = CubeVoxel::Pack(Tr, Tg, Tb, Mat);
 	}
 
-	Out.Reset(Surf, V0, CubeVoxel::Pack(Tr, Tg, Tb, Mat));
+	const uint32 TopWord = CubeVoxel::Pack(Tr, Tg, Tb, Mat);
+	Out.Reset(Surf, V0, TopWord);
+	Out.RockWeight = RockW;
+	Out.MountainWeight = M;
+	Out.SurfaceWord = TopWord;
+	Out.BandWord = V0;
+	Out.RockWord = CubeVoxel::Pack(Byte(RR), Byte(RG), Byte(RB), static_cast<int32>(CubeVoxel::EMaterial::Stone));
+	Out.CaveFloorWord = 0u;
+	Out.bCaveOpen = false;
+	Out.CaveTopY = 0.0f;
+	Out.CaveBottomY = 0.0f;
+	Out.CaveCoverFlags = 0;
 	bOutCaveOpen = false;
 	OutCaveTop = 0.0f;
 	OutCaveBottom = 0.0f;
+
+	// First biome: ordinary open landscape only. Cave/overhang/roof carving stays separate from the surface relief
+	// (it produced suspended surface caps and holes above carved bands); the hook below remains for a dedicated
+	// underground biome/structure pass.
+	if (!bCaveCarvingEnabled)
+	{
+		return true;
+	}
 
 	// ---- caves: roof/floor noise, water below the water level, covered-air flag, floor material
 	const float Roof = (N(Dx * 0.01 + 435.0, Dz * 0.01 + 847.0) + 1.0f) * 20.0f + BaseValue;
@@ -771,12 +1115,18 @@ bool FCubeTerrainGenerator::GenerateColumnVoxels(int32 X, int32 Z, float BaseVal
 		const int32 MR = Byte((QR + KR) * K98 + CubeVoxel::R(SC2) * K74);
 		const int32 MG = Byte((QG + KG) * K98 + CubeVoxel::G(SC2) * K74);
 		const int32 MB = Byte((QB + KB) * K98 + CubeVoxel::B(SC2) * K74);
-		Write(*this, Out, X, Z, Fy, CubeVoxel::Pack(
+		const uint32 FloorWord = CubeVoxel::Pack(
 			Byte(static_cast<float>(MR) * Inv + QR * RockW),
 			Byte(static_cast<float>(MG) * Inv + QG * RockW),
 			Byte(static_cast<float>(MB) * Inv + QB * RockW),
-			Mat2));
+			Mat2);
+		Write(*this, Out, X, Z, Fy, FloorWord);
 
+		Out.CaveFloorWord = FloorWord;
+		Out.bCaveOpen = true;
+		Out.CaveTopY = Top;
+		Out.CaveBottomY = BottomV;
+		Out.CaveCoverFlags = CoverFlag;
 		bOutCaveOpen = true;
 		OutCaveTop = Top;
 		OutCaveBottom = BottomV;

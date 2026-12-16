@@ -24,8 +24,37 @@ namespace CubeWorldLayout
 	/** Water surface height in voxels; columns whose surface is below it are under water. */
 	static constexpr int32 WaterLevel = 0;
 
-	/** Height of one voxel in Unreal units (1 voxel = 1 m). */
+	/** Height of one native voxel in Unreal units (1 native voxel = 1 m). */
 	static constexpr float VoxelSizeUU = 100.0f;
+
+	/** Allowed render-voxel subdivisions of one native voxel: 1..40 → 100 .. 2.5 uu per render voxel. */
+	static constexpr int32 MinVoxelSubdiv = 1;
+	static constexpr int32 MaxVoxelSubdiv = 40;
+
+	/** Maps an arbitrary subdivision to the supported range 1..40. */
+	FORCEINLINE int32 NormalizeVoxelSubdiv(int32 Subdiv)
+	{
+		return FMath::Clamp(Subdiv, MinVoxelSubdiv, MaxVoxelSubdiv);
+	}
+
+	/** Nearest supported subdivision for a requested render-voxel edge in Unreal units (e.g. 12.5 → 8). */
+	FORCEINLINE int32 SubdivForPixelSize(float SizeUU)
+	{
+		const int32 Subdiv = SizeUU > 0.0f ? FMath::RoundToInt(VoxelSizeUU / SizeUU) : MinVoxelSubdiv;
+		return NormalizeVoxelSubdiv(Subdiv);
+	}
+
+	/** Edge of one render voxel in Unreal units for a subdivision: 100 / Subdiv uu. */
+	FORCEINLINE float PixelSizeUU(int32 Subdiv)
+	{
+		return VoxelSizeUU / static_cast<float>(NormalizeVoxelSubdiv(Subdiv));
+	}
+
+	/** Render voxels per chunk edge for a subdivision (the chunk always covers 16 native voxels = 16 m). */
+	FORCEINLINE int32 ChunkFineSize(int32 Subdiv)
+	{
+		return ChunkSize * NormalizeVoxelSubdiv(Subdiv);
+	}
 
 	FORCEINLINE int32 FloorDiv(int32 Value, int32 Divisor)
 	{
