@@ -7,6 +7,8 @@
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimData/IAnimationDataController.h"
 #include "UObject/SavePackage.h"
+#include "Rendering/SkeletalMeshModel.h"
+#include "Rendering/SkeletalMeshLODModel.h"
 
 namespace SwordCut
 {
@@ -24,23 +26,23 @@ struct FBeat
 static const FBeat Beats[] =
 {
 //       pelvis        twist       flex/tilt  shrug   hilt         blade angles
-    {  0, { 0, 0,23},  12,  14,   5,  0,  0, {20,  6,43},  68, 11,   0},
-    {  7, {-.4,1,22.4},16,  15,   7,  1, -1, {21,  6,42},  64, 10,   0},
-    { 17, {-3, 3,21},  31,  34,   9,  5,  2, {18, 13,48},  70, 19,   3},
-    { 26, {-4, 4,21.8},38,  56,   3,  8,  9, {12, 19,59},  95, 29,   0},
-    { 32, {-3, 4,20},  29,  59,   1,  9, 13, {10, 20,62}, 121, 34,  -1},
-    { 36, { 0, 2,21.5},11,  45,   4,  8, 12, {15, 19,62}, 127, 33,  -2},
-    { 39, { 3, 0,22.8},-6,  23,  10,  5,  9, {23, 13,59}, 101, 35,  -3},
-    { 42, { 5,-2,21.6},-19, -4,  19, -1,  5, {30,  5,51},  52, 39,  -3},
-    { 45, { 6,-3,19.5},-26,-28,  27, -6,  1, {30, -5,39},   2, 45,  -6},
-    { 49, { 5,-4,18.3},-29,-47,  31,-10, -3, {23,-14,32}, -29, 55, -22},
-    { 54, { 4,-4,18.7},-28,-57,  29,-11, -4, {13,-21,31}, -38, 62, -47},
-    { 60, { 3,-3,19.6},-22,-54,  24, -9, -3, {10,-22,33}, -30, 60, -65},
-    { 68, { 1,-2,21.2},-10,-39,  16, -6, -2, {14,-18,35}, -20, 45, -54},
-    { 78, {-1, 0,22.8},  6,-13,   8, -2,  0, {20, -8,38},  -5, 19, -28},
-    { 90, { 0, 1,23.5}, 15, 16,   4,  1,  1, {22,  5,44},  47,  8,  -2},
-    { 99, { 0, 0,23.2}, 12, 15,   5,  0,  0, {20,  6,43},  72, 10,   1},
-    {108, { 0, 0,23},   12, 14,   5,  0,  0, {20,  6,43},  68, 11,   0}
+    {  0, { 0, 0,23},  12,  14,   5,  0,  0, {25,  6,43},  68, 11,   0},
+    {  7, {-.4,1,22.4},16,  15,   7,  1, -1, {25,  6,42},  64, 10,   0},
+    { 17, {-3, 3,21},  31,  34,   9,  5,  2, {23, 16,48},  70, 19,   3},
+    { 26, {-4, 4,21.8},38,  56,   3,  8,  9, {17, 24,57},  95, 29,   0},
+    { 32, {-3, 4,20},  29,  59,   1,  9, 13, {15, 26,60}, 121, 34,  -1},
+    { 36, { 0, 2,21.5},11,  45,   4,  8, 12, {20, 25,60}, 127, 33,  -2},
+    { 39, { 3, 0,22.8},-6,  23,  10,  5,  9, {26, 17,58}, 101, 35,  -3},
+    { 42, { 5,-2,21.6},-19, -4,  19, -1,  5, {34,  7,51},  52, 39,  -3},
+    { 45, { 6,-3,19.5},-26,-28,  27, -6,  1, {35,-10,38},   2, 45,  -6},
+    { 49, { 5,-4,18.3},-29,-47,  31,-10, -3, {30,-23,29}, -29, 55, -22},
+    { 54, { 4,-4,18.7},-28,-57,  29,-11, -4, {21,-29,26}, -38, 62, -47},
+    { 60, { 3,-3,19.6},-22,-54,  24, -9, -3, {17,-29,28}, -30, 60, -65},
+    { 68, { 1,-2,21.2},-10,-39,  16, -6, -2, {22,-26,31}, -20, 45, -54},
+    { 78, {-1, 0,22.8},  6,-13,   8, -2,  0, {27,-13,36},  -5, 19, -28},
+    { 90, { 0, 1,23.5}, 15, 16,   4,  1,  1, {26,  4,44},  47,  8,  -2},
+    { 99, { 0, 0,23.2}, 12, 15,   5,  0,  0, {25,  6,43},  72, 10,   1},
+    {108, { 0, 0,23},   12, 14,   5,  0,  0, {25,  6,43},  68, 11,   0}
 };
 
 // Preserve authored reversals and unequal spacing without overshooting extrema.
@@ -197,7 +199,7 @@ struct FSolver
             Rotate(S.Thigh,Pelvis);
             const FQuat Foot=FRotator(0,J ? 30. : -10.,0).Quaternion();
             Limb(S.Thigh,S.Calf,S.Foot,Ankles[J],{1,.63*S.Sign,0},Foot);
-            Rotate(S.Clavicle,Thorax*FRotator(0.,-S.Sign*(13.+FMath::Abs(K.ChestYaw)*.14),-S.Sign*K.Lift).Quaternion());
+            Rotate(S.Clavicle,Thorax*FRotator(0.,-S.Sign*(30.+FMath::Abs(K.ChestYaw)*.12),-S.Sign*K.Lift).Quaternion());
             Rotate(S.Arm,Thorax);
         }
 
@@ -206,11 +208,15 @@ struct FSolver
         const FQuat Blade=FRotator(0,K.Sweep,K.Plane).Quaternion()*FRotator(K.Arc,0,0).Quaternion();
         const FVector Axis=Blade.GetAxisX();
         FVector Center=K.Hilt, Wrist[2];
+        const FVector Front=Thorax.GetAxisX();
+        const double MinDepth=10.4+FMath::Max(0.,Axis|Front)*11.;
+        Center+=Front*FMath::Max(0.,MinDepth-((Center-Pos("Chest"))|Front));
         FQuat Hand[2];
         for (int32 J=0; J<2; ++J)
         {
             const auto& S=Sides[J];
-            const FVector Along=-Blade.GetAxisZ();
+            const double Roll=FMath::Clamp((40.-K.Arc)/70.,0.,1.)*33.;
+            const FVector Along=FQuat(Axis,FMath::DegreesToRadians(Roll)).RotateVector(-Blade.GetAxisZ());
             Hand[J]=FRotationMatrix::MakeFromXY(Axis,Along*S.Sign).ToQuat();
             Wrist[J]=Axis*(S.Sign*Spacing*.5)-Hand[J].RotateVector(Base.RotateVector(Offset(S.Grip)));
         }
@@ -227,7 +233,9 @@ struct FSolver
         for (int32 J=0; J<2; ++J)
         {
             const auto& S=Sides[J];
-            const FVector Pole=FRotator(0,K.ChestYaw*.56,0).RotateVector({-.48,S.Sign*.93,-1.});
+            // Flare the lower elbow through the lift to clear the counterweight.
+            const double Flare=J==0 ? FMath::Exp(-FMath::Square((Frame-26.)/5.)) : 0.;
+            const FVector Pole=FRotator(0,K.ChestYaw*.83,0).RotateVector({-.16,S.Sign*(1.35+Flare*.43),-.84+Flare*.52});
             Limb(S.Arm,S.Forearm,S.Hand,Center+Wrist[J],Pole,Hand[J],S.Sign);
             Rotate(S.Grip,Hand[J]);
         }
@@ -244,6 +252,78 @@ struct FSolver
         }
     }
 };
+
+// Check the skinned LOD0 against the sword and floor, including the fingers.
+// Only deliberate hand/handle contact is excluded. No physics asset is needed.
+static bool CheckSurface(USkeletalMesh* Mesh,const FSolver& Solver,const TArray<TArray<FTransform>>& Poses)
+{
+    const auto* Model=Mesh->GetImportedModel();
+    if (!Model || Model->LODModels.IsEmpty()) return false;
+    const auto& LOD=Model->LODModels[0];
+    const auto& Ref=Solver.Ref;
+    TArray<FTransform> World, Skin;
+    World.SetNum(Ref.GetNum());
+    Skin.SetNum(Ref.GetNum());
+    TSet<int32> Hands;
+    for (const FSide& Side : Sides) Hands.Add(Solver.Id(Side.Hand));
+    for (const auto& Pair : Solver.Fingers) Hands.Add(Pair.Key);
+    int32 HitFrames=0, Count=0;
+    double Floor=999;
+    FString Hits;
+    for (int32 Frame=0; Frame<Poses.Num(); ++Frame)
+    {
+        for (int32 I=0; I<Ref.GetNum(); ++I)
+        {
+            World[I]=Poses[Frame][I]*(I ? World[Ref.GetParentIndex(I)] : FTransform(Solver.Base));
+            Skin[I]=FTransform(Solver.Base)*Solver.Rest[I].Inverse()*World[I];
+        }
+        const FVector Lead=World[Solver.Id("Grip_R")].GetLocation();
+        const FVector Axis=(Lead-World[Solver.Id("Grip_L")].GetLocation()).GetSafeNormal();
+        const FVector Edge=World[Solver.Id("Hand_R")].TransformVector(-FVector::ForwardVector);
+        const FQuat Inv=FRotationMatrix::MakeFromZX(Axis,Edge).ToQuat().Inverse();
+        TSet<FString> Inside;
+        for (const auto& Section : LOD.Sections)
+        {
+            for (const auto& Vertex : Section.SoftVertices)
+            {
+                if (!Frame) ++Count;
+                FVector P(0);
+                double Total=0.;
+                for (int32 J=0; J<MAX_TOTAL_INFLUENCES; ++J)
+                {
+                    const double Weight=Vertex.InfluenceWeights[J];
+                    if (!Weight) continue;
+                    const int32 Bone=Section.BoneMap[Vertex.InfluenceBones[J]];
+                    P+=Weight*Skin[Bone].TransformPosition(FVector(Vertex.Position));
+                    Total+=Weight;
+                }
+                if (!Total) return false;
+                P/=Total;
+                Floor=FMath::Min(Floor,P.Z);
+                const FVector V=Inv.RotateVector(P-Lead);
+                const int32 Major=Section.BoneMap[Vertex.InfluenceBones[0]];
+                const double X=FMath::Abs(V.X), Y=FMath::Abs(V.Y);
+                if ((V.Z>6.5 && V.Z<60 && X<2.34 && Y<.68)
+                    || (V.Z>3.775 && V.Z<5.425 && X<8.5 && Y<1.35)
+                    || (V.Z>3.7 && V.Z<6.9 && X<2.7 && Y<1.6)
+                    || (V.Z>4.75 && V.Z<6.35 && X>7.075 && X<8.725 && Y<1.35)
+                    || (V.Z>-15.2 && V.Z<-12.8 && X<1.55 && Y<1.55)
+                    || (!Hands.Contains(Major) && V.Z>-13.5 && V.Z<4.5 && X<.98 && Y<.98))
+                    Inside.Add(Ref.GetBoneName(Major).ToString()+(V.Z< -12.8 ? TEXT(".pommel") : V.Z<3.78 ? TEXT(".hilt") : V.Z<5.43 ? TEXT(".guard") : TEXT(".blade")));
+            }
+        }
+        if (!Inside.IsEmpty())
+        {
+            ++HitFrames;
+            Hits+=FString::FromInt(Frame);
+            for (auto N : Inside) Hits+=TEXT(" ")+N;
+            Hits+=TEXT("\n");
+        }
+    }
+    FFileHelper::SaveStringToFile(Hits,*(FPaths::ProjectSavedDir()/TEXT("SwordCutContacts.txt")));
+    UE_LOG(LogTemp,Display,TEXT("SwordCut LOD0 vertices=%d contact frames=%d floor=%.4f cm"),Count,HitFrames,Floor);
+    return Count>0 && !HitFrames && Floor>-.05;
+}
 
 static bool WriteClip(USkeletalMesh* Mesh, const TArray<TArray<FTransform>>& Samples)
 {
@@ -320,7 +400,8 @@ int32 USwordCutCommandlet::Main(const FString& Params)
     }
     UE_LOG(LogTemp,Display,TEXT("SwordCut samples=%d miss=%.5f cm min tip=%.2f cm peak=%.2f m/s max joint=%.2f degrees %s"),
         Poses.Num(),Solver.MaxMiss,Solver.MinTip,Solver.PeakSpeed,Solver.MaxDelta,*Solver.PeakBone);
-    if (Solver.MaxMiss>.01 || Solver.MinTip<0) return 5;
+    if (!CheckSurface(Mesh,Solver,Poses)) return 7;
+    if (Solver.MaxMiss>.01 || Solver.MinTip<0 || Solver.MaxDelta>30) return 5;
     return WriteClip(Mesh,Poses) ? 0 : 6;
 #else
     return 1;

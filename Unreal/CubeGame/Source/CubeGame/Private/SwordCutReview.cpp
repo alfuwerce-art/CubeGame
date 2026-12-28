@@ -2,15 +2,12 @@
 #include "CoreMinimal.h"
 #if WITH_EDITOR
 #include "Animation/AnimSequence.h"
-#include "Animation/SkeletalMeshActor.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/DirectionalLightComponent.h"
-#include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/DirectionalLight.h"
-#include "Engine/PointLight.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -88,7 +85,12 @@ static UProceduralMeshComponent* MakeSword(UWorld* World, UMaterialInterface* Ma
 static void Stage(UWorld* World, UMaterialInterface* Material)
 {
     FBoxes Floor;
-    Floor.Box({0,0,-2.1},{8000,8000,4},FColor(15,26,40));
+    Floor.Box({0,0,-2.1},{8000,8000,4},FColor(4,9,16));
+    for (double Sign : {-1.,1.})
+    {
+        Floor.Box({0,Sign*700,249},{1402,2,500},FColor(5,11,19));
+        Floor.Box({Sign*700,0,249},{2,1402,500},FColor(5,11,19));
+    }
     // Broken rings give a fixed point of reference for the planted feet.
     for (int32 I=0; I<96; ++I)
     {
@@ -103,21 +105,21 @@ static void Stage(UWorld* World, UMaterialInterface* Material)
     auto* Sun = CastChecked<UDirectionalLightComponent>(Key->GetLightComponent());
     Sun->SetMobility(EComponentMobility::Movable);
     Key->SetActorRotation(FRotator(-56,142,0));
-    Sun->SetIntensity(6.5f);
+    Sun->SetIntensity(4.0f);
     Sun->SetLightColor(FLinearColor(1.f,.88f,.76f));
-    auto Fill = [World](FVector Position, FLinearColor Color, float Power)
+    auto Fill = [World](FRotator Direction, FLinearColor Color, float Power)
     {
-        auto* Actor = World->SpawnActor<APointLight>();
-        auto* Light = CastChecked<UPointLightComponent>(Actor->GetLightComponent());
+        auto* Actor = World->SpawnActor<ADirectionalLight>();
+        auto* Light = CastChecked<UDirectionalLightComponent>(Actor->GetLightComponent());
         Light->SetMobility(EComponentMobility::Movable);
-        Actor->SetActorLocation(Position);
-        Light->SetAttenuationRadius(600.f);
+        Actor->SetActorRotation(Direction);
         Light->SetCastShadows(false);
         Light->SetLightColor(Color);
         Light->SetIntensity(Power);
     };
-    Fill({95,-140,115},FLinearColor(.53f,.78f,1.f),9.f);
-    Fill({-100,-20,142},FLinearColor(.44f,.76f,1.f),24.f);
+    Fill({-26,32,0},FLinearColor(.51f,.74f,1.f),1.85f);
+    Fill({-16,-68,0},FLinearColor(1.f,.82f,.62f),2.1f);
+    Fill({24,-171,0},FLinearColor(.77f,.83f,1.f),.76f);
 }
 
 struct FReview
@@ -128,25 +130,39 @@ struct FReview
     ACameraActor* Camera;
     int32 Frame = -42, Angle = 0, Step = 1;
     bool bRecord = false, bInitialised=false;
-    double Time = 0, MaxGrip = 0, MaxRoot = 0, MaxCapsule = 0, MaxFoot = 0, MinTip = 999;
+    double Time = 0, MaxClockError = 0, MaxGrip = 0, MaxRoot = 0, MaxCapsule = 0, MaxFoot = 0, MinTip = 999;
     FVector Feet[2], Root;
     FTransform InitialCapsule;
 
     void SetCamera()
     {
-        const FVector Directions[] = {{.82,-.68,.29},{1,0,.19},{0,1,.19},{-1,0,.19},{-1,.37,.45}};
-        const FVector Aim(6,0,58);
-        const FVector Offset = Directions[Angle].GetSafeNormal()*(Angle==4 ? 235 : 255);
+        const FVector Directions[] = {{.21,1,.29},{1,0,.26},{.69,-.8,.22},{-1,0,.23},{-1,.54,.57}};
+        const FVector Targets[] = {{15,0,50},{0,-6,53},{14,0,48},{0,0,64},{0,0,63}};
+        const double Distance[] = {276,332,349,330,322};
+        const FVector Aim=Targets[Angle];
+        const FVector Offset=Directions[Angle].GetSafeNormal()*Distance[Angle];
         Camera->SetActorLocationAndRotation(Aim+Offset,(-Offset).Rotation());
     }
 
     void Tick(UWorld* World, float Dt)
     {
         if (World!=Body->GetWorld() || Angle>=5) return;
-        if (Frame>Frames && Angle<5)
+        if (auto* Player=World->GetFirstPlayerController())
         {
-            UE_LOG(LogTemp, Display, TEXT("SwordCut view=%d max grip=%.4f root=%.4f capsule=%.4f foot=%.4f min tip=%.3f cm"),
-                Angle, MaxGrip, MaxRoot, MaxCapsule, MaxFoot, MinTip);
+            if (Player->GetViewTarget()!=Camera) Player->SetViewTarget(Camera);
+            if (Frame==0)
+            {
+                FVector P;
+                FRotator R;
+                Player->GetPlayerViewPoint(P,R);
+                UE_LOG(LogTemp,Display,TEXT("SwordCut view error %.2f facing %.2f"),(P-Camera->GetActorLocation()).Size(),
+                    FMath::RadiansToDegrees(R.Quaternion().AngularDistance(Camera->GetActorQuat())));
+            }
+        }
+        if (Frame>Frames)
+        {
+            UE_LOG(LogTemp, Display, TEXT("SwordCut view=%d max grip=%.4f root=%.4f capsule=%.4f foot=%.4f min tip=%.3f cm clock error=%.5f frames"),
+                Angle, MaxGrip, MaxRoot, MaxCapsule, MaxFoot, MinTip, MaxClockError);
             if (++Angle==5)
             {
                 if (bRecord) { FPlatformMisc::RequestExit(false); return; }
@@ -155,12 +171,19 @@ struct FReview
             SetCamera();
             Frame=-8;
         }
-        // Real-time for interactive review. Capture at deterministic sample times even on a slow GPU.
-        if (bRecord)
+        // Use the animation player's real clock for a recorded pass. The draft
+        // samples sparse poses for quick framing and contact diagnostics.
+        if (bRecord && (Frame<=0 || Step!=1))
         {
             Body->SetPosition(FMath::Max(0,Frame)/float(Hz),false);
             Body->TickAnimation(0.f,false);
             Body->RefreshBoneTransforms();
+            if (Frame==0 && Step==1) Body->Play(false);
+        }
+        if (bRecord && Step==1 && Frame>=0)
+        {
+            const double Sample=Body->GetPosition()*Hz;
+            MaxClockError=FMath::Max(MaxClockError,FMath::Abs(Sample-Frame));
         }
         const FVector Lead = Body->GetSocketLocation(TEXT("Grip_R"));
         const FVector Rear = Body->GetSocketLocation(TEXT("Grip_L"));
@@ -177,7 +200,8 @@ struct FReview
         }
         if (Frame>=0)
         {
-            MaxGrip=FMath::Max(MaxGrip,FMath::Abs((Lead-Rear).Size()-Spacing));
+            const FVector SocketAxis=Body->GetSocketQuaternion(TEXT("Grip_R")).RotateVector(FVector::RightVector);
+            MaxGrip=FMath::Max(MaxGrip,(Lead-Spacing*SocketAxis-Rear).Size());
             MaxRoot=FMath::Max(MaxRoot,(Body->GetSocketLocation(TEXT("Root"))-Root).Size());
             MaxCapsule=FMath::Max(MaxCapsule,(Capsule->GetComponentLocation()-InitialCapsule.GetLocation()).Size());
             MaxFoot=FMath::Max3(MaxFoot,(Feet[0]-Body->GetSocketLocation(TEXT("Foot_L"))).Size(),
@@ -213,6 +237,7 @@ static void Review(UWorld* World)
         return;
     }
     if (PC->GetPawn()) PC->GetPawn()->SetActorHiddenInGame(true);
+    PC->bAutoManageActiveCameraTarget=false;
     PC->UnPossess();
     Stage(World,Paint);
     FReview R{};
@@ -232,6 +257,7 @@ static void Review(UWorld* World)
     R.Body->SetRelativeRotation(MeshToStage);
     R.Body->SetSkeletalMeshAsset(Mesh);
     R.Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    R.Body->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
     R.Body->RegisterComponent();
     for (int32 I=0; I<R.Body->GetNumMaterials(); ++I) R.Body->SetMaterial(I,Display);
     R.Body->PlayAnimation(Clip,true);
