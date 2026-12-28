@@ -18,6 +18,11 @@ public class CubeGame : ModuleRules
 			"ApplicationCore"
 		});
 
+		if (Target.bBuildEditor)
+		{
+			PrivateDependencyModuleNames.Add("ControlRig");
+		}
+
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
 			"Slate",
