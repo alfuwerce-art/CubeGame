@@ -25,24 +25,29 @@ struct FBeat
 
 static const FBeat Beats[] =
 {
-//       pelvis        twist       flex/tilt  shrug   hilt         blade angles
-    {  0, { 0, 0,23},  12,  14,   5,  0,  0, {25,  6,43},  68, 11,   0},
-    {  7, {-.4,1,22.4},16,  15,   7,  1, -1, {25,  6,42},  64, 10,   0},
-    { 17, {-3, 3,21},  31,  34,   9,  5,  2, {23, 16,48},  70, 19,   3},
-    { 26, {-4, 4,21.8},38,  56,   3,  8,  9, {17, 24,57},  95, 29,   0},
-    { 32, {-3, 4,20},  29,  59,   1,  9, 13, {15, 26,60}, 121, 34,  -1},
-    { 36, { 0, 2,21.5},11,  45,   4,  8, 12, {20, 25,60}, 127, 33,  -2},
-    { 39, { 3, 0,22.8},-6,  23,  10,  5,  9, {26, 17,58}, 101, 35,  -3},
-    { 42, { 5,-2,21.6},-19, -4,  19, -1,  5, {34,  7,51},  52, 39,  -3},
-    { 45, { 6,-3,19.5},-26,-28,  27, -6,  1, {35,-10,38},   2, 45,  -6},
-    { 49, { 5,-4,18.3},-29,-47,  31,-10, -3, {30,-23,29}, -29, 55, -22},
-    { 54, { 4,-4,18.7},-28,-57,  29,-11, -4, {21,-29,26}, -38, 62, -47},
-    { 60, { 3,-3,19.6},-22,-54,  24, -9, -3, {17,-29,28}, -30, 60, -65},
-    { 68, { 1,-2,21.2},-10,-39,  16, -6, -2, {22,-26,31}, -20, 45, -54},
-    { 78, {-1, 0,22.8},  6,-13,   8, -2,  0, {27,-13,36},  -5, 19, -28},
-    { 90, { 0, 1,23.5}, 15, 16,   4,  1,  1, {26,  4,44},  47,  8,  -2},
-    { 99, { 0, 0,23.2}, 12, 15,   5,  0,  0, {25,  6,43},  72, 10,   1},
-    {108, { 0, 0,23},   12, 14,   5,  0,  0, {25,  6,43},  68, 11,   0}
+//      pelvis          twist      flex/tilt  shrug   hilt         blade angles
+    {  0, { 0, 0,23},  12, 14,    5,  0,  0, {25,  6,43},  68, 11,   0},
+    {  7, {-1, 2,21},  17, 15,    9,  2, -2, {26,  6,40},  63, 10,   0},
+    { 15, {-4, 5,19},  33, 30,   13,  5,  0, {24, 14,42},  52, 16,   3},
+    { 22, {-6, 7,22},  43, 52,    7,  9,  6, {18, 24,52},  71, 23,   1},
+    { 28, {-6, 7,23},  42, 64,    0, 11, 12, {11, 29,61}, 103, 30,   0},
+    { 34, {-3, 5,20},  31, 69,   -5, 12, 15, { 8, 30,63}, 133, 34,   0},
+    { 38, { 3, 2,21},   9, 56,   -4, 10, 14, {17, 29,64}, 146, 34,   0},
+    { 41, { 8, 0,22}, -13, 33,    4,  7, 11, {29, 22,61}, 119, 36,  -1},
+    { 44, {13,-4,21}, -32,  0,   16,  1,  6, {42,  5,50},  58, 39,  -3},
+    { 47, {16,-7,19}, -47,-33,   28, -6,  1, {45,-16,35},  -2, 46,  -8},
+    { 50, {18,-8,17}, -56,-58,   34,-12, -3, {37,-29,29}, -31, 56, -28},
+    { 54, {19,-8,18}, -63,-80,   31,-15, -4, {24,-35,27}, -39, 66, -60},
+    { 59, {18,-7,20}, -65,-95,   23,-12, -2, {15,-36,31}, -29, 57, -84},
+    { 65, {17,-5,22}, -57,-98,   15, -7,  2, {10,-34,35}, -22, 52,-105},
+    { 71, {16,-5,21}, -45,-88,   12, -4,  2, {13,-33,38}, -15, 47,-103},
+    { 78, {14,-6,19}, -27,-63,   12, -3, -1, {24,-33,36}, -14, 38, -68},
+    { 86, {10,-4,21},  -6,-34,   14, -4, -2, {32,-23,34}, -17, 33, -47},
+    { 94, { 3, 2,20},  13, -7,    9, -1,  0, {31, -8,37},  -5, 17, -23},
+    {102, {-2, 5,22},  20, 14,    5,  3,  2, {25,  5,43},  37, 10,  -1},
+    {111, {-1, 2,24},  16, 20,    2,  2,  2, {24,  9,46},  69, 13,   2},
+    {117, { 0, 0,22},  11, 14,    6,  0,  0, {25,  6,42},  74, 11,   0},
+    {126, { 0, 0,23},  12, 14,    5,  0,  0, {25,  6,43},  68, 11,   0}
 };
 
 // Preserve authored reversals and unequal spacing without overshooting extrema.
@@ -95,7 +100,7 @@ struct FSolver
     const FQuat Base = MeshToStage.Quaternion();
     TArray<FTransform> Rest, Pose;
     TMap<int32,FQuat> Fingers;
-    double MaxMiss = 0, MinTip = 999, PeakSpeed = 0, MaxDelta = 0;
+    double Drop=0, MaxMiss = 0, MinTip = 999, PeakSpeed = 0, MaxDelta = 0;
     FVector LastTip;
     FString PeakBone;
     int32 Id(FName Bone) const { return Ref.FindBoneIndex(Bone); }
@@ -177,29 +182,42 @@ struct FSolver
         const FQuat Pelvis=FRotator(-K.Lean*.27,K.HipYaw,-K.Bank*.18).Quaternion();
         const FQuat Thorax=FRotator(-K.Lean,K.ChestYaw,-K.Bank).Quaternion();
         FVector Hip=K.Hip;
-        FVector Ankles[2]={{6,-10,5},{-5,10,5}};
-        // Both soles are locked. Lower the centre before allowing a knee to straighten.
+        const FStep Steps[2]={StepAt(Frame,false),StepAt(Frame,true)};
+        // Protect leg length on push-off and during the two recovery steps.
         for (int32 J=0; J<2; ++J)
         {
             const auto& S=Sides[J];
             const FVector D=Pelvis.RotateVector(Base.RotateVector(Offset(S.Thigh)));
             const double Reach=Offset(S.Calf).Size()+Offset(S.Foot).Size()-.5;
-            const double Rise=FMath::Sqrt(FMath::Max(0.,Reach*Reach-(Hip+D-Ankles[J]).SizeSquared2D()));
-            Hip.Z=FMath::Min(Hip.Z,Ankles[J].Z+Rise-D.Z);
+            const double Rise=FMath::Sqrt(FMath::Max(0.,Reach*Reach-(Hip+D-Steps[J].Ankle).SizeSquared2D()));
+            Hip.Z=FMath::Min(Hip.Z,Steps[J].Ankle.Z+Rise-D.Z);
         }
+        Drop=FMath::Max(Drop,K.Hip.Z-Hip.Z);
         Pose[Id("Pelvis")]=FTransform(Pelvis*Base,Hip);
         Rotate("Spine",FQuat::Slerp(Pelvis,Thorax,.62));
         Rotate("Chest",Thorax);
-        const FQuat Look=FRotator(-K.Lean*.36,K.ChestYaw*.23,-K.Bank*.29).Quaternion();
+        // Keep the target in sight during the load. The head follows the impact
+        // late and leads the shoulders out of the follow-through.
+        const FBeat Lag=Sample(FMath::Max(0,Frame-3));
+        const double LagLean=FMath::Lerp(Lag.Lean,K.Lean,Ease(Frame,110,Frames));
+        const double LagBank=FMath::Lerp(Lag.Bank,K.Bank,Ease(Frame,110,Frames));
+        const double Turn=Ease(Frame,43,59)-Ease(Frame,65,84);
+        const double Nod=Ease(Frame,45,53)-Ease(Frame,53,66);
+        const FQuat Look=FRotator(-LagLean*.36-5.*Nod,
+            K.ChestYaw*.23-21.*Turn,-LagBank*.29).Quaternion();
         Rotate("Neck",FQuat::Slerp(Thorax,Look,.62));
         Rotate("Head",Look);
         for (int32 J=0; J<2; ++J)
         {
             const auto& S=Sides[J];
             Rotate(S.Thigh,Pelvis);
-            const FQuat Foot=FRotator(0,J ? 30. : -10.,0).Quaternion();
-            Limb(S.Thigh,S.Calf,S.Foot,Ankles[J],{1,.63*S.Sign,0},Foot);
-            Rotate(S.Clavicle,Thorax*FRotator(0.,-S.Sign*(30.+FMath::Abs(K.ChestYaw)*.12),-S.Sign*K.Lift).Quaternion());
+            const FQuat Foot=Steps[J].Rotation;
+            const FVector Knee=FRotator(0,.55*Foot.Rotator().Yaw+.45*K.HipYaw,0).RotateVector({1,.42*S.Sign,0});
+            Limb(S.Thigh,S.Calf,S.Foot,Steps[J].Ankle,Knee,Foot);
+            // Let the shoulders reach past the ribs as the blade unwinds at the far side.
+            const double Brake=Ease(Frame,67,77)-Ease(Frame,78,88);
+            const double ReachAngle=30.+FMath::Abs(K.ChestYaw)*.12+Brake*(J ? 4. : 8.);
+            Rotate(S.Clavicle,Thorax*FRotator(0.,-S.Sign*ReachAngle,-S.Sign*K.Lift).Quaternion());
             Rotate(S.Arm,Thorax);
         }
 
@@ -227,14 +245,22 @@ struct FSolver
                 const auto& S=Sides[J];
                 const FVector Origin=Pos(S.Arm)-Wrist[J];
                 const double Reach=Offset(S.Forearm).Size()+Offset(S.Hand).Size()-1.05;
-                Center=Origin+(Center-Origin).GetClampedToMaxSize(Reach);
+                const FVector ToGrip=Center-Origin;
+                const double D=ToGrip.Size();
+                // Blend into the reach limit on the first pass to avoid a locked elbow.
+                if (Pass==0 && D>Reach-2.)
+                {
+                    const double U=FMath::Clamp((Reach+2.-D)/4.,0.,1.);
+                    Center=Origin+ToGrip*((Reach-2.*U*U)/D);
+                }
+                else Center=Origin+ToGrip.GetClampedToMaxSize(Reach);
             }
         }
         for (int32 J=0; J<2; ++J)
         {
             const auto& S=Sides[J];
             // Flare the lower elbow through the lift to clear the counterweight.
-            const double Flare=J==0 ? FMath::Exp(-FMath::Square((Frame-26.)/5.)) : 0.;
+            const double Flare=J==0 ? FMath::Exp(-FMath::Square((Frame-27.)/5.)) : 0.;
             const FVector Pole=FRotator(0,K.ChestYaw*.83,0).RotateVector({-.16,S.Sign*(1.35+Flare*.43),-.84+Flare*.52});
             Limb(S.Arm,S.Forearm,S.Hand,Center+Wrist[J],Pole,Hand[J],S.Sign);
             Rotate(S.Grip,Hand[J]);
@@ -387,7 +413,11 @@ int32 USwordCutCommandlet::Main(const FString& Params)
         const auto& Pose=Poses.Last();
         for (int32 I=0; I<Pose.Num(); ++I)
         {
-            if (!Pose[I].IsValid() || (Frame==Frames && !Pose[I].Equals(Poses[0][I],.0001))) return 3;
+            if (!Pose[I].IsValid() || (Frame==Frames && !Pose[I].Equals(Poses[0][I],.0001)))
+            {
+                UE_LOG(LogTemp,Error,TEXT("SwordCut invalid pose or seam on %s at frame %d"),*Solver.Ref.GetBoneName(I).ToString(),Frame);
+                return 3;
+            }
             if (I!=1 && !Pose[I].GetLocation().Equals(Solver.Ref.GetRefBonePose()[I].GetLocation(),.0001)) return 4;
             if (!Frame) continue;
             const double Delta=FMath::RadiansToDegrees(Pose[I].GetRotation().AngularDistance(Poses[Frame-1][I].GetRotation()));
@@ -398,8 +428,8 @@ int32 USwordCutCommandlet::Main(const FString& Params)
             }
         }
     }
-    UE_LOG(LogTemp,Display,TEXT("SwordCut samples=%d miss=%.5f cm min tip=%.2f cm peak=%.2f m/s max joint=%.2f degrees %s"),
-        Poses.Num(),Solver.MaxMiss,Solver.MinTip,Solver.PeakSpeed,Solver.MaxDelta,*Solver.PeakBone);
+    UE_LOG(LogTemp,Display,TEXT("SwordCut samples=%d miss=%.5f cm leg correction=%.2f cm min tip=%.2f cm peak=%.2f m/s max joint=%.2f degrees %s"),
+        Poses.Num(),Solver.MaxMiss,Solver.Drop,Solver.MinTip,Solver.PeakSpeed,Solver.MaxDelta,*Solver.PeakBone);
     if (!CheckSurface(Mesh,Solver,Poses)) return 7;
     if (Solver.MaxMiss>.01 || Solver.MinTip<0 || Solver.MaxDelta>30) return 5;
     return WriteClip(Mesh,Poses) ? 0 : 6;

@@ -131,7 +131,7 @@ struct FReview
     int32 Frame = -42, Angle = 0, Step = 1;
     bool bRecord = false, bInitialised=false;
     double Time = 0, MaxClockError = 0, MaxGrip = 0, MaxRoot = 0, MaxCapsule = 0, MaxFoot = 0, MinTip = 999;
-    FVector Feet[2], Root;
+    FVector Root;
     FTransform InitialCapsule;
 
     void SetCamera()
@@ -161,7 +161,7 @@ struct FReview
         }
         if (Frame>Frames)
         {
-            UE_LOG(LogTemp, Display, TEXT("SwordCut view=%d max grip=%.4f root=%.4f capsule=%.4f foot=%.4f min tip=%.3f cm clock error=%.5f frames"),
+            UE_LOG(LogTemp, Display, TEXT("SwordCut view=%d max grip=%.4f root=%.4f capsule=%.4f support=%.4f min tip=%.3f cm clock error=%.5f frames"),
                 Angle, MaxGrip, MaxRoot, MaxCapsule, MaxFoot, MinTip, MaxClockError);
             if (++Angle==5)
             {
@@ -195,8 +195,6 @@ struct FReview
             bInitialised=true;
             Root=Body->GetSocketLocation(TEXT("Root"));
             InitialCapsule=Capsule->GetComponentTransform();
-            Feet[0]=Body->GetSocketLocation(TEXT("Foot_L"));
-            Feet[1]=Body->GetSocketLocation(TEXT("Foot_R"));
         }
         if (Frame>=0)
         {
@@ -204,8 +202,15 @@ struct FReview
             MaxGrip=FMath::Max(MaxGrip,(Lead-Spacing*SocketAxis-Rear).Size());
             MaxRoot=FMath::Max(MaxRoot,(Body->GetSocketLocation(TEXT("Root"))-Root).Size());
             MaxCapsule=FMath::Max(MaxCapsule,(Capsule->GetComponentLocation()-InitialCapsule.GetLocation()).Size());
-            MaxFoot=FMath::Max3(MaxFoot,(Feet[0]-Body->GetSocketLocation(TEXT("Foot_L"))).Size(),
-                (Feet[1]-Body->GetSocketLocation(TEXT("Foot_R"))).Size());
+            for (int32 J=0; J<2; ++J)
+            {
+                const FStep StepPose=StepAt(Frame,J==1);
+                if (!StepPose.bPlanted) continue;
+                const FTransform Foot=Body->GetSocketTransform(J ? TEXT("Foot_R") : TEXT("Foot_L"));
+                const FVector Expected=StepPose.Ankle+StepPose.Rotation.RotateVector(StepPose.Contact);
+                MaxFoot=FMath::Max(MaxFoot,(Expected-Foot.TransformPosition(
+                    MeshToStage.UnrotateVector(StepPose.Contact))).Size());
+            }
             MinTip=FMath::Min(MinTip,(Lead+Axis*60).Z);
             if (bRecord)
             {
