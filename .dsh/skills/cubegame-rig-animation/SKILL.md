@@ -1,10 +1,6 @@
 ---
 name: cubegame-rig-animation
-description: "Create and test a rig and animation for one specified character or creature."
+description: "CubeGame UE 5.9. Применяй при анимации, риге, скелете, манекенах, деформациях, движении персонажей и существ, оружии в руках, переходах, Root Motion, атаках, магии и адаптации клипов. Rig, locomotion, grip, retargeting, animation review."
 ---
-# cubegame-rig-animation
-1. Check accepted source mesh, action brief, engine compatibility and ownership.
-2. Match joints, pivots and weights to this model; test rest pose and moving parts.
-3. Animate the authorized action, checking root motion, foot contact, intersections and loop.
-4. Import into Unity or authorized isolated test environment; capture actual runtime movement.
-5. Report source rig, clip, game evidence, deformation defects and next corrections.
+# CubeGame · UE 5.9
+Обязательно прочитай и выполни [единый профиль производства и ревью](../../../.agents/skills/cubegame-rig-animation/SKILL.md), включая решения и реестр проблем. Если файл недоступен, сообщи о блокере. Не применяй архивные процедуры.

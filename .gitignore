@@ -200,3 +200,19 @@ __pycache__/
 
 # Unified Alpha runtime verification artifacts (local only: frames, logs, results)
 AlphaOutput/
+Unreal/CubeGame/Binaries/
+Unreal/CubeGame/Build/
+Unreal/CubeGame/DerivedDataCache/
+Unreal/CubeGame/Intermediate/
+Unreal/CubeGame/Saved/
+Unreal/CubeGame/.vs/
+Unreal/CubeGame/.vscode/
+Unreal/CubeGame/*.sln
+Unreal/CubeGame/*.slnx
+Unreal/CubeGame/*.suo
+Unreal/CubeGame/*.opensdf
+Unreal/CubeGame/*.sdf
+Unreal/CubeGame/*.VC.db
+Unreal/CubeGame/*.VC.opendb
+Unreal/CubeGame/Plugins/*/Binaries/
+Unreal/CubeGame/Plugins/*/Intermediate/
